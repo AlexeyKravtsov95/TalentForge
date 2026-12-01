@@ -101,14 +101,15 @@ jobs:
       - name: Validate release-scoped notes before any store access
         env:
           PLAY_TARGET: ${{ inputs.play_target }}
+          APK_STORES: ${{ inputs.apk_stores }}
         run: |
           set -euo pipefail
-          version="$(jq -r .android.versionName delivery/gate.json)"
-          android="$(jq -r '.platforms | index("android") != null' delivery/gate.json)"
-          if [ "$PLAY_TARGET" = production ] || { [ "$android" = true ] && [ "$version" = 1.1.0 ]; }; then
-            "$PY" tooling/scripts/google_play_production.py notes --repo tooling \
-              --gate delivery/gate.json --out delivery/notes.json
+          options=()
+          if [ "$PLAY_TARGET" = closed ] && [ "$APK_STORES" = none ]; then
+            options+=(--legacy-closed)
           fi
+          "$PY" tooling/scripts/google_play_production.py notes --repo tooling \
+            --gate delivery/gate.json --out delivery/notes.json "${options[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: tf-gate
@@ -378,7 +379,7 @@ jobs:
           "$PY" tooling/scripts/android_store_delivery.py manifest --gate delivery/gate.json
           --apk "delivery/android/TalentForge-$VERSION_NAME-$VERSION_CODE.apk"
           --apk-report delivery/android/apk-report.json --stores "$APK_STORES"
-          --notes tooling/docs/release/android-store-notes.txt --source-repo src
+          --source-repo src
           --out delivery/android/manifest.json
 
       - name: Bind Production approval to exact APK, AAB and RU/EN notes
@@ -390,12 +391,9 @@ jobs:
           --out delivery/android/production-manifest.json
 
       - name: Release-scoped Play notes
-        run: |
-          set -euo pipefail
-          if [ "$VERSION_NAME" = 1.1.0 ]; then
-            "$PY" tooling/scripts/google_play_production.py notes --repo src \
-              --gate delivery/gate.json --out delivery/android/release-notes.json
-          fi
+        run: >-
+          "$PY" tooling/scripts/google_play_production.py notes --repo src --legacy-closed
+          --gate delivery/gate.json --out delivery/android/release-notes.json
 
       - name: Verify mode result
         if: env.MODE == 'verify'
@@ -690,6 +688,7 @@ jobs:
       actions: read
     outputs:
       release_id: ${{ steps.journal.outputs.release_id }}
+      version_code: ${{ steps.journal.outputs.version_code }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -771,12 +770,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_ID: ${{ needs.public-journal.outputs.release_id }}
+          VERSION_CODE: ${{ needs.public-journal.outputs.version_code }}
           RUSTORE_KEY_ID: ${{ vars.RUSTORE_KEY_ID }}
           RUSTORE_PRIVATE_KEY_BASE64: ${{ secrets.RUSTORE_PRIVATE_KEY_BASE64 }}
           APPGALLERY_SERVICE_ACCOUNT_JSON: ${{ secrets.APPGALLERY_SERVICE_ACCOUNT_JSON }}
         run: >-
           "$PY" tooling/scripts/android_store_delivery.py reconcile --repo tooling
-          --release-id "$RELEASE_ID" --out delivery/public/report.json
+          --release-id "$RELEASE_ID" --version-code "$VERSION_CODE"
+          --out delivery/public/report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -815,10 +816,13 @@ jobs:
       - name: Notify changed statuses only
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ needs.public-journal.outputs.release_id }}
+          VERSION_CODE: ${{ needs.public-journal.outputs.version_code }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: >-
           "$PY" tooling/scripts/android_store_delivery.py notify --repo tooling
+          --release-id "$RELEASE_ID" --version-code "$VERSION_CODE"
           --reports delivery/public/report.json --out delivery/telegram.json
       - uses: actions/upload-artifact@v4
         if: always()

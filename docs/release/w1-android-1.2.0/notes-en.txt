@@ -1,0 +1,4 @@
+• Copy saved builds to newer talent data while keeping the original.
+• Review which talent ranks can be transferred after game updates.
+• Name new builds directly from the editor.
+• Improved in-app help.

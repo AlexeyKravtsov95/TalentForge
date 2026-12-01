@@ -22,6 +22,7 @@ on:
       - "scripts/android_release_notes.py"
       - "scripts/google_play_production.py"
       - "docs/release/m7-android-1.1.0/notes-*.txt"
+      - "docs/release/w1-android-1.2.0/notes-*.txt"
       - ".github/workflows/store-delivery.yml"
       - "scripts/verify_release_apk.py"
       - "scripts/generate_oss_notices.py"

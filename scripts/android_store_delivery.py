@@ -132,8 +132,8 @@ class Release:
         if len(value["whatsNew"]) > 5000:
             raise DeliveryError("CONTRACT", "release notes too long")
         if localized:
-            if value["versionCode"] != 6 or value["versionName"] != "1.1.0":
-                raise DeliveryError("CONTRACT", "localized manifest requires Android 1.1.0 (6)")
+            if (value["versionName"], value["versionCode"]) not in release_notes.NOTES_DIRS:
+                raise DeliveryError("CONTRACT", "unsupported localized manifest version")
             notes = release_notes.validate(value["releaseNotes"], tuple(selected))
             if value["whatsNew"] != notes["ru-RU"]:
                 raise DeliveryError("MISMATCH", "RuStore notes differ from approved Russian notes")
@@ -1273,7 +1273,7 @@ def audit_stores(
         api = store_api(client, store, app_id)
         if isinstance(api, RuStore):
             versions = api.versions()
-            pending = code == 6 and any(
+            pending = code in (6, release_notes.PRODUCTION_VERSION[1]) and any(
                 v["versionStatus"]
                 in {
                     "DRAFT",
@@ -1292,7 +1292,7 @@ def audit_stores(
             ]
         else:
             packages, info = api.packages(), api.info()
-            pending = code == 6 and (
+            pending = code in (6, release_notes.PRODUCTION_VERSION[1]) and (
                 integer(info.get("releaseState")) not in (0, 7)
                 or info.get("versionCode") != info.get("onShelfVersionCode")
             )
@@ -1798,7 +1798,6 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--apk", type=Path)
     parser.add_argument("--apk-report", type=Path)
     parser.add_argument("--manifest", type=Path)
-    parser.add_argument("--notes", type=Path)
     parser.add_argument("--source-repo", type=Path, default=Path())
     parser.add_argument("--reports", type=Path)
     parser.add_argument("--stores", choices=(*STORES, "both"), default="both")
@@ -1855,21 +1854,17 @@ def run(args: argparse.Namespace) -> int:
             return int(any(v["status"] != "AVAILABLE" for v in result.values()))
         if args.command == "manifest":
             gate = core.read_json_object(args.gate)
-            localized = None
-            if gate["android"]["versionName"] == "1.1.0":
-                localized = release_notes.load(
-                    args.source_repo,
-                    "1.1.0",
-                    gate["android"]["versionCode"],
-                    STORES if args.stores == "both" else (args.stores,),
-                )
+            name, code = release_notes.require_production(gate["android"])
+            localized = release_notes.load(
+                args.source_repo, name, code, STORES if args.stores == "both" else (args.stores,)
+            )
             release = manifest_from_build(
                 gate,
                 core.read_json_object(args.apk_report),
                 args.apk,
                 args.stores,
                 os.environ.get("APPGALLERY_APP_ID", ""),
-                localized["ru-RU"] if localized else args.notes.read_text(encoding="utf-8").strip(),
+                localized["ru-RU"],
                 integer(int(os.environ["GITHUB_RUN_ID"]), minimum=1),
                 localized_notes=localized,
             )
@@ -1879,6 +1874,9 @@ def run(args: argparse.Namespace) -> int:
             return 0
         if args.command in {"approval", "initialize"}:
             release = Release.parse(core.read_json_object(args.manifest))
+            release_notes.require_production(release.value)
+            if release.value["schema"] != "talentforge-android-public/2":
+                raise DeliveryError("GATE", "production requires a localized APK manifest")
             release.verify_apk(args.apk)
             if release.value["buildRunId"] != int(os.environ["GITHUB_RUN_ID"]):
                 raise DeliveryError("GATE", "approval must occur in APK's original run")
@@ -1889,7 +1887,10 @@ def run(args: argparse.Namespace) -> int:
             else:
                 journal = initialize_journal(github, release, args.apk, args.repo)
                 result = {"releaseId": journal.release_id, "manifestSha256": release.digest}
-                core.set_outputs({"release_id": str(journal.release_id)}, os.environ)
+                core.set_outputs(
+                    {"release_id": str(journal.release_id), "version_code": str(release.code)},
+                    os.environ,
+                )
             core.write_json(args.out, result)
             return 0
         if args.command == "inspect":
@@ -1913,9 +1914,20 @@ def run(args: argparse.Namespace) -> int:
                 )
             )
         config = core.require_env(os.environ, ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"])
+        reports = core.read_json_object(args.reports)
+        if args.version_code is not None:
+            if args.release_id is None:
+                raise DeliveryError("CONFIG", "scoped notification requires a release ID")
+            scoped_releases(github, args.release_id, args.version_code)
+            if any(
+                integer(row.get("releaseId"), minimum=1) != args.release_id
+                for key in ("releases", "errors")
+                for row in items(reports.get(key))
+            ):
+                raise DeliveryError("GATE", "notification report is outside selected journal")
         result = notify_releases(
             github,
-            core.read_json_object(args.reports),
+            reports,
             args.repo,
             args.out,
             config["TELEGRAM_BOT_TOKEN"],

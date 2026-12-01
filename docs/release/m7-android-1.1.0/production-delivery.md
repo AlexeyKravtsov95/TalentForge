@@ -1,5 +1,8 @@
 # Android 1.1.0 (6): production delivery
 
+This is the historical version-6 runbook. For new delivery, use the
+[Android 1.2.0 (7) production runbook](../ci-delivery.md#android-120-7-production-path).
+
 M7.RELEASE.2 extends `Store delivery`; it does not run a release as part of PR CI.
 Only an owner-started workflow on `main` can publish. Development tests use HTTP
 fakes and never upload APK/AAB files to any store.

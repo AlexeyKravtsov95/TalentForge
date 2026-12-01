@@ -543,7 +543,13 @@ def test_approval_cli_writes_digest_to_github_outputs(
     apk = tmp_path / "app.apk"
     apk.write_bytes(b"verified-apk")
     raw = manifest(
-        apkSha256=hashlib.sha256(apk.read_bytes()).hexdigest(), apkSize=apk.stat().st_size
+        schema="talentforge-android-public/2",
+        versionCode=7,
+        versionName="1.2.0",
+        apkSha256=hashlib.sha256(apk.read_bytes()).hexdigest(),
+        apkSize=apk.stat().st_size,
+        whatsNew="RU",
+        releaseNotes={"ru-RU": "RU", "en-US": "EN"},
     )
     path = tmp_path / "manifest.json"
     path.write_text(json.dumps(raw))
