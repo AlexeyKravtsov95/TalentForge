@@ -7,7 +7,6 @@ import argparse
 import hashlib
 import os
 import re
-import subprocess
 import sys
 from contextlib import suppress
 from pathlib import Path
@@ -20,32 +19,21 @@ import store_delivery as core
 
 ENVIRONMENT = "google-play-production"
 RELEASE_STATUSES = frozenset({"draft", "completed", "inProgress", "halted"})
+VERSION_NAME, VERSION_CODE = notes.PRODUCTION_VERSION
+ARTIFACT_STEM = f"TalentForge-{VERSION_NAME}-{VERSION_CODE}"
+RELEASE_LABEL = f"{VERSION_NAME} ({VERSION_CODE})"
+JOURNAL_TAG = f"play-production-{VERSION_CODE}"
 
 
 def release_notes(repo: Path, gate: dict[str, Any], revision: str | None = None) -> dict[str, str]:
-    version = gate["android"]
-    if revision is None:
-        return notes.load(repo, version["versionName"], version["versionCode"], tuple(notes.LIMITS))
-    if (
-        version != {"versionName": "1.1.0", "versionCode": 6}
-        or type(version["versionCode"]) is not int
-    ):
-        raise public.DeliveryError("GATE", "production requires Android 1.1.0 (6)")
-    result = {}
-    for language, short in zip(notes.LANGUAGES, ("ru", "en"), strict=True):
-        data = subprocess.run(
-            ["git", "-C", str(repo), "show", f"{revision}:{notes.NOTES_DIR}/notes-{short}.txt"],
-            check=True,
-            capture_output=True,
-        ).stdout
-        result[language] = data.decode("utf-8").strip()
-    return notes.validate(result, tuple(notes.LIMITS))
+    name, code = notes.require_production(gate["android"])
+    return notes.load(repo, name, code, tuple(notes.LIMITS), revision=revision)
 
 
 def prepare(gate: dict[str, Any], directory: Path, repo: Path) -> dict[str, Any]:
     localized = release_notes(repo, gate)
-    base = directory / "TalentForge-1.1.0-6"
-    apk, aab = Path(str(base) + ".apk"), Path(str(base) + ".aab")
+    apk = directory / f"{ARTIFACT_STEM}.apk"
+    aab = directory / f"{ARTIFACT_STEM}.aab"
     check = core.check_android_release(
         gate=gate,
         apk=apk,
@@ -58,8 +46,8 @@ def prepare(gate: dict[str, Any], directory: Path, repo: Path) -> dict[str, Any]
         "sourceSha": gate["sourceSha"],
         "workflowSha": gate["workflowSha"],
         "applicationId": core.APPLICATION_ID,
-        "versionName": "1.1.0",
-        "versionCode": 6,
+        "versionName": VERSION_NAME,
+        "versionCode": VERSION_CODE,
         "apkSha256": core.file_sha256(apk),
         "aabSha256": core.file_sha256(aab),
         "releaseNotes": localized,
@@ -73,7 +61,7 @@ def digest(manifest: dict[str, Any]) -> str:
 
 def release_name(manifest: dict[str, Any]) -> str:
     # Stay below the Console release-name bound; full identity remains in the journal.
-    return "TalentForge 1.1.0 (6) " + digest(manifest)[:24]
+    return f"TalentForge {RELEASE_LABEL} " + digest(manifest)[:24]
 
 
 def require_approval(github: public.GitHub, run_id: int) -> None:
@@ -280,8 +268,7 @@ def deliver(
     *,
     verify: bool,
 ) -> dict[str, Any]:
-    if manifest["versionCode"] != 6 or type(manifest["versionCode"]) is not int:
-        raise public.DeliveryError("GATE", "production versionCode must be 6")
+    _, code = notes.require_production(manifest)
     notes.validate(manifest["releaseNotes"], ("play",))
     if core.file_sha256(aab) != manifest["aabSha256"]:
         raise public.DeliveryError("MISMATCH", "bundle differs from approved artifact")
@@ -316,7 +303,7 @@ def deliver(
         )
         release = {
             "name": release_name(manifest),
-            "versionCodes": ["6"],
+            "versionCodes": [str(code)],
             "status": "completed",
             "releaseNotes": [
                 {"language": k, "text": v} for k, v in manifest["releaseNotes"].items()
@@ -342,7 +329,7 @@ def deliver(
 
 def upload(play: core.GooglePlay, edit: str, aab: Path, manifest: dict[str, Any]) -> dict[str, Any]:
     code, sha = play.upload_bundle(edit, aab)
-    if (code, sha) != (6, manifest["aabSha256"]):
+    if (code, sha) != (VERSION_CODE, manifest["aabSha256"]):
         raise public.DeliveryError("MISMATCH", "Google Play upload identity differs")
     return {"versionCode": code, "sha256": sha}
 
@@ -355,8 +342,8 @@ def commit(play: core.GooglePlay, edit: str) -> dict[str, Any]:
 def journal_for(
     github: public.GitHub, manifest: dict[str, Any], *, create: bool = True
 ) -> public.Journal:
-    tag = "play-production-6"
-    found = [r for r in github.pages("releases") if r.get("tag_name") == tag]
+    notes.require_production(manifest)
+    found = [r for r in github.pages("releases") if r.get("tag_name") == JOURNAL_TAG]
     if len(found) > 1:
         raise public.DeliveryError("CONFLICT", "duplicate Play production journal")
     if not found and not create:
@@ -369,10 +356,10 @@ def journal_for(
                 "POST",
                 "releases",
                 json={
-                    "tag_name": tag,
+                    "tag_name": JOURNAL_TAG,
                     "target_commitish": manifest["sourceSha"],
                     "body": digest(manifest),
-                    "name": "Google Play production 1.1.0 (6)",
+                    "name": f"Google Play production {RELEASE_LABEL}",
                     "draft": True,
                     "prerelease": False,
                 },
@@ -407,9 +394,9 @@ def preflight_failure(manifest: dict[str, Any], *, outcome: str, run_id: int) ->
     public.integer(run_id, minimum=1)
     if (
         manifest.get("schema") != "talentforge-play-production/1"
-        or manifest.get("versionName") != "1.1.0"
+        or manifest.get("versionName") != VERSION_NAME
         or type(manifest.get("versionCode")) is not int
-        or manifest["versionCode"] != 6
+        or manifest["versionCode"] != VERSION_CODE
     ):
         raise public.DeliveryError("CONTRACT", "invalid preflight alert release")
     for key in ("sourceSha", "workflowSha"):
@@ -429,7 +416,7 @@ def preflight_failure(manifest: dict[str, Any], *, outcome: str, run_id: int) ->
 
 
 def preflight_alert_journal(github: public.GitHub, report: dict[str, Any]) -> public.AssetJournal:
-    # Separate from play-production-6: an early refusal must not create/adopt a release journal.
+    # An early refusal must not create or adopt a delivery journal.
     expected = preflight_failure(
         public.obj(report.get("manifest")),
         outcome=public.string(report.get("outcome")),
@@ -499,14 +486,14 @@ def notify(report: dict[str, Any], client: httpx.Client) -> dict[str, Any]:
                 client,
                 config["TELEGRAM_BOT_TOKEN"],
                 config["TELEGRAM_CHAT_ID"],
-                "Google Play Production 1.1.0 (6): BLOCKED (OTA preflight)\n"
+                f"Google Play Production {RELEASE_LABEL}: BLOCKED (OTA preflight)\n"
                 + report["detail"]
                 + "\n"
                 + f"https://github.com/{github.repository}/actions/runs/{report['runId']}",
             ),
         )
     identity = public.string(report.get("manifestSha256"))
-    found = [r for r in github.pages("releases") if r.get("tag_name") == "play-production-6"]
+    found = [r for r in github.pages("releases") if r.get("tag_name") == JOURNAL_TAG]
     if not found:
         return {
             "status": "NOT_SENT",
@@ -539,7 +526,7 @@ def notify(report: dict[str, Any], client: httpx.Client) -> dict[str, Any]:
             client,
             config["TELEGRAM_BOT_TOKEN"],
             config["TELEGRAM_CHAT_ID"],
-            "Google Play Production 1.1.0 (6): " + event["status"] + "\n" + event["detail"],
+            f"Google Play Production {RELEASE_LABEL}: " + event["status"] + "\n" + event["detail"],
         ),
     )
 
@@ -554,6 +541,7 @@ def main() -> int:
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--source-repo", type=Path)
     parser.add_argument("--directory", type=Path)
+    parser.add_argument("--legacy-closed", action="store_true")
     parser.add_argument("--outcome", choices=("failure", "cancelled"))
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
@@ -590,7 +578,19 @@ def main() -> int:
     try:
         gate = core.read_json_object(args.gate)
         if args.command == "notes":
-            value = release_notes(args.repo, gate, gate["sourceSha"])
+            if args.legacy_closed:
+                version = gate["android"]
+                name, code = version["versionName"], version["versionCode"]
+                if "android" not in gate["platforms"] or all(
+                    name != scoped_name and code != scoped_code
+                    for scoped_name, scoped_code in notes.NOTES_DIRS
+                ):
+                    return 0
+                value = notes.load(
+                    args.repo, name, code, tuple(notes.LIMITS), revision=gate["sourceSha"]
+                )
+            else:
+                value = release_notes(args.repo, gate, gate["sourceSha"])
         else:
             value = prepare(gate, args.directory, args.source_repo)
             identity = digest(value)
@@ -634,7 +634,7 @@ def main() -> int:
                     value = deliver(
                         ProductionPlay(account, client),
                         value,
-                        args.directory / "TalentForge-1.1.0-6.aab",
+                        args.directory / f"{ARTIFACT_STEM}.aab",
                         journal,
                         verify=verify,
                     )
@@ -647,7 +647,6 @@ def main() -> int:
         ValueError,
         KeyError,
         TypeError,
-        subprocess.CalledProcessError,
     ) as error:
         value = {
             "status": error.code if isinstance(error, core.DeliveryError) else "CONFIG",

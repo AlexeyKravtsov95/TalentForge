@@ -287,3 +287,38 @@ For `play_target=production`, protected approval, localized RU/EN notes, new env
 configuration and owner-run verify/deliver commands, see the
 [M7 production runbook](m7-android-1.1.0/production-delivery.md).
 The default `play_target=closed` retains the existing closed-test path.
+
+## Android 1.2.0 (7): Production path
+
+W1.09 allows new production delivery for Android `1.2.0 (7)`. The source must be on
+`main` and have successful CI and Mobile CI for its exact SHA. See the
+[version allocation](android-versioning.md#9-w109--android-120-7) and the
+[owner upgrade checklist](w1-android-1.2.0/upgrade-acceptance.md).
+
+1. In a separately authorized release window, run **Store delivery** from `main` with
+   `revision=<exact main SHA>`, `platforms=android`, `mode=verify`,
+   `play_target=production`, `apk_stores=both`, and `include_play=false`.
+   Confirm all three code checks, production permission, fresh signed OTA catalog and
+   active release, signed APK/AAB validation and both artifact hashes.
+2. Complete installed-app upgrade acceptance. Immediately before the first upload, recheck
+   occupied codes in **all three stores**, including existing drafts, test tracks and any
+   unpublished binaries. Record the check and pause on an occupied code, unknown state,
+   or conflicting pending release. Resolve past deliveries through their own journal
+   and owner-controlled process.
+3. For an explicitly authorized production delivery, dispatch the same inputs with
+   `mode=deliver`. Review the **deliver run's** artifact digests and notes. Approve the
+   `google-play-production` and `android-public-release` protected environments.
+   The workflow rechecks OTA after approval and observes store state before attempting
+   uploads. Keep the same run and exact signed bytes for any retry.
+4. Track submission and availability per store. The Play AAB digest is bound to the identity
+   in `play-production-7`. Both APK stores use the byte-identical APK approved in
+   `android-store-7`. Telegram reports the observed transition or refusal. With scheduled
+   reconciliation outside W1.09, confirm subsequent moderation and availability in the consoles.
+   Keep the scheduled workflow in its existing scope and activation state.
+
+[EN](w1-android-1.2.0/notes-en.txt) and [RU](w1-android-1.2.0/notes-ru.txt) notes come from the
+exact release source. Google Play and AppGallery receive both locales. RuStore's draft API
+takes one `whatsNew` string, so delivery sends RU. EN is available in the approved manifest.
+[Google Play notes limits](https://support.google.com/googleplay/android-developer/answer/9859348?hl=en) ·
+[AppGallery localized update](https://developer.huawei.com/consumer/en/doc/AppGallery-connect-References/agcapi-language-info-update-0000001158245057/) ·
+[RuStore draft contract](https://www.rustore.ru/help/en/work-with-rustore-api/api-upload-publication-app/create-draft-version).

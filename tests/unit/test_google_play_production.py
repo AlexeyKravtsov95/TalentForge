@@ -49,8 +49,8 @@ class Play(legacy.FakePlay):
         if request.method == "PUT":
             for edit in self.edits.values():
                 if "3" in edit["bundles"]:
-                    edit["bundles"]["6"] = edit["bundles"].pop("3")
-            return httpx.Response(200, json={**response.json(), "versionCode": 6})
+                    edit["bundles"]["7"] = edit["bundles"].pop("3")
+            return httpx.Response(200, json={**response.json(), "versionCode": 7})
         return response
 
     def production(self, key: rsa.RSAPrivateKey) -> Any:
@@ -68,7 +68,8 @@ def delivery(tmp_path: Path) -> tuple[Any, ...]:
     aab = tmp_path / "release.aab"
     aab.write_bytes(b"approved bundle")
     manifest = {
-        "versionCode": 6,
+        "versionCode": 7,
+        "versionName": "1.2.0",
         "aabSha256": p.core.file_sha256(aab),
         "releaseNotes": {"ru-RU": "RU notes", "en-US": "EN notes"},
     }
@@ -91,18 +92,21 @@ def test_production_notes_commit_and_repeat_never_uploads_twice(delivery: tuple[
 @pytest.mark.parametrize("track", ["alpha", "internal", "wear:production", "production"])
 def test_occupied_code_in_any_track_prevents_upload(delivery: tuple[Any, ...], track: str) -> None:
     fake, api, aab, manifest, journal = delivery
-    fake.tracks[track] = [{"versionCodes": ["6"], "status": "draft"}]
+    fake.tracks[track] = [{"versionCodes": ["7"], "status": "draft"}]
     with pytest.raises(public.DeliveryError, match="CONFLICT"):
         p.deliver(api, manifest, aab, journal, verify=False)
     assert not any("session" in c for c in fake.calls)
 
 
-@pytest.mark.parametrize("code", [5, 7, "6", True, None])
+@pytest.mark.parametrize("code", [5, 6, 8, "7", 7.0, True, None])
 def test_wrong_version_code_fails_before_api(delivery: tuple[Any, ...], code: Any) -> None:
     fake, api, aab, manifest, journal = delivery
     manifest["versionCode"] = code
-    with pytest.raises(public.DeliveryError, match="GATE"):
+    with pytest.raises(
+        p.core.DeliveryError, match=r"production requires Android 1.2.0 \(7\)"
+    ) as error:
         p.deliver(api, manifest, aab, journal, verify=False)
+    assert error.value.code == "GATE"
     assert fake.calls == []
 
 
@@ -246,11 +250,11 @@ def test_track_code_types_format_range_and_duplicates_remain_strict(
 
 @pytest.mark.parametrize("status", ["draft", "completed", "inProgress", "halted"])
 @pytest.mark.parametrize("track", ["alpha", "production"])
-def test_code_six_in_a_release_is_never_uploaded_again(
+def test_code_seven_in_a_release_is_never_uploaded_again(
     delivery: tuple[Any, ...], status: str, track: str
 ) -> None:
     fake, api, aab, manifest, journal = delivery
-    fake.tracks[track] = [{"status": status, "versionCodes": ["6"]}]
+    fake.tracks[track] = [{"status": status, "versionCodes": ["7"]}]
     with pytest.raises(public.DeliveryError, match="CONFLICT"):
         p.deliver(api, manifest, aab, journal, verify=False)
     assert not any(c.startswith("PUT ") or ":commit" in c for c in fake.calls)
@@ -258,7 +262,7 @@ def test_code_six_in_a_release_is_never_uploaded_again(
 
 
 @pytest.mark.parametrize("resource", ["bundles", "apks"])
-def test_unassigned_binary_code_six_is_never_uploaded_again(
+def test_unassigned_binary_code_seven_is_never_uploaded_again(
     delivery: tuple[Any, ...], resource: str
 ) -> None:
     fake, api, aab, manifest, journal = delivery
@@ -266,9 +270,9 @@ def test_unassigned_binary_code_six_is_never_uploaded_again(
 
     def handler(request: httpx.Request) -> httpx.Response:
         if request.method == "GET" and request.url.path.endswith("/" + resource):
-            row = {"versionCode": 6, "sha256": manifest["aabSha256"]}
+            row = {"versionCode": 7, "sha256": manifest["aabSha256"]}
             if resource == "apks":
-                row = {"versionCode": 6, "binary": {"sha256": manifest["aabSha256"]}}
+                row = {"versionCode": 7, "binary": {"sha256": manifest["aabSha256"]}}
             return httpx.Response(200, json={resource: [row]})
         return original(request)
 
@@ -403,22 +407,42 @@ def test_invalid_notes_fail_before_api(delivery: tuple[Any, ...], bad: Any) -> N
 
 @pytest.mark.parametrize("content", [None, b"\xff", b" \n", b"\xef\xbb\xbfBOM", b"bad\x00text"])
 def test_missing_invalid_utf8_or_empty_file(tmp_path: Path, content: bytes | None) -> None:
-    directory = tmp_path / notes.NOTES_DIR
+    directory = tmp_path / notes.NOTES_DIRS[("1.2.0", 7)]
     directory.mkdir(parents=True)
     (directory / "notes-en.txt").write_text("EN", encoding="utf-8")
     if content is not None:
         (directory / "notes-ru.txt").write_bytes(content)
     with pytest.raises(p.core.DeliveryError):
-        notes.load(tmp_path, "1.1.0", 6, ("play",))
+        notes.load(tmp_path, "1.2.0", 7, ("play",))
 
 
 def test_real_release_files_and_store_limits() -> None:
-    texts = notes.load(legacy.ROOT, "1.1.0", 6, tuple(notes.LIMITS))
+    texts = notes.load(legacy.ROOT, "1.2.0", 7, tuple(notes.LIMITS))
+    assert texts != notes.load(legacy.ROOT, "1.1.0", 6, tuple(notes.LIMITS))
     assert texts["ru-RU"] != texts["en-US"]
     notes.validate({"ru-RU": "r" * 5000, "en-US": "E"}, ("rustore",))
     for store in ("play", "appgallery"):
         with pytest.raises(p.core.DeliveryError):
             notes.validate({"ru-RU": "r" * 501, "en-US": "E"}, (store,))
+
+
+def test_prepare_binds_version_seven_artifacts_notes_and_hashes(tmp_path: Path) -> None:
+    apk, apk_report, aab, aab_report = legacy.android_files(tmp_path)
+    version = {"versionName": "1.2.0", "versionCode": 7}
+    for path, report, suffix in ((apk, apk_report, "apk"), (aab, aab_report, "aab")):
+        path.rename(tmp_path / f"TalentForge-1.2.0-7.{suffix}")
+        report["package"].update(version)
+        p.core.write_json(tmp_path / f"{suffix}-report.json", report)
+
+    manifest = p.prepare(legacy.gate(android=version), tmp_path, legacy.ROOT)
+    assert {key: manifest[key] for key in version} == version
+    assert manifest["apkSha256"] == apk_report["apk"]["sha256"]
+    assert manifest["aabSha256"] == aab_report["bundle"]["sha256"]
+    assert manifest["releaseNotes"] == notes.load(legacy.ROOT, "1.2.0", 7, tuple(notes.LIMITS))
+    with pytest.raises(p.core.DeliveryError, match="production requires Android"):
+        p.prepare(
+            legacy.gate(android={"versionName": "1.1.0", "versionCode": 6}), tmp_path, legacy.ROOT
+        )
 
 
 @pytest.mark.parametrize(
@@ -455,14 +479,17 @@ def test_combined_delivery_holds_apk_stores_when_production_approval_fails() -> 
     )
 
 
-def test_localized_manifest_keeps_legacy_identity_and_uses_russian_notes() -> None:
+@pytest.mark.parametrize(("name", "code"), [("1.1.0", 6), ("1.2.0", 7)])
+def test_localized_manifest_keeps_legacy_identity_and_uses_russian_notes(
+    name: str, code: int
+) -> None:
     old = apk_tests.manifest()
     assert public.Release.parse(old).value == old
     value = {
         **old,
         "schema": "talentforge-android-public/2",
-        "versionCode": 6,
-        "versionName": "1.1.0",
+        "versionCode": code,
+        "versionName": name,
         "whatsNew": "RU",
         "releaseNotes": {"ru-RU": "RU", "en-US": "EN"},
     }
@@ -480,17 +507,17 @@ def test_appgallery_localized_notes_precede_submit_and_lost_receipt_stops(
         {
             **old.value,
             "schema": "talentforge-android-public/2",
-            "versionCode": 6,
-            "versionName": "1.1.0",
+            "versionCode": 7,
+            "versionName": "1.2.0",
             "whatsNew": "RU",
             "releaseNotes": {"ru-RU": "RU", "en-US": "EN"},
         }
     )
     fake = apk_tests.HuaweiStore(release)
     fake.packages = [
-        {"pkgVersion": "p6", "versionCode": 6, "shaCode": release.apk_hash, "packageSize": 12}
+        {"pkgVersion": "p7", "versionCode": 7, "shaCode": release.apk_hash, "packageSize": 12}
     ]
-    fake.state.update(releaseState=7, versionCode=6, versionId="p6")
+    fake.state.update(releaseState=7, versionCode=7, versionId="p7")
     writes = []
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -535,8 +562,8 @@ def test_rustore_uses_current_russian_text_before_upload_error(tmp_path: Path) -
         {
             **old.value,
             "schema": "talentforge-android-public/2",
-            "versionCode": 6,
-            "versionName": "1.1.0",
+            "versionCode": 7,
+            "versionName": "1.2.0",
             "whatsNew": "RU",
             "releaseNotes": {"ru-RU": "RU", "en-US": "EN"},
         }
@@ -582,9 +609,47 @@ def test_apk_audit_blocks_pending_version5_without_touching_its_journal(
     store.created = True
     api = public.RuStore(httpx.Client(transport=httpx.MockTransport(store.handler)), "token")
     monkeypatch.setattr(public, "store_api", lambda *_: api)
-    result = public.audit_stores(api.client, ["rustore"], "119465493", 6)
+    result = public.audit_stores(api.client, ["rustore"], "119465493", 7)
     assert result["rustore"]["status"] == "CONFLICT"
     assert store.uploads == store.submissions == 0
+
+
+@pytest.mark.parametrize("consumed", [7, 8])
+def test_apk_store_audit_detects_occupied_release_code(
+    monkeypatch: pytest.MonkeyPatch, consumed: int
+) -> None:
+    def handle(request: httpx.Request) -> httpx.Response:
+        assert request.method == "GET"
+        if request.url.path.endswith("/version"):
+            return httpx.Response(
+                200,
+                json={
+                    "code": "OK",
+                    "body": {
+                        "pageNumber": 0,
+                        "totalPages": 1,
+                        "totalElements": 1,
+                        "content": [
+                            {"versionCode": consumed, "versionId": 2, "versionStatus": "ACTIVE"}
+                        ],
+                    },
+                },
+            )
+        return huawei.handler(request)
+
+    huawei = apk_tests.HuaweiStore(public.Release.parse(apk_tests.manifest()))
+    huawei.packages = [{"versionCode": consumed, "pkgVersion": "existing", "packageSize": 12}]
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        stores = {
+            "rustore": public.RuStore(client, "token"),
+            "appgallery": public.AppGallery(client, "119465493", "jwt"),
+        }
+        monkeypatch.setattr(public, "store_api", lambda _client, store, _app_id: stores[store])
+        report = public.audit_stores(client, ("rustore", "appgallery"), "119465493", 7)
+    assert {store: value["status"] for store, value in report.items()} == {
+        "rustore": "CONFLICT",
+        "appgallery": "CONFLICT",
+    }
 
 
 def test_partial_stores_keep_independent_results() -> None:
@@ -605,7 +670,7 @@ def test_closed_testing_accepts_localized_notes_without_production_access(
     fake.denied = True
     result = legacy.d.play_deliver(
         api,
-        gate=legacy.gate(android={"versionName": "1.1.0", "versionCode": 6}),
+        gate=legacy.gate(android={"versionName": "1.2.0", "versionCode": 7}),
         aab=aab,
         track="alpha",
         release_status="completed",
@@ -618,7 +683,7 @@ def test_closed_testing_accepts_localized_notes_without_production_access(
 
 def test_higher_code_and_changed_artifact_are_refused(delivery: tuple[Any, ...]) -> None:
     fake, api, aab, manifest, journal = delivery
-    fake.bundles[7] = "f" * 64
+    fake.bundles[8] = "f" * 64
     with pytest.raises(public.DeliveryError, match="CONFLICT"):
         p.deliver(api, manifest, aab, journal, verify=False)
     fake.calls.clear()
@@ -682,7 +747,7 @@ def test_production_telegram_is_journaled_and_never_repeated(
             assert path == "releases"
             return [
                 {
-                    "tag_name": "play-production-6",
+                    "tag_name": "play-production-7",
                     "body": "a" * 64,
                     "id": 1,
                     "author": {"login": "github-actions[bot]"},
@@ -693,6 +758,7 @@ def test_production_telegram_is_journaled_and_never_repeated(
 
     def send(*args: Any) -> Any:
         sent.append(args[-1])
+        assert "Production 1.2.0 (7)" in args[-1]
         if lost:
             raise public.DeliveryError("UNKNOWN", "Telegram response lost")
         return {"status": "SENT"}
@@ -712,6 +778,61 @@ def test_production_telegram_is_journaled_and_never_repeated(
     assert len(sent) == 1
 
 
+def test_play_ignores_historical_journal_even_with_matching_digest(
+    delivery: tuple[Any, ...], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _, _, _, manifest, _ = delivery
+    identity = p.digest(manifest)
+    old = {"id": 6, "tag_name": "play-production-6", "body": identity}
+    monkeypatch.setattr(public.GitHub, "pages", lambda *_: [old])
+    monkeypatch.setattr(
+        public.GitHub, "call", lambda *_: pytest.fail("verify must not mutate any journal")
+    )
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda _: pytest.fail("unexpected HTTP"))
+    ) as client:
+        github = public.GitHub(client, "owner/repo", "test")
+        assert isinstance(p.journal_for(github, manifest, create=False), public.MemoryJournal)
+
+
+@pytest.mark.parametrize("old_id", [5, 6])
+@pytest.mark.parametrize("command", ["reconcile", "notify"])
+def test_version_seven_delivery_refuses_historical_apk_journal(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, old_id: int, command: str
+) -> None:
+    for key in ("GH_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):
+        monkeypatch.setenv(key, "test")
+    monkeypatch.setenv("GITHUB_REF", p.core.MAIN_REF)
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+
+    def call(_github: Any, method: str, path: str) -> dict[str, Any]:
+        assert (method, path) == ("GET", f"releases/{old_id}")
+        return {"id": old_id, "tag_name": f"android-store-{old_id}"}
+
+    monkeypatch.setattr(public.GitHub, "call", call)
+    monkeypatch.setattr(
+        public, "reconcile_releases", lambda *_: pytest.fail("historical store mutation")
+    )
+    monkeypatch.setattr(
+        public, "notify_releases", lambda *_: pytest.fail("historical journal mutation")
+    )
+    report = tmp_path / "report.json"
+    p.core.write_json(report, {"releases": [], "errors": []})
+    args = [
+        command,
+        "--release-id",
+        str(old_id),
+        "--version-code",
+        "7",
+        "--reports",
+        str(report),
+        "--out",
+        str(tmp_path / "out.json"),
+    ]
+    with pytest.raises(public.DeliveryError, match="outside selected"):
+        public.run(public.parse_args(args))
+
+
 def test_release_delivery_changes_trigger_mobile_artifact_validation() -> None:
     workflow = (legacy.ROOT / ".github/workflows/mobile-ci.yml").read_text()
     for path in (
@@ -720,6 +841,7 @@ def test_release_delivery_changes_trigger_mobile_artifact_validation() -> None:
         "scripts/android_release_notes.py",
         "scripts/google_play_production.py",
         "docs/release/m7-android-1.1.0/notes-*.txt",
+        "docs/release/w1-android-1.2.0/notes-*.txt",
         ".github/workflows/store-delivery.yml",
     ):
         assert f'      - "{path}"' in workflow
@@ -770,8 +892,8 @@ def test_preflight_failure_report_exists_without_preflight_json(
         "schema": "talentforge-play-production/1",
         "sourceSha": "a" * 40,
         "workflowSha": "b" * 40,
-        "versionCode": 6,
-        "versionName": "1.1.0",
+        "versionCode": 7,
+        "versionName": "1.2.0",
     }
     result = p.preflight_failure(manifest, outcome=outcome, run_id=123)
     assert result["status"] == "GATE" and result["phase"] == "ota-preflight"
@@ -800,8 +922,8 @@ def test_early_preflight_telegram_works_without_production_journal_and_deduplica
         "schema": "talentforge-play-production/1",
         "sourceSha": "a" * 40,
         "workflowSha": "b" * 40,
-        "versionCode": 6,
-        "versionName": "1.1.0",
+        "versionCode": 7,
+        "versionName": "1.2.0",
     }
     report = p.preflight_failure(manifest, outcome="failure", run_id=123)
     journal = public.MemoryJournal()
@@ -857,8 +979,8 @@ def test_preflight_failure_cli_preserves_report_when_ota_report_is_missing(
         "schema": "talentforge-play-production/1",
         "sourceSha": "a" * 40,
         "workflowSha": "b" * 40,
-        "versionCode": 6,
-        "versionName": "1.1.0",
+        "versionCode": 7,
+        "versionName": "1.2.0",
     }
     (tmp_path / "production-manifest.json").write_text(json.dumps(manifest))
     monkeypatch.setenv("APPROVED_PRODUCTION_SHA256", p.digest(manifest))
@@ -973,8 +1095,8 @@ def test_invalid_early_report_cannot_send_or_claim_publication(
         "schema": "talentforge-play-production/1",
         "sourceSha": "a" * 40,
         "workflowSha": "b" * 40,
-        "versionCode": 6,
-        "versionName": "1.1.0",
+        "versionCode": 7,
+        "versionName": "1.2.0",
     }
     report = {**p.preflight_failure(manifest, outcome="failure", run_id=123), **change}
     for key in ("GITHUB_REPOSITORY", "GH_TOKEN", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"):

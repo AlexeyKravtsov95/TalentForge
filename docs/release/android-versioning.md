@@ -67,7 +67,8 @@ with that code yet.
 | 3 | | Google Play upload, track `alpha` | | `c24387e66aa1d2b3ee9a9b31f60310dc50648fb588659aa259916a19e293ac01` | Google Play `alpha` (date not recorded) |
 | 4 | `e07d7825d3ddbe5de3a68d5536595dbe8ab9d048` (merge of [#95](https://github.com/AlexeyKravtsov95/TalentForge/pull/95)) | test build, OTA ON: first [Store delivery](ci-delivery.md), track `alpha` | `25febe10c387b04ede5009e471f4a294510a150175b32c4844d465f11ec1db2d` | `66d6da923f261c40e32057b4399f7b458966031799b6cd98ef1d14e852e98f43` | AAB: Google Play `alpha`, `completed` (2026-10-27 UTC, run [40540792139](https://github.com/AlexeyKravtsov95/TalentForge/actions/runs/40540792139)). APK: run artifact only, not uploaded to RuStore or AppGallery |
 | 5 | `9e9d9e188c5a0a10c2e573640b0e0d171f9eebf5` | approved public UX APK, OTA ON; delivery incomplete, retain these exact bytes | `ec2d62fe461d688cfc2c7aa674bfc44d4ef6deac4d6c35480984170d45fa0526` | not selected | 2026-11-03 UTC: RuStore draft `2064929703`, original upload OK inferred from pinned postcondition failure; scoped acknowledgement recovery prepared, not yet executed. AppGallery stopped before upload at the missing Russian bucket allowlist entry. Neither store confirmed PUBLISHED. [Run 41696390880](https://github.com/AlexeyKravtsov95/TalentForge/actions/runs/41696390880), durable journal ID `433118574` |
-| 6 | PR [#146](https://github.com/AlexeyKravtsov95/TalentForge/pull/146), final RC SHA in PR Actions | 1.1.0 RC; version allocated after owner verified all three consoles on 2026-11-14; **not uploaded or published** | not built | not built | **none** — repeat live version conflict check before first upload |
+| 6 | PR [#146](https://github.com/AlexeyKravtsov95/TalentForge/pull/146) | 1.1.0; allocated on 2026-11-14 | | | Consumed by 2026-12-01 per owner confirmation in §9. Exact upload dates, artifact digests and publication status are unrecorded here. |
+| 7 | W1.09 | 1.2.0 RC; allocated on 2026-12-01 (§9) | Pending | Pending | No W1.09 store upload. Recheck all three stores before first upload. |
 
 Code `2` is consumed (owner, 2026-10-26): it was uploaded to Google Play with OTA ON. Its commit,
 SHA-256 values and upload date are not recorded here.
@@ -229,3 +230,17 @@ Version 5 remains a separate unresolved delivery history, tracked by the immutab
 **Android-only implementation:** `mobile/composeApp/build.gradle.kts` changes two values in `android.defaultConfig`. The iOS `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION`, store-delivery workflows, OTA schema/pins, local build repository and game engine stay untouched. Android signed deliverables still require both existing Gradle tasks with production OTA ON, exact-source CI, app-signing certificate match for APK and Play upload-key match for AAB.
 
 See [M7 RC QA report](m7-android-1.1.0-rc.md), [non-destructive 1.0.0 (5) → 1.1.0 (6) acceptance checklist](m7-android-1.1.0/upgrade-acceptance.md), and [RU](m7-android-1.1.0/notes-ru.txt) / [EN](m7-android-1.1.0/notes-en.txt) release notes. A version bump alone is not an RC sign-off.
+
+## 9. W1.09 — Android 1.2.0 (7)
+
+On **2026-12-01**, the owner confirmed that the highest consumed Android `versionCode` across
+Google Play, RuStore and Huawei AppGallery is **6** and authorized `versionName = "1.2.0"`,
+`versionCode = 7` and production delivery preparation. The allocation is based on the owner's
+console confirmation. The approval for submission remains a separate decision on the exact
+signed artifacts.
+
+**PREPARED.** The release is scoped to `play-production-7` and `android-store-7`. Recheck all
+three stores immediately before the first upload, including drafts, all Play tracks and binaries,
+and AppGallery testing packages. If code 7 or a higher code is occupied, stop and record the
+conflict for a new owner decision. See the [W1.09 RC](w1-09-android-1.2.0-rc.md) and
+[production runbook](ci-delivery.md#android-120-7-production-path).

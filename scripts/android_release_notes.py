@@ -2,14 +2,29 @@
 
 from __future__ import annotations
 
+import subprocess
 from pathlib import Path
 from typing import Any
 
 import store_delivery as core
 
-NOTES_DIR = Path("docs/release/m7-android-1.1.0")
+PRODUCTION_VERSION = ("1.2.0", 7)
+NOTES_DIRS = {
+    ("1.1.0", 6): Path("docs/release/m7-android-1.1.0"),
+    PRODUCTION_VERSION: Path("docs/release/w1-android-1.2.0"),
+}
 LANGUAGES = ("ru-RU", "en-US")
 LIMITS = {"play": 500, "rustore": 5000, "appgallery": 500}
+
+
+def require_production(version: dict[str, Any]) -> tuple[str, int]:
+    name, code = PRODUCTION_VERSION
+    if (
+        type(version.get("versionCode")) is not int
+        or (version.get("versionName"), version["versionCode"]) != PRODUCTION_VERSION
+    ):
+        raise core.DeliveryError("GATE", f"production requires Android {name} ({code})")
+    return PRODUCTION_VERSION
 
 
 def validate(notes: Any, stores: tuple[str, ...]) -> dict[str, str]:
@@ -33,15 +48,29 @@ def validate(notes: Any, stores: tuple[str, ...]) -> dict[str, str]:
 
 
 def load(
-    repo: Path, version_name: str, version_code: int, stores: tuple[str, ...]
+    repo: Path,
+    version_name: str,
+    version_code: int,
+    stores: tuple[str, ...],
+    *,
+    revision: str | None = None,
 ) -> dict[str, str]:
-    if version_name != "1.1.0" or type(version_code) is not int or version_code != 6:
-        raise core.DeliveryError("GATE", "M7 release notes are only for Android 1.1.0 (6)")
+    version = (version_name, version_code)
+    if type(version_name) is not str or type(version_code) is not int or version not in NOTES_DIRS:
+        raise core.DeliveryError("GATE", "Android release does not have approved scoped notes")
     try:
-        notes = {
-            language: (repo / NOTES_DIR / f"notes-{short}.txt").read_text(encoding="utf-8").strip()
-            for language, short in zip(LANGUAGES, ("ru", "en"), strict=True)
-        }
-    except (OSError, UnicodeError):
+        notes = {}
+        for language, short in zip(LANGUAGES, ("ru", "en"), strict=True):
+            path = NOTES_DIRS[version] / f"notes-{short}.txt"
+            if revision is None:
+                data = (repo / path).read_bytes()
+            else:
+                data = subprocess.run(
+                    ["git", "-C", str(repo), "show", f"{revision}:{path}"],
+                    check=True,
+                    capture_output=True,
+                ).stdout
+            notes[language] = data.decode("utf-8").strip()
+    except (OSError, UnicodeError, subprocess.CalledProcessError):
         raise core.DeliveryError("CONFIG", "missing or non-UTF-8 release notes") from None
     return validate(notes, stores)
