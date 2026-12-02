@@ -96,8 +96,9 @@ class AdaptiveSpecializationTabsUiTest {
             onNodeWithText(first).performClick()
             assertActiveTab(first)
             // Browsing the strip itself reveals tabs without switching the tree.
+            val tabY = onNodeWithText(first).fetchSemanticsNode().boundsInRoot.center.y
             onRoot().performTouchInput {
-                swipe(Offset(290f, 68f), Offset(52f, 68f), durationMillis = 280)
+                swipe(Offset(290f, tabY), Offset(52f, tabY), durationMillis = 280)
             }
             onNodeWithText(first).assertIsSelected()
             val browsedTab = onNodeWithText(third).fetchSemanticsNode()
