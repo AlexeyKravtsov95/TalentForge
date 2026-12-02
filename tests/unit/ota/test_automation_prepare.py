@@ -6,6 +6,7 @@ import copy
 import io
 import json
 import zipfile
+from datetime import datetime, tzinfo
 
 import httpx
 import pytest
@@ -568,6 +569,13 @@ def test_cli_proposes_from_verified_ci_and_refetches_artifact(
         p.httpx, "Client", lambda **kw: client_type(transport=httpx.MockTransport(handler), **kw)
     )
     monkeypatch.setattr(p, "production_keyring", lambda path: KEYRING)
+
+    class FixedDateTime(datetime):
+        @classmethod
+        def now(cls, tz: tzinfo | None = None) -> datetime:
+            return NOW.astimezone(tz) if tz is not None else NOW.replace(tzinfo=None)
+
+    monkeypatch.setattr(p, "datetime", FixedDateTime)
     for key, value in {
         "GITHUB_REPOSITORY": p.REPOSITORY,
         "GITHUB_RUN_ID": "6000",
