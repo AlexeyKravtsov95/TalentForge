@@ -4,8 +4,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
@@ -37,13 +39,17 @@ class TalentTreeHeaderLayoutUiTest {
     @get:Rule val language = AppLanguageRule()
 
     @Test
-    fun localizedTitlesAndCounterFitAtPhoneAndTabletWidths() {
-        val windows = listOf(320 to 568, 360 to 740, 390 to 844, 412 to 915, 915 to 412, 1280 to 800)
+    fun toolbarKeepsItsControlsAndCounterAtPhoneAndTabletWidths() {
+        val windows = listOf(
+            320 to 568, 360 to 740, 390 to 844, 412 to 915,
+            568 to 320, 599 to 800, 600 to 800, 915 to 412, 1280 to 800,
+        )
         for (locale in AppLanguage.entries) {
             language.language = locale
             val copy = ShellCopy.of(locale)
             val labels = EditorCopy.of(locale)
             for ((width, height) in windows) {
+                val wide = width >= 600
                 for (scale in listOf(1f, 1.3f, 2f)) {
                     val tokens = copy.unnamedTitles.keys.toList()
                     var token by mutableStateOf(tokens.first())
@@ -53,7 +59,7 @@ class TalentTreeHeaderLayoutUiTest {
                         setContent {
                             CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
                                 TalentForgeTheme {
-                                    val tabs = if (width > height && height < 600) {
+                                    val tabs = if (wide && width > height && height < 600) {
                                         talentTreeLandscapeTabs(width.toFloat(), scale, tabCount = 3)
                                     } else {
                                         null
@@ -63,9 +69,11 @@ class TalentTreeHeaderLayoutUiTest {
                                         isDraft = name == null,
                                         spentPoints = spent,
                                         pointBudget = 51,
+                                        showHistoryInHeader = wide,
                                         canUndo = true,
                                         canRedo = true,
                                         onBack = {},
+                                        modifier = Modifier.testTag("toolbar"),
                                         onUndo = {},
                                         onRedo = {},
                                         onOpenBuildActions = {},
@@ -80,12 +88,24 @@ class TalentTreeHeaderLayoutUiTest {
                         val title = onNodeWithTag(TALENT_TREE_HEADER_TITLE_TAG, useUnmergedTree = true)
                         val points = onNodeWithTag(TALENT_TREE_HEADER_POINTS_TAG, useUnmergedTree = true)
                         val window = "$locale ${width}x$height at $scale"
+                        val toolbar = onNodeWithTag("toolbar")
+                        val back = onNodeWithContentDescription(labels.goBack)
+                        val menu = onNodeWithContentDescription(labels.buildActionsOpen)
                         for (classToken in tokens) {
                             runOnIdle { token = classToken }
                             val where = "$window $classToken"
                             val titleLayout = title.textLayout()
                             assertEquals(copy.unnamedTitle(classToken), titleLayout.layoutInput.text.text, where)
-                            titleLayout.assertFullyVisible("$where title")
+                            if (width > 320 || scale > 1f) {
+                                titleLayout.assertFullyVisible("$where title")
+                            }
+                            if (!wide && scale == 1f) {
+                                assertEquals(52f, toolbar.bounds().height, where)
+                                assertEquals(1, titleLayout.lineCount, where)
+                                assertTrue(back.bounds().right <= title.bounds().left, where)
+                                assertTrue(title.bounds().right <= points.bounds().left, where)
+                                assertTrue(points.bounds().right <= menu.bounds().left, where)
+                            }
                             points.textLayout().assertFullyVisible("$where counter")
                             if (width == 320 && scale == 2f) {
                                 assertTrue(title.bounds().bottom <= points.bounds().top, where)
@@ -107,15 +127,20 @@ class TalentTreeHeaderLayoutUiTest {
                         points.textLayout().assertFullyVisible("$window counter")
                         val titleBounds = title.bounds()
                         val counterBounds = points.bounds()
-                        val controls = listOf(labels.goBack, labels.undoAction, labels.redoAction, labels.buildActionsOpen)
-                            .map { onNodeWithContentDescription(it).bounds() }
-                        for (control in controls) {
+                        val history = listOf(labels.undoAction, labels.redoAction).map { onNodeWithContentDescription(it) }
+                        val controls = listOf(back, menu) + if (wide) history else emptyList()
+                        if (!wide) history.forEach { it.assertDoesNotExist() }
+                        if (!wide && scale == 1f) assertEquals(52f, toolbar.bounds().height, window)
+                        for (node in controls) {
+                            val control = node.bounds()
                             assertTrue(control.width >= 48f && control.height >= 48f, window)
                             assertFalse(control.overlaps(titleBounds) || control.overlaps(counterBounds), window)
                         }
+                        val toolbarHeight = toolbar.bounds().height
                         runOnIdle { spent = 9 }
                         onNodeWithText("9 / 51").assertExists()
-                        assertEquals(titleBounds, title.bounds(), "$window layout stays put when the counter gets shorter")
+                        assertEquals(toolbarHeight, toolbar.bounds().height, "$window the number of rows stays stable")
+                        assertEquals(titleBounds.topLeft, title.bounds().topLeft, "$window the title stays in place")
                     }
                 }
             }

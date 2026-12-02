@@ -503,7 +503,7 @@ class EditorLocalizationUiTest {
     // ------------------------------------------------------------------ 9. header
 
     @Test
-    fun headerButtonsAndTheirAccessibilityLabelsReadInBothLanguages() {
+    fun compactMenuKeepsLocalizedHistoryActionsWithFullTargets() {
         val warrior = productState("WARRIOR").copy(buildTitle = "Arms PvP")
         for (language in AppLanguage.entries) {
             val copy = EditorCopy.of(language)
@@ -511,8 +511,17 @@ class EditorLocalizationUiTest {
             onEditor(language, content = tree(warrior)) {
                 assertShows("Arms PvP", "0 / 51")
                 onNodeWithText("$warriorName · Forever").assertDoesNotExist()
-                assertA11y(copy.undoAction, copy.redoAction, copy.buildActionsOpen, copy.goBack)
-                if (language == AppLanguage.RUSSIAN) assertNoEnglishEditorCopy("header")
+                assertA11y(copy.buildActionsOpen, copy.goBack)
+                onNodeWithContentDescription(copy.undoAction).assertDoesNotExist()
+                onNodeWithContentDescription(copy.redoAction).assertDoesNotExist()
+
+                onNodeWithContentDescription(copy.buildActionsOpen).performClick()
+                assertShows(copy.undoAction, copy.redoAction)
+                for (label in listOf(copy.undoAction, copy.redoAction)) {
+                    val action = onNodeWithText(label).assertIsNotEnabled()
+                    assertTrue(action.fetchSemanticsNode().boundsInRoot.height >= 48f)
+                }
+                if (language == AppLanguage.RUSSIAN) assertNoEnglishEditorCopy("compact menu")
             }
         }
     }

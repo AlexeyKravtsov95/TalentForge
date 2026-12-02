@@ -28,6 +28,8 @@ import androidx.compose.ui.unit.dp
 import io.github.alexeykravtsov95.talentforge.allocation.BuildState
 import io.github.alexeykravtsov95.talentforge.ui.lang.AppLanguageRule
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
+import io.github.alexeykravtsov95.talentforge.ui.assertCompactHistoryActionEnabled
+import io.github.alexeykravtsov95.talentforge.ui.performTalentHistoryAction
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -375,8 +377,8 @@ class TalentTreeEditingUiTest {
         composeRule.onNodeWithText("3 / 51").assertExists()
         composeRule.onNodeWithText("Maxed").assertExists()
 
-        // ONE undo entry: a single header undo returns to 0/3
-        composeRule.onNodeWithContentDescription("Undo talent change").performClick()
+        // A single undo returns to 0/3
+        composeRule.performTalentHistoryAction("Undo talent change")
         composeRule.waitForIdle()
         composeRule.onNodeWithText("0 / 51").assertExists()
         composeRule.onNodeWithText("Available").assertExists()
@@ -385,16 +387,16 @@ class TalentTreeEditingUiTest {
     // ------------------------------------------------------------------ undo / redo
 
     @Test
-    fun undoAndRedoButtonsReflectTheHistories() {
+    fun compactUndoAndRedoActionsReflectTheHistories() {
         compose(readyState)
 
-        composeRule.onNodeWithContentDescription("Undo talent change").assertIsNotEnabled()
-        composeRule.onNodeWithContentDescription("Redo talent change").assertIsNotEnabled()
+        composeRule.assertCompactHistoryActionEnabled("Undo talent change", enabled = false)
+        composeRule.assertCompactHistoryActionEnabled("Redo talent change", enabled = false)
 
         spend("Improved Rend")
 
-        composeRule.onNodeWithContentDescription("Undo talent change").assertIsEnabled()
-        composeRule.onNodeWithContentDescription("Redo talent change").assertIsNotEnabled()
+        composeRule.assertCompactHistoryActionEnabled("Undo talent change", enabled = true)
+        composeRule.assertCompactHistoryActionEnabled("Redo talent change", enabled = false)
     }
 
     @Test
@@ -405,12 +407,12 @@ class TalentTreeEditingUiTest {
 
         composeRule.onNodeWithText("2 / 51").assertExists()
 
-        composeRule.onNodeWithContentDescription("Undo talent change").performClick()
+        composeRule.performTalentHistoryAction("Undo talent change")
         composeRule.waitForIdle()
         composeRule.onNodeWithText("1 / 51").assertExists()
         composeRule.onNode(hasTextExactly("Improved Rend", "1/3", "In progress")).assertExists()
 
-        composeRule.onNodeWithContentDescription("Redo talent change").performClick()
+        composeRule.performTalentHistoryAction("Redo talent change")
         composeRule.waitForIdle()
         composeRule.onNodeWithText("2 / 51").assertExists()
         composeRule.onNode(hasTextExactly("Improved Rend", "2/3", "In progress")).assertExists()
@@ -420,15 +422,15 @@ class TalentTreeEditingUiTest {
     fun newMutationAfterUndoClearsRedo() {
         compose(readyState)
         spend("Improved Rend")
-        composeRule.onNodeWithContentDescription("Undo talent change").performClick()
+        composeRule.performTalentHistoryAction("Undo talent change")
         composeRule.waitForIdle()
-        composeRule.onNodeWithContentDescription("Redo talent change").assertIsEnabled()
+        composeRule.assertCompactHistoryActionEnabled("Redo talent change", enabled = true)
 
         select("Deflection")
         composeRule.onNodeWithText("+").performClick()
         composeRule.waitForIdle()
 
-        composeRule.onNodeWithContentDescription("Redo talent change").assertIsNotEnabled()
+        composeRule.assertCompactHistoryActionEnabled("Redo talent change", enabled = false)
         composeRule.onNodeWithText("1 / 51").assertExists()
     }
 
@@ -499,7 +501,7 @@ class TalentTreeEditingUiTest {
         // the normal header Undo undoes the SPEND (back to the post-reset
         // empty build), proving the notice was dismissed rather than left to
         // promise the wrong undo
-        composeRule.onNodeWithContentDescription("Undo talent change").performClick()
+        composeRule.performTalentHistoryAction("Undo talent change")
         composeRule.waitForIdle()
         composeRule.onNodeWithText("0 / 51").assertExists()
         composeRule.onNode(hasTextExactly("Improved Rend", "0/3", "Available")).assertExists()
@@ -623,7 +625,7 @@ class TalentTreeEditingUiTest {
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText("0 / 51").assertExists()
-        composeRule.onNodeWithContentDescription("Undo talent change").assertIsNotEnabled()
+        composeRule.assertCompactHistoryActionEnabled("Undo talent change", enabled = false)
         composeRule.onNodeWithText("Talents reset · 0 points cleared").assertDoesNotExist()
     }
 
@@ -641,9 +643,9 @@ class TalentTreeEditingUiTest {
         composeRule.waitForIdle()
         composeRule.onNodeWithText("−").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithContentDescription("Undo talent change").performClick()
+        composeRule.performTalentHistoryAction("Undo talent change")
         composeRule.waitForIdle()
-        composeRule.onNodeWithContentDescription("Redo talent change").performClick()
+        composeRule.performTalentHistoryAction("Redo talent change")
         composeRule.waitForIdle()
 
         assertEquals(before, viewportState.viewport, "mutations never reset the viewport")

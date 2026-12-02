@@ -45,6 +45,8 @@ import io.github.alexeykravtsov95.talentforge.ui.library.PRODUCT_BUNDLE
 import io.github.alexeykravtsov95.talentforge.ui.library.REFERENCE_BUNDLE
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
 import io.github.alexeykravtsov95.talentforge.ui.theme.classAccentFor
+import io.github.alexeykravtsov95.talentforge.ui.assertCompactHistoryActionEnabled
+import io.github.alexeykravtsov95.talentforge.ui.performTalentHistoryAction
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -205,7 +207,7 @@ class TalentTreeSectionTabsUiTest {
         // build, counter and history untouched
         assertEquals(1, reported.size, "a tab switch is not a build change")
         composeRule.onNodeWithText("1 / 51").assertExists()
-        composeRule.onNodeWithContentDescription("Undo talent change").assertIsEnabled()
+        composeRule.assertCompactHistoryActionEnabled("Undo talent change", enabled = true)
 
         openTab("Protection")
         openTab("Arms")
@@ -348,14 +350,14 @@ class TalentTreeSectionTabsUiTest {
         composeRule.waitForIdle()
 
         openTab("Fury")
-        composeRule.onNodeWithContentDescription("Undo talent change").performClick()
+        composeRule.performTalentHistoryAction("Undo talent change")
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText("Fury").assertIsSelected() // 1A v2 S8: no tab switch
         composeRule.onNodeWithText("0 / 51").assertExists()
         assertEquals("0 points spent", tabState("Arms"))
 
-        composeRule.onNodeWithContentDescription("Redo talent change").performClick()
+        composeRule.performTalentHistoryAction("Redo talent change")
         composeRule.waitForIdle()
         composeRule.onNodeWithText("1 / 51").assertExists()
         assertEquals("1 point spent", tabState("Arms"))

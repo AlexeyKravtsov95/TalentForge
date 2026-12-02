@@ -197,9 +197,9 @@ class TalentTreeLandscapeSectionsUiTest {
 
     /** The tabs keep their own row below the header (portrait, compact landscape). */
     private fun ComposeUiTest.assertTabsBelowHeader() {
-        val undo = undoBounds()
+        val overflow = onNodeWithContentDescription("open build actions").fetchSemanticsNode().boundsInRoot
         for (label in listOf("Arms", "Fury", "Protection")) {
-            assertTrue(bounds(label).top >= undo.bottom - 0.5f, "$label is below the header: ${bounds(label)} / $undo")
+            assertTrue(bounds(label).top >= overflow.bottom - 0.5f, "$label is below the header: ${bounds(label)} / $overflow")
         }
     }
 
@@ -218,12 +218,17 @@ class TalentTreeLandscapeSectionsUiTest {
                 rotate(session, width, height)
                 assertEquals(1, session.cameras.selectedSection)
                 assertTrue(isShown("Add rank to $talent"), "selected talent stays open at $width x $height")
-                val undo = undoBounds()
-                assertTrue(undo.left >= 0 && undo.top >= 0 && undo.right <= width && undo.bottom <= height)
+                if (width >= 600) {
+                    val undo = undoBounds()
+                    assertTrue(undo.left >= 0 && undo.top >= 0 && undo.right <= width && undo.bottom <= height)
+                } else {
+                    onNodeWithContentDescription("Undo talent change").assertDoesNotExist()
+                }
                 assertEquals(reports, session.reported.size, "resize must not emit an allocation change")
                 assertEquals(afterSpend, session.reported.last())
             }
-            onNodeWithContentDescription("Undo talent change").performClick()
+            onNodeWithContentDescription("open build actions").performClick()
+            onNodeWithText("Undo talent change").performClick()
             settle()
             assertEquals(readyState.buildState, session.reported.last(), "undo history survives folding")
         }

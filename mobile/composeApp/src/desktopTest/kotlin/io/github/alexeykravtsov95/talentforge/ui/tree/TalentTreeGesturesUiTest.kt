@@ -34,6 +34,7 @@ import io.github.alexeykravtsov95.talentforge.ui.library.ALL_BUNDLES
 import io.github.alexeykravtsov95.talentforge.ui.navigation.DesktopBackDispatcher
 import io.github.alexeykravtsov95.talentforge.ui.navigation.PlatformBackHandler
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
+import io.github.alexeykravtsov95.talentforge.ui.performTalentHistoryAction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -438,7 +439,7 @@ class TalentTreeGesturesUiTest {
             assertEquals(session.sections[1], session.open())
             onNodeWithTag(TALENT_INSPECTOR_COMPACT_TAG).assertDoesNotExist() // like a tab tap: selection cleared
             assertEquals(1, session.reported.size, "the switch did not touch the BuildState")
-            onNodeWithContentDescription("Undo talent change").performClick()
+            performTalentHistoryAction("Undo talent change")
             settle()
             assertEquals(2, session.reported.size, "undo still undoes the spend made in the other section")
             assertEquals(warrior.engine.emptyState(), session.reported.last())

@@ -849,11 +849,15 @@ class TalentTreeMotionUiTest {
                 up()
             }
             advance(16 + 60) // undo DURING the page transition
-            onNodeWithContentDescription("Undo talent change").performClick()
+            onNodeWithContentDescription("open build actions").performClick()
+            advance(48)
+            onNodeWithText("Undo talent change").performClick()
             rest()
             assertSettledOn(session, b, "the undo did not switch back")
             assertEquals(listOf(1, 0), session.reported.map { warrior.engine.spentPoints(it) })
-            onNodeWithContentDescription("Redo talent change").performClick()
+            onNodeWithContentDescription("open build actions").performClick()
+            advance(48)
+            onNodeWithText("Redo talent change").performClick()
             rest()
             assertEquals(listOf(1, 0, 1), session.reported.map { warrior.engine.spentPoints(it) })
             assertEquals(b, session.open())

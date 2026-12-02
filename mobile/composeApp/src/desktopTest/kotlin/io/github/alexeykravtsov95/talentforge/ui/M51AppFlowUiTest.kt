@@ -291,7 +291,7 @@ class M51AppFlowUiTest {
         assertTrue(storedPayload().contains("\"nodeId\":$rendId"))
 
         // undo is a mutation too: the stored build returns to empty
-        composeRule.onNodeWithContentDescription("Undo talent change").performClick()
+        composeRule.performTalentHistoryAction("Undo talent change")
         composeRule.waitUntil(10_000) { storedPayload().contains("\"allocations\":[]") }
 
         // reset (already empty is a no-op, so spend again first)

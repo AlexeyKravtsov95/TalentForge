@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
@@ -36,6 +37,7 @@ import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.bui
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.builds_action_share
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.builds_sheet_close_action
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.editor_build_actions_title
+import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.editor_redo_action
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.editor_reset_notice
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.editor_reset_talents
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.editor_undo
@@ -98,6 +100,11 @@ fun TalentBuildActionsSheet(
     visible: Boolean,
     onDismiss: () -> Unit,
     onResetTalents: () -> Unit,
+    showHistoryActions: Boolean,
+    canUndo: Boolean,
+    canRedo: Boolean,
+    onUndo: () -> Unit,
+    onRedo: () -> Unit,
     modifier: Modifier = Modifier,
     onShareBuild: (() -> Unit)? = null,
     onRenameBuild: (() -> Unit)? = null,
@@ -151,6 +158,18 @@ fun TalentBuildActionsSheet(
                         text = stringResource(Res.string.editor_build_actions_title),
                         style = OverlayCaptionStyle.copy(color = colors.textMuted),
                     )
+                    if (showHistoryActions) {
+                        HistorySheetAction(
+                            label = stringResource(Res.string.editor_undo_action),
+                            enabled = canUndo,
+                            onClick = onUndo,
+                        )
+                        HistorySheetAction(
+                            label = stringResource(Res.string.editor_redo_action),
+                            enabled = canRedo,
+                            onClick = onRedo,
+                        )
+                    }
                     if (onRenameBuild != null) {
                         NeutralSheetAction(text = stringResource(Res.string.builds_action_rename), onClick = onRenameBuild)
                     }
@@ -160,7 +179,7 @@ fun TalentBuildActionsSheet(
                     if (onMigrateBuild != null) {
                         NeutralSheetAction(text = stringResource(Res.string.build_migration_action), onClick = onMigrateBuild)
                     }
-                    if (onRenameBuild != null || onShareBuild != null || onMigrateBuild != null) {
+                    if (showHistoryActions || onRenameBuild != null || onShareBuild != null || onMigrateBuild != null) {
                         // Reset stays separated from the neutral actions above it
                         Spacer(
                             Modifier
@@ -187,6 +206,21 @@ fun TalentBuildActionsSheet(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun HistorySheetAction(label: String, enabled: Boolean, onClick: () -> Unit) {
+    val colors = talentForgeColors()
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = TalentTreeHeaderMetrics.EDITOR_CONTROL_DP)
+            .clickable(enabled = enabled, role = Role.Button, onClickLabel = label, onClick = onClick)
+            .padding(vertical = TalentForgeSpacing.inline),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        BasicText(label, style = OverlayActionStyle.copy(color = if (enabled) colors.textPrimary else colors.disabled))
     }
 }
 

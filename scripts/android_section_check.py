@@ -88,7 +88,7 @@ class UiCopy:
     new_build: str  # Home's create button (common_new_build)
     warrior: str  # the Warrior tile on Class Selection (class_name_warrior)
     continue_editing: str  # Home's continue card (home_continue_editing)
-    undo_change: str  # the editor header's undo control (editor_undo_action)
+    build_actions_open: str  # the header's overflow control (editor_build_actions_open)
     add_rank_to: str  # the inspector + control's label; {} = the talent name (inspector_add_rank)
     # Accessibility labels that must never read as a talent on screen even if a
     # future dataset named a talent exactly like one of them (Hierarchy.talents).
@@ -105,7 +105,7 @@ UI_COPY_BY_LANGUAGE: dict[str, UiCopy] = {
         new_build="New build",
         warrior="Warrior",
         continue_editing="Continue editing",
-        undo_change="Undo talent change",
+        build_actions_open="open build actions",
         add_rank_to="Add rank to {}",
         not_talents=frozenset(
             {
@@ -125,7 +125,7 @@ UI_COPY_BY_LANGUAGE: dict[str, UiCopy] = {
         new_build="Новый билд",
         warrior="Воин",
         continue_editing="Продолжить",
-        undo_change="Отменить изменение талантов",
+        build_actions_open="открыть действия с билдом",  # noqa: RUF001
         add_rank_to="Добавить ранг: {}",
         not_talents=frozenset(
             {
@@ -460,8 +460,8 @@ class Check:
         ui = self.device.hierarchy()
         before = ui.active_tab()
         tab = ui.tab(self.copy.tabs[0])
-        undo = ui.find(self.copy.undo_change)
-        if tab is None or undo is None:
+        overflow = ui.find(self.copy.build_actions_open)
+        if tab is None or overflow is None:
             raise GestureError("tabs or header not on screen")
         size = self.device.shell("wm size").split()[-1]
         width, height = (int(v) for v in size.split("x"))
@@ -469,7 +469,7 @@ class Check:
             width, height = max(width, height), min(width, height)
         else:
             width, height = min(width, height), max(width, height)
-        top = max(tab.bounds[3], undo.bounds[3]) + 40
+        top = max(tab.bounds[3], overflow.bounds[3]) + 40
         y = (top + height) // 2
         x1, x2 = (
             (int(width * 0.75), int(width * 0.25))

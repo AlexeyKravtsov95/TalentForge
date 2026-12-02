@@ -39,6 +39,7 @@ import io.github.alexeykravtsov95.talentforge.ui.share.BuildImportFlowTest.Compa
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import io.github.alexeykravtsov95.talentforge.ui.performTalentHistoryAction
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -223,8 +224,8 @@ class BuildShareUiTest {
         composeRule.onNodeWithContentDescription("Improved Rend").performClick()
         spend(3)
         composeRule.onNodeWithText("−").performClick()
-        composeRule.onNodeWithContentDescription("Undo talent change").performClick()
-        composeRule.onNodeWithContentDescription("Redo talent change").performClick()
+        composeRule.performTalentHistoryAction("Undo talent change")
+        composeRule.performTalentHistoryAction("Redo talent change")
         // immediately: no wait for any save
         openShareSheet()
         val shared = decoded(copyCode())
@@ -256,13 +257,13 @@ class BuildShareUiTest {
         assertTrue(systemBack())
         awaitGone("Copy code")
 
-        composeRule.onNodeWithContentDescription("Undo talent change").performClick()
+        composeRule.performTalentHistoryAction("Undo talent change")
         openShareSheet()
         val one = decoded(copyCode())
         assertTrue(systemBack())
         awaitGone("Copy code")
 
-        composeRule.onNodeWithContentDescription("Redo talent change").performClick()
+        composeRule.performTalentHistoryAction("Redo talent change")
         openShareSheet()
         val twoAgain = decoded(copyCode())
 

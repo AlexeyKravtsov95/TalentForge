@@ -1,8 +1,17 @@
 package io.github.alexeykravtsov95.talentforge.ui
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteractionsProvider
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildClock
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildLibraryReadException
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildLibraryStorage
@@ -12,6 +21,27 @@ import io.github.alexeykravtsov95.talentforge.ui.tree.TALENT_TREE_HEADER_TITLE_T
 
 internal fun SemanticsNodeInteractionsProvider.onAllEditorTitles(title: String) =
     onAllNodes(hasTestTag(TALENT_TREE_HEADER_TITLE_TAG) and hasText(title), useUnmergedTree = true)
+
+internal fun SemanticsNodeInteractionsProvider.performTalentHistoryAction(
+    label: String,
+    menuLabel: String = "open build actions",
+) {
+    if (onAllNodesWithContentDescription(label).fetchSemanticsNodes().isNotEmpty()) {
+        onNodeWithContentDescription(label).performClick()
+    } else {
+        onNodeWithContentDescription(menuLabel).performClick()
+        onNodeWithText(label).performClick()
+    }
+}
+
+internal fun SemanticsNodeInteractionsProvider.assertCompactHistoryActionEnabled(label: String, enabled: Boolean) {
+    onNodeWithContentDescription("open build actions").performClick()
+    val action = onNodeWithText(label)
+    if (enabled) action.assertIsEnabled() else action.assertIsNotEnabled()
+    onNode(SemanticsMatcher("close build actions") {
+        it.config.getOrNull(SemanticsActions.OnClick)?.label == "close build actions"
+    }).performClick()
+}
 
 /**
  * Deterministic desktop-test doubles for the M5.1 app environment: an

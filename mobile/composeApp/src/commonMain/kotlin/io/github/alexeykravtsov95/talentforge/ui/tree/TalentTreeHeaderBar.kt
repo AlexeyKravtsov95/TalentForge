@@ -54,6 +54,9 @@ object TalentTreeHeaderMetrics {
     /** Minimum editor row height from 1A v2 S1. */
     val HEADER_HEIGHT_DP = 52.dp
 
+    /** Minimum safe-area width for direct Undo and Redo controls. */
+    val HISTORY_INLINE_MIN_WIDTH_DP = 600.dp
+
     /** B3 08: "All buttons at least 44 × 44 dp" — the default back chevron of the other screens. */
     val CONTROL_SIZE_DP = 44.dp
 
@@ -80,6 +83,7 @@ fun TalentTreeHeaderBar(
     isDraft: Boolean,
     spentPoints: Int,
     pointBudget: Int,
+    showHistoryInHeader: Boolean,
     canUndo: Boolean,
     canRedo: Boolean,
     onUndo: () -> Unit,
@@ -95,6 +99,7 @@ fun TalentTreeHeaderBar(
     val edge = TalentTreeHeaderMetrics.EDGE_DP
     val start = if (onBack != null) edge else TalentForgeSpacing.screenX
     val pointsPadding = TalentForgeSpacing.hairline
+    val titleEndPadding = TalentForgeSpacing.inline
     val tabsGap = TalentTreeLandscapeHeaderMetrics.TABS_GAP_DP.dp
     val textMeasurer = rememberTextMeasurer()
     val colors = talentForgeColors()
@@ -103,15 +108,27 @@ fun TalentTreeHeaderBar(
     val renameLabel = stringResource(Res.string.builds_action_rename)
 
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val titleWidth = textMeasurer.measure(title, titleStyle, maxLines = 1, softWrap = false).size.width
-        // Reserve the widest counter for this budget so spending and Undo cannot move the header.
-        val pointsWidth = textMeasurer.measure("$pointBudget / $pointBudget", pointsStyle).size.width
         val titleOnOwnRow = with(LocalDensity.current) {
-            val controlCount = if (onBack != null) 4 else 3
-            val tabsSpace = if (tabs != null) tabsWidth.roundToPx() + tabsGap.roundToPx() else 0
-            val fixedWidth = start.roundToPx() + edge.roundToPx() + controlSize.roundToPx() * controlCount +
-                pointsWidth + 2 * pointsPadding.roundToPx() + tabsSpace
-            fixedWidth + titleWidth > constraints.maxWidth
+            if (fontScale <= 1f) {
+                false
+            } else {
+                val titleWidth = textMeasurer.measure(title, titleStyle, maxLines = 1, softWrap = false).size.width
+                val preferredTitleWidth = if (isDraft) {
+                    titleWidth
+                } else {
+                    val readableWidth = TalentTreeLandscapeHeaderMetrics.TITLE_MIN_DP.dp *
+                        fontScale.coerceAtMost(TalentTreeLandscapeHeaderMetrics.TITLE_MAX_FONT_SCALE)
+                    minOf(titleWidth, readableWidth.roundToPx())
+                }
+                // Reserve the widest counter so history changes cannot move the header.
+                val pointsWidth = textMeasurer.measure("$pointBudget / $pointBudget", pointsStyle).size.width
+                val backWidth = if (onBack != null) controlSize.roundToPx() else 0
+                val historyWidth = if (showHistoryInHeader) 2 * controlSize.roundToPx() else 0
+                val tabsSpace = if (tabs != null) tabsWidth.roundToPx() + tabsGap.roundToPx() else 0
+                val fixedWidth = start.roundToPx() + edge.roundToPx() + backWidth + historyWidth +
+                    controlSize.roundToPx() + pointsWidth + 2 * pointsPadding.roundToPx() + tabsSpace
+                fixedWidth + titleEndPadding.roundToPx() + preferredTitleWidth > constraints.maxWidth
+            }
         }
 
         @Composable
@@ -120,7 +137,6 @@ fun TalentTreeHeaderBar(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .padding(vertical = TalentForgeSpacing.hairline)
                     .then(
                         if (onNameDraft != null) {
                             Modifier
@@ -129,7 +145,8 @@ fun TalentTreeHeaderBar(
                         } else {
                             Modifier
                         },
-                    ),
+                    )
+                    .padding(end = titleEndPadding),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 val wrapTitle = isDraft && titleOnOwnRow
@@ -168,18 +185,20 @@ fun TalentTreeHeaderBar(
                     Box(Modifier.padding(end = tabsGap).width(tabsWidth)) { tabs() }
                 }
                 if (titleOnOwnRow) Spacer(Modifier.weight(1f))
-                HistoryIconButton(
-                    label = stringResource(Res.string.editor_undo_action),
-                    enabled = canUndo,
-                    mirrored = true,
-                    onClick = onUndo,
-                )
-                HistoryIconButton(
-                    label = stringResource(Res.string.editor_redo_action),
-                    enabled = canRedo,
-                    mirrored = false,
-                    onClick = onRedo,
-                )
+                if (showHistoryInHeader) {
+                    HistoryIconButton(
+                        label = stringResource(Res.string.editor_undo_action),
+                        enabled = canUndo,
+                        mirrored = true,
+                        onClick = onUndo,
+                    )
+                    HistoryIconButton(
+                        label = stringResource(Res.string.editor_redo_action),
+                        enabled = canRedo,
+                        mirrored = false,
+                        onClick = onRedo,
+                    )
+                }
                 BasicText(
                     text = "$spentPoints / $pointBudget",
                     style = pointsStyle,

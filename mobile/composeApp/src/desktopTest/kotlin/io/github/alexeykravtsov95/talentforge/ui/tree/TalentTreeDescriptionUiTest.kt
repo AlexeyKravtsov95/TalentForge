@@ -27,6 +27,7 @@ import io.github.alexeykravtsov95.talentforge.ui.assets.TalentDescriptionsLoader
 import io.github.alexeykravtsov95.talentforge.ui.assets.TalentIconsLoader
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
 import io.github.alexeykravtsov95.talentforge.ui.theme.classAccentFor
+import io.github.alexeykravtsov95.talentforge.ui.performTalentHistoryAction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -145,12 +146,12 @@ class TalentTreeDescriptionUiTest {
         click("+")
         composeRule.onNodeWithText(rend(23)).assertExists()
 
-        composeRule.onNodeWithContentDescription("Undo talent change").performClick()
+        composeRule.performTalentHistoryAction("Undo talent change")
         composeRule.waitForIdle()
         composeRule.onNodeWithText(rend(12)).assertExists()
         assertComparison(current = "12%", next = "23%")
 
-        composeRule.onNodeWithContentDescription("Redo talent change").performClick()
+        composeRule.performTalentHistoryAction("Redo talent change")
         composeRule.waitForIdle()
         composeRule.onNodeWithText(rend(23)).assertExists()
     }

@@ -594,6 +594,7 @@ private fun ReadyTalentTreeScreen(
         // M5.UX.2b.1: ONE layout class for the header and the canvas region
         // below it, from the whole workspace (the header hosts the landscape tabs).
         val layoutClass = talentTreeWorkspaceLayoutClass(maxWidth.value, maxHeight.value)
+        val showHistoryInHeader = maxWidth >= TalentTreeHeaderMetrics.HISTORY_INLINE_MIN_WIDTH_DP
         // M5.UX.1 (portrait) and M5.UX.2b.1 (landscape phones): one section
         // per tab (1A v2 / B3 05), all over the ONE BuildState. Tablet keeps
         // the whole-tree canvas (its own milestone), and so does a tree whose
@@ -716,7 +717,7 @@ private fun ReadyTalentTreeScreen(
 
         // M5.UX.2b.1 (B3 05): a landscape phone merges the tabs into the one
         // header bar when they fit, otherwise they keep the portrait row below it.
-        val landscapeTabs = if (layoutClass == TalentTreeLayoutClass.LANDSCAPE && pagedSections != null) {
+        val landscapeTabs = if (showHistoryInHeader && layoutClass == TalentTreeLayoutClass.LANDSCAPE && pagedSections != null) {
             talentTreeLandscapeTabs(maxWidth.value, LocalDensity.current.fontScale, pagedSections.sections.size)
         } else {
             null
@@ -752,6 +753,7 @@ private fun ReadyTalentTreeScreen(
                 isDraft = current.isDraft,
                 spentPoints = presentation.spentPoints,
                 pointBudget = presentation.pointBudget,
+                showHistoryInHeader = showHistoryInHeader,
                 canUndo = editing.canUndo,
                 canRedo = editing.canRedo,
                 onUndo = ::performUndo,
@@ -1479,6 +1481,17 @@ private fun ReadyTalentTreeScreen(
         TalentBuildActionsSheet(
             visible = buildActionsOpen,
             onDismiss = { buildActionsOpen = false },
+            showHistoryActions = !showHistoryInHeader,
+            canUndo = editing.canUndo,
+            canRedo = editing.canRedo,
+            onUndo = {
+                buildActionsOpen = false
+                performUndo()
+            },
+            onRedo = {
+                buildActionsOpen = false
+                performRedo()
+            },
             onResetTalents = {
                 // UX/UI spec 03 §4: no confirmation — Reset is recoverable
                 // through the SAME history mechanism (one atomic entry).
