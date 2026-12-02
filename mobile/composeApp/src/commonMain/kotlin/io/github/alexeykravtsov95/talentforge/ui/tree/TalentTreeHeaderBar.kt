@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,12 +30,15 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.Res
@@ -106,6 +111,7 @@ fun TalentTreeHeaderBar(
     val titleStyle = HeaderTitleStyle.copy(color = colors.textPrimary)
     val pointsStyle = HeaderPointsStyle.copy(color = colors.textPrimary)
     val renameLabel = stringResource(Res.string.builds_action_rename)
+    val fitDraftTitle = isDraft && !showHistoryInHeader && LocalDensity.current.fontScale <= 1f
 
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val titleOnOwnRow = with(LocalDensity.current) {
@@ -156,6 +162,7 @@ fun TalentTreeHeaderBar(
                     maxLines = if (wrapTitle) Int.MAX_VALUE else 1,
                     softWrap = wrapTitle,
                     overflow = TextOverflow.Ellipsis,
+                    autoSize = if (fitDraftTitle) CompactDraftTitleAutoSize else null,
                     modifier = Modifier.testTag(TALENT_TREE_HEADER_TITLE_TAG),
                 )
             }
@@ -380,6 +387,24 @@ private val HeaderTitleStyle = TextStyle(
     lineHeight = 20.sp,
     fontWeight = FontWeight.SemiBold,
 )
+
+/**
+ * Keep the approved title size when it fits. System fonts can have wider glyphs
+ * at the same scale, so a compact default title may need a smaller size to stay
+ * on one line. Inspect the visible text range because Skia may omit the ellipsis flag.
+ */
+private data object CompactDraftTitleAutoSize : TextAutoSize {
+    override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
+        val minimum = 12f
+        var size = HeaderTitleStyle.fontSize.value
+        while (size > minimum) {
+            val layout = performLayout(constraints, text, size.sp)
+            if (layout.lineCount == 1 && layout.getLineEnd(0, visibleEnd = true) == text.length) return size.sp
+            size -= 0.5f
+        }
+        return minimum.sp
+    }
+}
 
 /** 1A v2 S1: "Бюджет · Mono 16 sp справа" (UX/UI spec G: mono · 600 · tabular). */
 private val HeaderPointsStyle = TextStyle(
