@@ -111,7 +111,7 @@ class EdgeSwipeBackAppUiTest {
     private fun hasTag(tag: String) =
         composeRule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
 
-    private fun onEditor(): Boolean = has("Warrior · Forever")
+    private fun onEditor(): Boolean = composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
 
     private fun openEditorFromHome() {
         awaitText("Continue editing")

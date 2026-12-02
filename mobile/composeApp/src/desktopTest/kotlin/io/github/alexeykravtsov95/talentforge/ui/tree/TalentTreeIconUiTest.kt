@@ -77,8 +77,6 @@ class TalentTreeIconUiTest {
         assertEquals(null, icons.visualsError)
         assertTrue(icons.failedNodes.isEmpty())
         TalentTreeUiState.Ready(
-            classDisplayName = document.classInfo.name,
-            gameDisplayName = "Forever",
             classToken = document.classInfo.token,
             model = model,
             engine = engine,

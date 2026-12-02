@@ -173,7 +173,7 @@ class M5Ui2ScreenshotTest {
         }
         shoot("m5ui2-creating.png")
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
         }
 
         // ---- persistence failing: the typed error notice on the kept screen

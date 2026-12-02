@@ -78,8 +78,6 @@ class TalentSpecializationNamesUiTest {
         val document = loadedDocument(classToken)
         val engine = TalentAllocationEngine(document)
         TalentTreeUiState.Ready(
-            classDisplayName = document.classInfo.name,
-            gameDisplayName = "Forever",
             classToken = document.classInfo.token,
             model = assertIs<TalentTreeUiBuildResult.Ready>(buildTalentTreeUiModel(document)).model,
             engine = engine,

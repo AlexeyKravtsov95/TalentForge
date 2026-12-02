@@ -1,10 +1,17 @@
 package io.github.alexeykravtsov95.talentforge.ui
 
+import androidx.compose.ui.test.SemanticsNodeInteractionsProvider
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildClock
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildLibraryReadException
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildLibraryStorage
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildLibraryWriteException
 import io.github.alexeykravtsov95.talentforge.data.builds.LocalBuildIdGenerator
+import io.github.alexeykravtsov95.talentforge.ui.tree.TALENT_TREE_HEADER_TITLE_TAG
+
+internal fun SemanticsNodeInteractionsProvider.onAllEditorTitles(title: String) =
+    onAllNodes(hasTestTag(TALENT_TREE_HEADER_TITLE_TAG) and hasText(title), useUnmergedTree = true)
 
 /**
  * Deterministic desktop-test doubles for the M5.1 app environment: an

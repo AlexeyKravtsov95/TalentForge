@@ -207,7 +207,7 @@ class TalentTreeM51ScreenshotTest {
             }
         }
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Mage · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Mage build").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.waitForIdle()
         shoot("m51-mage-editor.png")

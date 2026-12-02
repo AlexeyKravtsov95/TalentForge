@@ -120,7 +120,6 @@
     <!-- editor header -->
     <string name="editor_undo_action">Отменить изменение талантов</string>
     <string name="editor_redo_action">Повторить изменение талантов</string>
-    <string name="editor_draft_name_action">Черновик · назвать</string>
     <string name="editor_build_actions_open">открыть действия с билдом</string>
 
     <!-- editor loading, failures and autosave -->

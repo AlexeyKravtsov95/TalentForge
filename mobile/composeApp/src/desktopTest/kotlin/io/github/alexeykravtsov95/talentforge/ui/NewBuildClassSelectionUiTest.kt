@@ -160,7 +160,7 @@ class NewBuildClassSelectionUiTest {
 
     private fun awaitEditor(className: String) {
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("$className · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("$className build").fetchSemanticsNodes().isNotEmpty()
         }
     }
 

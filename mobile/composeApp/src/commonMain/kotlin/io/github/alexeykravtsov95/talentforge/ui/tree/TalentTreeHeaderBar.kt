@@ -2,11 +2,12 @@ package io.github.alexeykravtsov95.talentforge.ui.tree
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -30,6 +31,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -37,7 +39,7 @@ import androidx.compose.ui.unit.sp
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.Res
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.common_go_back
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.editor_build_actions_open
-import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.editor_draft_name_action
+import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.builds_action_rename
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.editor_redo_action
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.editor_undo_action
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeSpacing
@@ -47,33 +49,9 @@ import kotlin.math.cos
 import kotlin.math.sin
 import org.jetbrains.compose.resources.stringResource
 
-/**
- * The M4.3/M5.1 header bar: `back · name / meta · undo · redo · x / 51 · ⋯`
- * (UX/UI spec 03 §5). M5.UX.2a makes it the adaptive 1A v2 S1 header: 52 dp
- * minimum height that grows with the font, 48 × 48 dp controls, name 15 sp /
- * meta 12 sp / counter mono 16 sp, the title column takes all the free width,
- * and on narrow screens or large text the counter leads the meta line
- * ([talentTreeHeaderLayout]). Since M5.1 the title is the two-line ADAPT 1 form —
- * line 1 the build name (or `<Class> build`), line 2 `class · game` — and the back
- * control appears when the screen is not the root (M4 kept the single-line
- * class title because no navigation existed). There is still no spec row of
- * the header's own: the specialization names live in the section tabs
- * (M5.REL.1 resolves them from the approved class-token × section-index
- * table, `TalentSpecializationNames`), which merge into this bar only in
- * the landscape layout.
- *
- * Undo/redo are enabled iff the corresponding history is non-empty, stay
- * visible while disabled, and affect ONLY the BuildState — never selection,
- * pan, zoom or inspector layout. ⋯ opens the build-actions sheet
- * (UX/UI spec ADAPT 2: "It is the only new header control").
- */
 object TalentTreeHeaderMetrics {
 
-    /**
-     * Minimum editor header height. M5.UX.2a: 1A v2 S1 "Высота 52 dp" (B3 06
-     * CHROME froze 44); the header grows with the system font so the
-     * two-line title never clips.
-     */
+    /** Minimum editor row height from 1A v2 S1. */
     val HEADER_HEIGHT_DP = 52.dp
 
     /** B3 08: "All buttons at least 44 × 44 dp" — the default back chevron of the other screens. */
@@ -88,58 +66,20 @@ object TalentTreeHeaderMetrics {
      * with the 16 dp screen margin, while the target reaches the edge.
      */
     val EDGE_DP = 4.dp
-
-    /** 1A v2 S1: "При W < 360 dp … переносится в мета-строку". */
-    val POINTS_INLINE_MIN_WIDTH_DP = 360.dp
-
-    /** 1A v2 S1: "… или шрифте > 115% на W < 400" — the large-text width bound. */
-    val POINTS_INLINE_LARGE_TEXT_MIN_WIDTH_DP = 400.dp
-
-    /** 1A v2 S1: the font scale above which the large-text bound applies. */
-    const val POINTS_LARGE_TEXT_FONT_SCALE: Float = 1.15f
-
-    /**
-     * Implementation-safe guard beyond 1A v2: also move the counter when the
-     * width per font scale drops below 300 dp (e.g. 200 % text on a 412 dp
-     * phone), so the title column never collapses.
-     */
-    val POINTS_INLINE_MIN_SCALED_WIDTH_DP = 300.dp
 }
 
-/** Where the header shows the global point counter (M5.UX.2a). */
-enum class TalentTreeHeaderLayout {
-    /** `back · title / meta · undo · redo · x / 51 · ⋯` (UX/UI spec 03 §5). */
-    POINTS_INLINE,
-
-    /** Narrow / large text (1A v2 03 3.1): `back · title / (x / 51 · meta) · undo · redo · ⋯`. */
-    POINTS_IN_META,
-}
-
-/**
- * Pure choice of the header arrangement (1A v2 S1): the counter moves into
- * the meta line when `W < 360 dp`, or when the font is above 115 % and
- * `W < 400 dp` (plus the implementation-safe `W ÷ fontScale < 300 dp` guard).
- */
-fun talentTreeHeaderLayout(width: Dp, fontScale: Float): TalentTreeHeaderLayout {
-    val scale = if (fontScale.isFinite() && fontScale > 0f) fontScale else 1f
-    val inMeta = width < TalentTreeHeaderMetrics.POINTS_INLINE_MIN_WIDTH_DP ||
-        (scale > TalentTreeHeaderMetrics.POINTS_LARGE_TEXT_FONT_SCALE &&
-            width < TalentTreeHeaderMetrics.POINTS_INLINE_LARGE_TEXT_MIN_WIDTH_DP) ||
-        width / scale < TalentTreeHeaderMetrics.POINTS_INLINE_MIN_SCALED_WIDTH_DP
-    return if (inMeta) TalentTreeHeaderLayout.POINTS_IN_META else TalentTreeHeaderLayout.POINTS_INLINE
-}
-
-/** Test tag of the editor header's title column (M5.UX.2a). */
+/** Test tag of the editor title. */
 const val TALENT_TREE_HEADER_TITLE_TAG: String = "talent-tree-header-title"
 
-/** Test tag of the global point counter, wherever the header places it (M5.UX.2a). */
+/** Test tag of the global point counter. */
 const val TALENT_TREE_HEADER_POINTS_TAG: String = "talent-tree-header-points"
 
 @Composable
 fun TalentTreeHeaderBar(
     title: String,
-    meta: String?,
-    pointsText: String?,
+    isDraft: Boolean,
+    spentPoints: Int,
+    pointBudget: Int,
     canUndo: Boolean,
     canRedo: Boolean,
     onUndo: () -> Unit,
@@ -147,134 +87,108 @@ fun TalentTreeHeaderBar(
     onOpenBuildActions: () -> Unit,
     onBack: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
-    /**
-     * M5.UX.2b.1 landscape (B3 05): the section tabs merged into this bar,
-     * between the title and undo, [tabsWidth] wide; the bar is then the B3
-     * 48 dp one. `null`: the portrait header (tabs, if any, in their own row).
-     */
     tabs: (@Composable () -> Unit)? = null,
     tabsWidth: Dp = 0.dp,
     onNameDraft: (() -> Unit)? = null,
 ) {
+    val controlSize = TalentTreeHeaderMetrics.EDITOR_CONTROL_DP
+    val edge = TalentTreeHeaderMetrics.EDGE_DP
+    val start = if (onBack != null) edge else TalentForgeSpacing.screenX
+    val pointsPadding = TalentForgeSpacing.hairline
+    val tabsGap = TalentTreeLandscapeHeaderMetrics.TABS_GAP_DP.dp
+    val textMeasurer = rememberTextMeasurer()
+    val colors = talentForgeColors()
+    val titleStyle = HeaderTitleStyle.copy(color = colors.textPrimary)
+    val pointsStyle = HeaderPointsStyle.copy(color = colors.textPrimary)
+    val renameLabel = stringResource(Res.string.builds_action_rename)
+
     BoxWithConstraints(modifier.fillMaxWidth()) {
-        val layout = talentTreeHeaderLayout(maxWidth, LocalDensity.current.fontScale)
-        val pointsInMeta = layout == TalentTreeHeaderLayout.POINTS_IN_META && pointsText != null
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(
-                    min = if (tabs != null) {
-                        TalentTreeLandscapeHeaderMetrics.HEADER_HEIGHT_DP.dp
-                    } else {
-                        TalentTreeHeaderMetrics.HEADER_HEIGHT_DP
-                    },
-                )
-                .padding(
-                    start = if (onBack != null) TalentTreeHeaderMetrics.EDGE_DP else TalentForgeSpacing.screenX,
-                    end = TalentTreeHeaderMetrics.EDGE_DP,
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (onBack != null) {
-                BackChevronButton(onClick = onBack, size = TalentTreeHeaderMetrics.EDITOR_CONTROL_DP)
-            }
-            // The title column takes ALL the free width (M5.UX.2a: no second
-            // weighted spacer halving it); the controls keep their targets.
-            Column(
-                Modifier
+        val titleWidth = textMeasurer.measure(title, titleStyle, maxLines = 1, softWrap = false).size.width
+        // Reserve the widest counter for this budget so spending and Undo cannot move the header.
+        val pointsWidth = textMeasurer.measure("$pointBudget / $pointBudget", pointsStyle).size.width
+        val titleOnOwnRow = with(LocalDensity.current) {
+            val controlCount = if (onBack != null) 4 else 3
+            val tabsSpace = if (tabs != null) tabsWidth.roundToPx() + tabsGap.roundToPx() else 0
+            val fixedWidth = start.roundToPx() + edge.roundToPx() + controlSize.roundToPx() * controlCount +
+                pointsWidth + 2 * pointsPadding.roundToPx() + tabsSpace
+            fixedWidth + titleWidth > constraints.maxWidth
+        }
+
+        @Composable
+        fun RowScope.TitleAndBack() {
+            if (onBack != null) BackChevronButton(onClick = onBack, size = controlSize)
+            Box(
+                modifier = Modifier
                     .weight(1f)
                     .padding(vertical = TalentForgeSpacing.hairline)
-                    .testTag(TALENT_TREE_HEADER_TITLE_TAG),
+                    .then(
+                        if (onNameDraft != null) {
+                            Modifier
+                                .heightIn(min = controlSize)
+                                .clickable(role = Role.Button, onClickLabel = renameLabel, onClick = onNameDraft)
+                        } else {
+                            Modifier
+                        },
+                    ),
+                contentAlignment = Alignment.CenterStart,
             ) {
-                val nameDraftLabel = stringResource(Res.string.editor_draft_name_action)
-                Column(
-                    modifier = if (onNameDraft != null) {
-                        Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = TalentTreeHeaderMetrics.EDITOR_CONTROL_DP)
-                            .clickable(role = Role.Button, onClickLabel = nameDraftLabel, onClick = onNameDraft)
-                    } else {
-                        Modifier
-                    },
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    BasicText(
-                        text = title,
-                        style = HeaderTitleStyle.copy(color = talentForgeColors().textPrimary),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (onNameDraft != null) {
-                        BasicText(
-                            text = nameDraftLabel,
-                            style = HeaderMetaStyle.copy(color = talentForgeColors().textSecondary),
-                        )
-                    }
-                }
-                if (pointsInMeta) {
-                    // 1A v2 03 (3.1): "21/51 · Druid · Forev…" — the counter leads the
-                    // meta line and never ellipsizes; the class/game text gives way.
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        BasicText(
-                            text = pointsText.orEmpty(),
-                            style = HeaderMetaPointsStyle.copy(color = talentForgeColors().textPrimary),
-                            maxLines = 1,
-                            softWrap = false,
-                            modifier = Modifier.testTag(TALENT_TREE_HEADER_POINTS_TAG),
-                        )
-                        if (meta != null) {
-                            BasicText(
-                                text = " · $meta",
-                                style = HeaderMetaStyle.copy(color = talentForgeColors().textSecondary),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                } else if (meta != null) {
-                    BasicText(
-                        text = meta,
-                        style = HeaderMetaStyle.copy(color = talentForgeColors().textSecondary),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-            if (tabs != null) {
-                Box(
-                    Modifier
-                        .padding(end = TalentTreeLandscapeHeaderMetrics.TABS_GAP_DP.dp)
-                        .width(tabsWidth),
-                ) {
-                    tabs()
-                }
-            }
-            // Undo = ↺ (counterclockwise), redo = ↻: the arc is symmetric, so the
-            // flag only flips the arrowhead's direction.
-            HistoryIconButton(
-                label = stringResource(Res.string.editor_undo_action),
-                enabled = canUndo,
-                mirrored = true,
-                onClick = onUndo,
-            )
-            HistoryIconButton(
-                label = stringResource(Res.string.editor_redo_action),
-                enabled = canRedo,
-                mirrored = false,
-                onClick = onRedo,
-            )
-            if (pointsText != null && !pointsInMeta) {
+                val wrapTitle = isDraft && titleOnOwnRow
                 BasicText(
-                    text = pointsText,
-                    style = HeaderPointsStyle.copy(color = talentForgeColors().textPrimary),
-                    maxLines = 1,
-                    softWrap = false,
-                    modifier = Modifier
-                        .padding(horizontal = TalentForgeSpacing.hairline)
-                        .testTag(TALENT_TREE_HEADER_POINTS_TAG),
+                    text = title,
+                    style = titleStyle,
+                    maxLines = if (wrapTitle) 2 else 1,
+                    softWrap = wrapTitle,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.testTag(TALENT_TREE_HEADER_TITLE_TAG),
                 )
             }
-            OverflowButton(onClick = onOpenBuildActions)
+        }
+
+        Column(Modifier.fillMaxWidth().padding(start = start, end = edge)) {
+            if (titleOnOwnRow) {
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = TalentTreeHeaderMetrics.HEADER_HEIGHT_DP),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TitleAndBack()
+                }
+            }
+            Row(
+                Modifier.fillMaxWidth().heightIn(
+                    min = when {
+                        titleOnOwnRow -> controlSize
+                        tabs != null -> TalentTreeLandscapeHeaderMetrics.HEADER_HEIGHT_DP.dp
+                        else -> TalentTreeHeaderMetrics.HEADER_HEIGHT_DP
+                    },
+                ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (!titleOnOwnRow) TitleAndBack()
+                if (tabs != null) {
+                    Box(Modifier.padding(end = tabsGap).width(tabsWidth)) { tabs() }
+                }
+                if (titleOnOwnRow) Spacer(Modifier.weight(1f))
+                HistoryIconButton(
+                    label = stringResource(Res.string.editor_undo_action),
+                    enabled = canUndo,
+                    mirrored = true,
+                    onClick = onUndo,
+                )
+                HistoryIconButton(
+                    label = stringResource(Res.string.editor_redo_action),
+                    enabled = canRedo,
+                    mirrored = false,
+                    onClick = onRedo,
+                )
+                BasicText(
+                    text = "$spentPoints / $pointBudget",
+                    style = pointsStyle,
+                    maxLines = 1,
+                    softWrap = false,
+                    modifier = Modifier.padding(horizontal = pointsPadding).testTag(TALENT_TREE_HEADER_POINTS_TAG),
+                )
+                OverflowButton(onClick = onOpenBuildActions)
+            }
         }
     }
 }
@@ -448,25 +362,11 @@ private val HeaderTitleStyle = TextStyle(
     fontWeight = FontWeight.SemiBold,
 )
 
-/** ADAPT 1 line 2 (`Warrior · Forever`) — 1A v2 S1: "мета 12 sp". */
-private val HeaderMetaStyle = TextStyle(
-    fontSize = 12.sp,
-    lineHeight = 16.sp,
-)
-
 /** 1A v2 S1: "Бюджет · Mono 16 sp справа" (UX/UI spec G: mono · 600 · tabular). */
 private val HeaderPointsStyle = TextStyle(
     fontFamily = FontFamily.Monospace,
     fontSize = 16.sp,
     lineHeight = 22.sp,
-    fontWeight = FontWeight.SemiBold,
-)
-
-/** M5.UX.2a: the counter in the meta line — the numeric mono register at the meta size. */
-private val HeaderMetaPointsStyle = TextStyle(
-    fontFamily = FontFamily.Monospace,
-    fontSize = 12.sp,
-    lineHeight = 16.sp,
     fontWeight = FontWeight.SemiBold,
 )
 

@@ -61,8 +61,6 @@ class TalentTreeDescriptionUiTest {
         val engine = TalentAllocationEngine(document)
         val model = assertIs<TalentTreeUiBuildResult.Ready>(buildTalentTreeUiModel(document)).model
         TalentTreeUiState.Ready(
-            classDisplayName = document.classInfo.name,
-            gameDisplayName = "Forever",
             classToken = document.classInfo.token,
             model = model,
             engine = engine,

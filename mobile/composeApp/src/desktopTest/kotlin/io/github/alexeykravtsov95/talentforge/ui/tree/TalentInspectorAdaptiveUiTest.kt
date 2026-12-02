@@ -236,11 +236,7 @@ class TalentInspectorAdaptiveUiTest {
                         }
                     }
                     assertTrue(counter.within(screen), "counter inside the screen: $where")
-                    assertEquals(
-                        talentTreeHeaderLayout(w.dp, scale) == TalentTreeHeaderLayout.POINTS_IN_META,
-                        counter.within(title),
-                        "1A v2 S1: the counter sits in the meta line exactly when the rule says so: $where",
-                    )
+                    assertTrue(!counter.overlaps(title), "title and counter do not overlap: $where")
                 }
             }
         }

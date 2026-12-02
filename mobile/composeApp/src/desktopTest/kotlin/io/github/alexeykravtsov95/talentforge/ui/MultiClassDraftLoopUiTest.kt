@@ -97,7 +97,7 @@ class MultiClassDraftLoopUiTest(
         // class tap → editor with the correct real class name
         composeRule.onNodeWithText(classDisplayName).performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("$classDisplayName · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("$classDisplayName build").fetchSemanticsNodes().isNotEmpty()
         }
         val engine = editorEngineOfCreatedDraft()
         val budget = engine.pointBudget
@@ -116,7 +116,7 @@ class MultiClassDraftLoopUiTest(
         // reopen → the exact saved ranks are restored
         composeRule.onNodeWithText("Continue editing").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("$classDisplayName · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("$classDisplayName build").fetchSemanticsNodes().isNotEmpty()
         }
         awaitText("1 / $budget")
     }

@@ -99,10 +99,10 @@ class TalentTreeScreenUiTest {
     }
 
     @Test
-    fun readyStateShowsTheRealClassGameContextAndEveryNodeOfTheOpenSection() {
+    fun readyStateShowsTheTitleAndEveryNodeOfTheOpenSection() {
         compose(readyState)
 
-        composeRule.onNodeWithText("Warrior · Forever").assertExists()
+        composeRule.onNodeWithText("Warrior").assertExists()
         // every node of the open section + the three M4.3 header controls (undo, redo, ⋯)
         composeRule.onAllNodes(anyContentDescription())
             .assertCountEquals(firstSection().model.nodes.size + 3)

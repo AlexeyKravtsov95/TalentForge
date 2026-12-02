@@ -71,7 +71,7 @@ class SystemBackOrderAppUiTest {
     }
 
     private fun onEditor(): Boolean =
-        composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().isNotEmpty()
+        composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
 
     private fun has(tag: String): Boolean =
         composeRule.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()

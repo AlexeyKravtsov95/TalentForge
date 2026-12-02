@@ -104,8 +104,6 @@ internal fun localizedStateOnBundle(
     val icons = TalentIconsLoader(assets).load(document, tree)
     val descriptions = TalentDescriptionsLoader(assets).load(document, tree)
     TalentTreeUiState.Ready(
-        classDisplayName = document.classInfo.name,
-        gameDisplayName = "Forever",
         classToken = document.classInfo.token,
         model = assertIs<TalentTreeUiBuildResult.Ready>(buildTalentTreeUiModel(document)).model,
         engine = engine,

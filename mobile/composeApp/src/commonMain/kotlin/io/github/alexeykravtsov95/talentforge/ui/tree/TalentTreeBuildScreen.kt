@@ -271,8 +271,6 @@ private fun ReadyBuildEditor(
     Box(Modifier.fillMaxSize()) {
         TalentTreeScreen(
             state = TalentTreeUiState.Ready(
-                classDisplayName = session.classDisplayName,
-                gameDisplayName = session.gameDisplayName,
                 classToken = record.build.classToken,
                 model = session.model,
                 engine = session.engine,
@@ -315,29 +313,19 @@ private fun ReadyBuildEditor(
             onMigrateBuild = if (newerData && migration != null) {
                 { actions.startMigration(record.localId, unnamedTitle) }
             } else null,
+            editorNotices = {
+                if (saveFailed) {
+                    InlineNotice(
+                        text = stringResource(Res.string.editor_autosave_failed),
+                        actionText = stringResource(Res.string.common_retry),
+                        onAction = { newestFile?.let { autosave.submit(record.localId, it) } },
+                    )
+                }
+                exportFailure?.let { failure ->
+                    InlineNotice(text = failure.text(), actionText = null, onAction = null)
+                }
+            },
         )
-        if (saveFailed) {
-            InlineNotice(
-                text = stringResource(Res.string.editor_autosave_failed),
-                actionText = stringResource(Res.string.common_retry),
-                onAction = { newestFile?.let { autosave.submit(record.localId, it) } },
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 56.dp + TalentForgeSpacing.inline)
-                    .padding(horizontal = TalentForgeSpacing.screenX),
-            )
-        }
-        exportFailure?.let { failure ->
-            InlineNotice(
-                text = failure.text(),
-                actionText = null,
-                onAction = null,
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .padding(top = 56.dp + TalentForgeSpacing.inline)
-                    .padding(horizontal = TalentForgeSpacing.screenX),
-            )
-        }
         val code = shareCode
         if (code != null && sharing != null) {
             BuildShareSheet(

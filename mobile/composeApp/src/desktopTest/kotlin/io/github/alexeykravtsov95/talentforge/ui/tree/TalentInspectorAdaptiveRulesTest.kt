@@ -8,8 +8,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * M5.UX.2a pure rules: the 1A v2 sheet limits, the compact and header
- * arrangements, the reveal policy that turns MEASURED inspector heights into
+ * M5.UX.2a pure rules: the 1A v2 sheet limits, the compact arrangement,
+ * the reveal policy that turns measured inspector heights into
  * camera moves, and the state tone — the last one on the real engine of every
  * bundled client build.
  */
@@ -59,21 +59,6 @@ class TalentInspectorAdaptiveRulesTest {
         assertEquals(two, talentInspectorCompactLayout(270.dp, 1f))
         // a broken font scale never crashes and falls back to 100 %
         assertEquals(one, talentInspectorCompactLayout(360.dp, Float.NaN))
-    }
-
-    // ------------------------------------------------------------------ header arrangement (1A v2 S1)
-
-    @Test
-    fun headerMovesTheCounterIntoTheMetaLineExactlyWhereOneAV2Says() {
-        val inline = TalentTreeHeaderLayout.POINTS_INLINE
-        val meta = TalentTreeHeaderLayout.POINTS_IN_META
-        assertEquals(meta, talentTreeHeaderLayout(320.dp, 1f), "W < 360")
-        assertEquals(meta, talentTreeHeaderLayout(359.dp, 1f), "W < 360")
-        assertEquals(inline, talentTreeHeaderLayout(360.dp, 1f))
-        assertEquals(inline, talentTreeHeaderLayout(393.dp, 1.15f), "115 % is not above 115 %")
-        assertEquals(meta, talentTreeHeaderLayout(393.dp, 1.3f), "> 115 % on W < 400")
-        assertEquals(inline, talentTreeHeaderLayout(412.dp, 1.3f), "W ≥ 400 keeps it inline")
-        assertEquals(meta, talentTreeHeaderLayout(412.dp, 2f), "the 300 dp per-scale guard")
     }
 
     // ------------------------------------------------------------------ reveal policy

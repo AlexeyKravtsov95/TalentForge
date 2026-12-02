@@ -95,7 +95,7 @@ class OtaUiTest {
                 assertEquals(library, device.library.payload, "the record is untouched")
                 device.server.networkDown = false
                 onAllNodesWithText("Retry").onFirst().performClick()
-                awaitText("Rogue · Forever")
+                awaitText("Rogue build")
             }
             assertEquals(B_ID, device.runtime.activation.currentState().active, "downloaded, never activated")
         }
@@ -112,7 +112,7 @@ class OtaUiTest {
                 awaitText("Downloading talent data 1.60.1.70374…")
                 awaitText(" files", substring = true)
                 gate.complete(Unit)
-                awaitText("Rogue · Forever")
+                awaitText("Rogue build")
             }
         }
     }
