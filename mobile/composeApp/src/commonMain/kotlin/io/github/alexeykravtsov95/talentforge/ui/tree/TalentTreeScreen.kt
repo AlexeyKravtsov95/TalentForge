@@ -39,6 +39,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
@@ -339,9 +340,8 @@ fun TalentTreeScreen(
 }
 
 /**
- * The Ready workspace: header (title · undo · redo · x / 51 · ⋯), the
- * adaptive canvas/inspector layouts, the editing session that drives them,
- * and the ⋯ / reset overlays over the whole workspace.
+ * The Ready workspace groups the editor controls, adaptive canvas and inspector,
+ * their editing session, and the build actions and reset overlays.
  */
 @Composable
 private fun ReadyTalentTreeScreen(
@@ -743,6 +743,7 @@ private fun ReadyTalentTreeScreen(
                     highlightToken = tabHighlight?.token ?: 0,
                     onSelectSection = onSectionSelected,
                     indicatorPosition = indicatorPosition,
+                    keepIconsInNarrowStrip = !showHistoryInHeader,
                 )
             }
         }
@@ -774,7 +775,7 @@ private fun ReadyTalentTreeScreen(
                 // constraints are only implicitly available at this level.
                 // In sectioned portrait the tab row sits above the canvas
                 // region, so the sheet and the canvas share the height below it.
-                val areaHeight = if (activeSection != null) {
+                val areaHeight = if (activeSection != null || !showHistoryInHeader) {
                     maxHeight - TalentTreeSectionTabsMetrics.TAB_HEIGHT_DP
                 } else {
                     maxHeight
@@ -1156,7 +1157,33 @@ private fun ReadyTalentTreeScreen(
                         // tabs in the B3 header bar when they fit, and the B3 05 side panel
                         // instead of the bottom inspector.
                         TalentTreeLayoutClass.PORTRAIT, TalentTreeLayoutClass.LANDSCAPE -> Column(Modifier.fillMaxSize()) {
-                            if (!tabsInHeader) SectionTabs()
+                            if (!showHistoryInHeader) {
+                                val border = talentForgeColors().borderDefault
+                                Row(Modifier.fillMaxWidth()) {
+                                    Box(Modifier.weight(1f)) { SectionTabs() }
+                                    TalentTreeHistoryButtons(
+                                        canUndo = editing.canUndo,
+                                        canRedo = editing.canRedo,
+                                        onUndo = ::performUndo,
+                                        onRedo = ::performRedo,
+                                        modifier = Modifier.drawBehind {
+                                            val dividerX = if (rtl) size.width - 0.5f else 0.5f
+                                            drawLine(
+                                                color = border,
+                                                start = Offset(dividerX, 10.dp.toPx()),
+                                                end = Offset(dividerX, size.height - 10.dp.toPx()),
+                                            )
+                                            drawLine(
+                                                color = border,
+                                                start = Offset(0f, size.height - 0.5f),
+                                                end = Offset(size.width, size.height - 0.5f),
+                                            )
+                                        }.padding(end = TalentTreeHeaderMetrics.EDGE_DP),
+                                    )
+                                }
+                            } else if (!tabsInHeader) {
+                                SectionTabs()
+                            }
                             Box(Modifier.fillMaxSize()) {
                                 if (activeSectionModel != null) {
                                     // PR #19 motion: the section pages. One canvas per
@@ -1481,17 +1508,6 @@ private fun ReadyTalentTreeScreen(
         TalentBuildActionsSheet(
             visible = buildActionsOpen,
             onDismiss = { buildActionsOpen = false },
-            showHistoryActions = !showHistoryInHeader,
-            canUndo = editing.canUndo,
-            canRedo = editing.canRedo,
-            onUndo = {
-                buildActionsOpen = false
-                performUndo()
-            },
-            onRedo = {
-                buildActionsOpen = false
-                performRedo()
-            },
             onResetTalents = {
                 // UX/UI spec 03 §4: no confirmation — Reset is recoverable
                 // through the SAME history mechanism (one atomic entry).

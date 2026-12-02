@@ -114,8 +114,9 @@ fun TalentTreeHeaderBar(
     val fitDraftTitle = isDraft && !showHistoryInHeader && LocalDensity.current.fontScale <= 1f
 
     BoxWithConstraints(modifier.fillMaxWidth()) {
+        // Compact editors reserve the second row for specialization tabs and history.
         val titleOnOwnRow = with(LocalDensity.current) {
-            if (fontScale <= 1f) {
+            if (!showHistoryInHeader || fontScale <= 1f) {
                 false
             } else {
                 val titleWidth = textMeasurer.measure(title, titleStyle, maxLines = 1, softWrap = false).size.width
@@ -129,7 +130,7 @@ fun TalentTreeHeaderBar(
                 // Reserve the widest counter so history changes cannot move the header.
                 val pointsWidth = textMeasurer.measure("$pointBudget / $pointBudget", pointsStyle).size.width
                 val backWidth = if (onBack != null) controlSize.roundToPx() else 0
-                val historyWidth = if (showHistoryInHeader) 2 * controlSize.roundToPx() else 0
+                val historyWidth = 2 * controlSize.roundToPx()
                 val tabsSpace = if (tabs != null) tabsWidth.roundToPx() + tabsGap.roundToPx() else 0
                 val fixedWidth = start.roundToPx() + edge.roundToPx() + backWidth + historyWidth +
                     controlSize.roundToPx() + pointsWidth + 2 * pointsPadding.roundToPx() + tabsSpace
@@ -193,18 +194,7 @@ fun TalentTreeHeaderBar(
                 }
                 if (titleOnOwnRow) Spacer(Modifier.weight(1f))
                 if (showHistoryInHeader) {
-                    HistoryIconButton(
-                        label = stringResource(Res.string.editor_undo_action),
-                        enabled = canUndo,
-                        mirrored = true,
-                        onClick = onUndo,
-                    )
-                    HistoryIconButton(
-                        label = stringResource(Res.string.editor_redo_action),
-                        enabled = canRedo,
-                        mirrored = false,
-                        onClick = onRedo,
-                    )
+                    TalentTreeHistoryButtons(canUndo, canRedo, onUndo, onRedo)
                 }
                 BasicText(
                     text = "$spentPoints / $pointBudget",
@@ -270,6 +260,30 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawBackChevron(
 }
 
 // ------------------------------------------------------------------ controls
+
+@Composable
+internal fun TalentTreeHistoryButtons(
+    canUndo: Boolean,
+    canRedo: Boolean,
+    onUndo: () -> Unit,
+    onRedo: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(modifier) {
+        HistoryIconButton(
+            label = stringResource(Res.string.editor_undo_action),
+            enabled = canUndo,
+            mirrored = true,
+            onClick = onUndo,
+        )
+        HistoryIconButton(
+            label = stringResource(Res.string.editor_redo_action),
+            enabled = canRedo,
+            mirrored = false,
+            onClick = onRedo,
+        )
+    }
+}
 
 /** Undo/redo glyph button; the glyph is drawn (no icon set is bundled). */
 @Composable

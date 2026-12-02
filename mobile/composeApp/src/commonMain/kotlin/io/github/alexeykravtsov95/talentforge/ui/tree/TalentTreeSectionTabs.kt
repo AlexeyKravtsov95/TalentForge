@@ -207,6 +207,7 @@ fun TalentTreeSectionTabs(
      * stays the logical section. `null`: the 1A v2 S4 200 ms animation.
      */
     indicatorPosition: (() -> Float)? = null,
+    keepIconsInNarrowStrip: Boolean = false,
 ) {
     val colors = talentForgeColors()
     BoxWithConstraints(
@@ -227,7 +228,7 @@ fun TalentTreeSectionTabs(
         val viewportWidth = constraints.maxWidth
         val density = LocalDensity.current
         val fontScale = density.fontScale
-        val showIcons = maxWidth >= TalentTreeSectionTabsMetrics.ICONS_MIN_WIDTH_DP &&
+        val showIcons = (keepIconsInNarrowStrip || maxWidth >= TalentTreeSectionTabsMetrics.ICONS_MIN_WIDTH_DP) &&
             fontScale <= TalentTreeSectionTabsMetrics.ICONS_MAX_FONT_SCALE
         val numberOnly = fontScale >= TalentTreeSectionTabsMetrics.NUMBER_ONLY_FONT_SCALE
         val tabIcons = tabs.map { if (showIcons) it.iconNodeId?.let(icons::iconOf) else null }
