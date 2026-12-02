@@ -1,17 +1,17 @@
 # Graph Report - TalentForge-w1-09-compact-editor-toolbar  (2026-12-02)
 
 ## Corpus Check
-- 845 files · ~1,014,505 words
+- 845 files · ~1,014,570 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: .xml 9, (none) 4, .properties 2)
 
 ## Summary
-- 17037 nodes · 54871 edges · 509 communities (373 shown, 136 thin omitted)
+- 17037 nodes · 54874 edges · 509 communities (373 shown, 136 thin omitted)
 - Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 5577 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9cfb08d6`
+- Built from commit: `7073fdf9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

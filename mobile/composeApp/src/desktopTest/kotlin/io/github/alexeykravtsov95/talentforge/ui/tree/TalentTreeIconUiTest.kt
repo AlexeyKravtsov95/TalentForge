@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.toAwtImage
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -18,6 +19,8 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -150,8 +153,12 @@ class TalentTreeIconUiTest {
                 ordinal = section.ordinal,
                 language = AppLanguage.ENGLISH,
             )
-            composeRule.onNodeWithText(label).performClick()
+            val tab = composeRule.onNodeWithText(label)
+            if (tab.fetchSemanticsNode().boundsInRoot.width == 0f) tab.performScrollTo()
+            val visibleBounds = tab.fetchSemanticsNode().boundsInRoot
+            composeRule.onRoot().performTouchInput { click(visibleBounds.center) }
             composeRule.waitForIdle()
+            tab.assertIsSelected()
             assertEquals(section.model.nodes.size, count(TALENT_NODE_ICON_TAG), "$classToken $label")
             assertEquals(0, count(TALENT_NODE_MONOGRAM_TAG), "$classToken $label monogram fallbacks")
             rendered += count(TALENT_NODE_ICON_TAG)

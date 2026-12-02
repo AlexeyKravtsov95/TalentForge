@@ -284,10 +284,16 @@ class AdaptiveSpecializationTabsUiTest {
         val node = onNodeWithText(label).assertIsSelected().fetchSemanticsNode()
         val bounds = node.boundsInRoot
         assertEquals(48f, bounds.height, label)
-        assertEquals(node.size.width.toFloat(), bounds.width, "The entire active tab is visible: $label")
-        val indicator = onNodeWithTag(TALENT_SECTION_INDICATOR_TAG).fetchSemanticsNode().boundsInRoot
-        assertEquals(bounds.center.x, indicator.center.x, 1f, label)
-        assertEquals(bounds.width * 0.64f, indicator.width, 1f, label)
+        val tabWidth = node.size.width.toFloat()
+        val viewport = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange))
+            .fetchSemanticsNodes().singleOrNull()?.boundsInRoot
+        // At large font sizes a system font can make even one tab wider than its viewport.
+        assertEquals(minOf(tabWidth, viewport?.width ?: tabWidth), bounds.width, label)
+        if (viewport != null && tabWidth > viewport.width) assertEquals(viewport.left, bounds.left, label)
+
+        val indicator = onNodeWithTag(TALENT_SECTION_INDICATOR_TAG).fetchSemanticsNode()
+        assertEquals(node.positionInRoot.x + tabWidth / 2f, indicator.positionInRoot.x + indicator.size.width / 2f, 1f, label)
+        assertEquals(tabWidth * 0.64f, indicator.size.width.toFloat(), 1f, label)
     }
 
     private fun ComposeUiTest.shoot(name: String) {
