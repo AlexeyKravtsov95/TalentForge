@@ -136,7 +136,7 @@ fun TalentTreeHeaderBar(
                 BasicText(
                     text = title,
                     style = titleStyle,
-                    maxLines = if (wrapTitle) 2 else 1,
+                    maxLines = if (wrapTitle) Int.MAX_VALUE else 1,
                     softWrap = wrapTitle,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.testTag(TALENT_TREE_HEADER_TITLE_TAG),
