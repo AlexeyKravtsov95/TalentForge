@@ -509,7 +509,8 @@ class EditorLocalizationUiTest {
             val copy = EditorCopy.of(language)
             val warriorName = if (language == AppLanguage.RUSSIAN) "Воин" else "Warrior"
             onEditor(language, content = tree(warrior)) {
-                assertShows("Arms PvP", "$warriorName · Forever", "0 / 51")
+                assertShows("Arms PvP", "0 / 51")
+                onNodeWithText("$warriorName · Forever").assertDoesNotExist()
                 assertA11y(copy.undoAction, copy.redoAction, copy.buildActionsOpen, copy.goBack)
                 if (language == AppLanguage.RUSSIAN) assertNoEnglishEditorCopy("header")
             }

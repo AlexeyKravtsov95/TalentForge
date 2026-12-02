@@ -2,6 +2,7 @@ package io.github.alexeykravtsov95.talentforge.ui
 
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertHasClickAction
@@ -16,6 +17,7 @@ import androidx.compose.ui.unit.Density
 import io.github.alexeykravtsov95.talentforge.ui.lang.AppLanguage
 import io.github.alexeykravtsov95.talentforge.ui.lang.AppLanguageRule
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.junit.Rule
 
@@ -35,6 +37,8 @@ class FirstBuildJourneyUiTest {
             val points = "1 / 51"
             val back = copy("go back", "назад")
             val continueEditing = copy("Continue editing", "Продолжить")
+            val draftTitle = copy("Warrior build", "Билд воина")
+            val rename = copy("Rename", "Переименовать")
             val draftHint = copy("Draft · tap to name", "Черновик · назвать")
             val renameDialog = copy("Rename build", "Новое название")
             val rend = copy("Improved Rend", "Улучшенное кровопускание")
@@ -59,8 +63,16 @@ class FirstBuildJourneyUiTest {
                 onNodeWithContentDescription(copy("Add rank to $rend", "Добавить ранг: $rend")).performClick()
                 awaitText(points)
 
-                val nameAction = onNodeWithText(draftHint).assertHasClickAction()
-                assertTrue(nameAction.fetchSemanticsNode().boundsInRoot.height >= 48f)
+                onNodeWithText(draftHint).assertDoesNotExist()
+                onNodeWithContentDescription(copy("open build actions", "открыть действия с билдом")).performClick()
+                onNodeWithText(rename).performClick()
+                awaitText(renameDialog)
+                onNodeWithText(copy("Cancel", "Отмена")).performClick()
+
+                val nameAction = onNodeWithText(draftTitle).assertHasClickAction()
+                val title = nameAction.fetchSemanticsNode()
+                assertTrue(title.boundsInRoot.height >= 48f)
+                assertEquals(rename, title.config[SemanticsActions.OnClick].label)
                 nameAction.performClick()
                 awaitText(renameDialog)
                 onNodeWithContentDescription(copy("build name", "название билда")).performTextReplacement(buildName)

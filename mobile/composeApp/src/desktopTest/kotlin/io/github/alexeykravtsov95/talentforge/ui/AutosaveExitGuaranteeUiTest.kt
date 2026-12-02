@@ -87,7 +87,7 @@ class AutosaveExitGuaranteeUiTest {
         awaitText("Continue editing")
         composeRule.onNodeWithText("Continue editing").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
         }
     }
 

@@ -80,7 +80,6 @@ import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.edi
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.section_back_to
 import io.github.alexeykravtsov95.talentforge.ui.lang.appLanguage
 import io.github.alexeykravtsov95.talentforge.ui.library.InlineNotice
-import io.github.alexeykravtsov95.talentforge.ui.library.localizedClassName
 import io.github.alexeykravtsov95.talentforge.ui.library.REFERENCE_BUNDLE
 import io.github.alexeykravtsov95.talentforge.ui.motion.prefersReducedMotion
 import io.github.alexeykravtsov95.talentforge.ui.navigation.PlatformBackHandler
@@ -117,8 +116,6 @@ sealed interface TalentTreeUiState {
     data object Loading : TalentTreeUiState
 
     data class Ready(
-        val classDisplayName: String,
-        val gameDisplayName: String,
         /**
          * The build's locale-independent class token (M5.REL.1) — the key the
          * editor's presentation resolves specialization display names with
@@ -136,7 +133,7 @@ sealed interface TalentTreeUiState {
          */
         val buildState: BuildState,
         /**
-         * Header line 1: the build's user-given name verbatim, or the
+         * Header title: the build's user-given name verbatim, or the
          * localized `<Class> build` while unnamed (`buildDisplayTitle`,
          * resolved by the host at display time, never persisted).
          */
@@ -275,6 +272,7 @@ fun TalentTreeScreen(
     onRenameBuild: (() -> Unit)? = null,
     newerDataBuild: String? = null,
     onMigrateBuild: (() -> Unit)? = null,
+    editorNotices: @Composable () -> Unit = {},
 ) {
     val colors = talentForgeColors()
     var selectedNodeId by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -325,6 +323,7 @@ fun TalentTreeScreen(
                 onRenameBuild = onRenameBuild,
                 newerDataBuild = newerDataBuild,
                 onMigrateBuild = onMigrateBuild,
+                editorNotices = editorNotices,
             )
 
             is TalentTreeUiState.Failed -> Column(Modifier.fillMaxSize()) {
@@ -364,6 +363,7 @@ private fun ReadyTalentTreeScreen(
     onRenameBuild: (() -> Unit)?,
     newerDataBuild: String?,
     onMigrateBuild: (() -> Unit)?,
+    editorNotices: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var newerNoticeDismissed by rememberSaveable(sessionKey, newerDataBuild) { mutableStateOf(false) }
@@ -749,10 +749,9 @@ private fun ReadyTalentTreeScreen(
         Column(Modifier.fillMaxSize()) {
             TalentTreeHeaderBar(
                 title = current.buildTitle,
-                // M5.REL.2a class names by ClassToken; the game name is a brand
-                meta = "${localizedClassName(current.classToken, current.classDisplayName) ?: current.classDisplayName} · " +
-                    current.gameDisplayName,
-                pointsText = "${presentation.spentPoints} / ${presentation.pointBudget}",
+                isDraft = current.isDraft,
+                spentPoints = presentation.spentPoints,
+                pointBudget = presentation.pointBudget,
                 canUndo = editing.canUndo,
                 canRedo = editing.canRedo,
                 onUndo = ::performUndo,
@@ -1453,6 +1452,7 @@ private fun ReadyTalentTreeScreen(
                             ),
                         verticalArrangement = Arrangement.spacedBy(TalentForgeSpacing.inline),
                     ) {
+                        editorNotices()
                         if (newerDataBuild != null && !newerNoticeDismissed) {
                             InlineNotice(
                                 text = stringResource(Res.string.build_migration_available),
@@ -1686,8 +1686,6 @@ internal fun loadWarriorTreeState(document: TalentDataDocument): TalentTreeUiSta
 
         is TalentTreeUiBuildResult.Ready ->
             TalentTreeUiState.Ready(
-                classDisplayName = document.classInfo.name,
-                gameDisplayName = document.game.value.replaceFirstChar { it.uppercase() },
                 classToken = document.classInfo.token,
                 model = built.model,
                 engine = engine,

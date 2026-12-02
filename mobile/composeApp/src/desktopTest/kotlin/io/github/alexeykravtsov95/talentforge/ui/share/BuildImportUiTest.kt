@@ -145,7 +145,7 @@ class BuildImportUiTest {
         assertEquals(null, storage.payload, "the preview never saves")
 
         composeRule.onNodeWithText("Import").performClick()
-        awaitText("Warrior · Forever") // the editor of the new record
+        awaitText("Warrior build") // the editor of the new record
         composeRule.onNodeWithText("13 / 51").assertExists()
 
         val imported = records().single()
@@ -208,7 +208,7 @@ class BuildImportUiTest {
         composeRule.onNodeWithText("Game build 1.60.1.70009").assertExists()
         composeRule.onNodeWithText("Points: 51 / 51").assertExists()
         composeRule.onNodeWithText("Import").performClick()
-        awaitText("Druid · Forever")
+        awaitText("Druid build")
 
         composeRule.onNodeWithContentDescription("go back").performClick()
         awaitText("Builds 2") // the editor returns to where the import was opened
@@ -247,7 +247,7 @@ class BuildImportUiTest {
         enterCode(MAGE_EMPTY)
         continueToPreview()
         composeRule.onNodeWithText("Import").performClick()
-        awaitText("Mage · Forever")
+        awaitText("Mage build")
         assertEquals(1, records().size)
     }
 
@@ -305,7 +305,7 @@ class BuildImportUiTest {
         composeRule.onNodeWithText("Cancel").performClick()
         assertTrue(systemBack()) // held while the record is written
 
-        awaitText("Warrior · Forever")
+        awaitText("Warrior build")
         assertEquals(1, records().size)
     }
 
@@ -324,7 +324,7 @@ class BuildImportUiTest {
 
         storage.failWrites = false
         composeRule.onNodeWithText("Import").performClick()
-        awaitText("Warrior · Forever")
+        awaitText("Warrior build")
         assertEquals(1, records().size)
     }
 
@@ -354,7 +354,7 @@ class BuildImportUiTest {
         composeRule.onNodeWithText("Очки: 13 / 51").assertExists()
         composeRule.onNodeWithText("Отмена").assertExists()
         composeRule.onNodeWithText("Импортировать").performClick()
-        awaitText("Воин · Forever")
+        awaitText("Билд воина")
         assertEquals(1, records().size)
     }
 

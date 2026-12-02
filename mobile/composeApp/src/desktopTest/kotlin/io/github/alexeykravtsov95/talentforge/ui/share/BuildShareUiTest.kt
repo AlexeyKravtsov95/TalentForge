@@ -26,6 +26,7 @@ import io.github.alexeykravtsov95.talentforge.share.ShareCodeEncoding
 import io.github.alexeykravtsov95.talentforge.ui.App
 import io.github.alexeykravtsov95.talentforge.ui.FakeBuildLibraryStorage
 import io.github.alexeykravtsov95.talentforge.ui.FixedClock
+import io.github.alexeykravtsov95.talentforge.ui.onAllEditorTitles
 import io.github.alexeykravtsov95.talentforge.ui.SequentialIds
 import io.github.alexeykravtsov95.talentforge.ui.assets.ComposeResourceDatasetAssetSource
 import io.github.alexeykravtsov95.talentforge.ui.lang.AppLanguage
@@ -146,10 +147,12 @@ class BuildShareUiTest {
 
     private fun encode(build: BuildFile) = assertIs<ShareCodeEncoding.Encoded>(BuildShareCode.encode(build)).code
 
-    private fun openEditorFromHome(meta: String, continueLabel: String = "Continue editing") {
+    private fun openEditorFromHome(title: String, continueLabel: String = "Continue editing") {
         awaitText(continueLabel)
         composeRule.onNodeWithText(continueLabel).performClick()
-        awaitText(meta)
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllEditorTitles(title).fetchSemanticsNodes().isNotEmpty()
+        }
     }
 
     private fun openShareSheet() {
@@ -183,7 +186,7 @@ class BuildShareUiTest {
     fun anEmptyBuildSharesItsExactCanonicalCode() {
         val record = seedWarriorDraft()
         composeApp()
-        openEditorFromHome("Warrior · Forever")
+        openEditorFromHome("Warrior build")
 
         openShareSheet()
         val code = copyCode()
@@ -198,7 +201,7 @@ class BuildShareUiTest {
     fun aFullyAllocatedOlderBuildSharesItsOriginalCode() {
         seed(decoded(DRUID_FULL_70009))
         composeApp()
-        openEditorFromHome("Druid · Forever")
+        openEditorFromHome("Druid build")
 
         openShareSheet()
         composeRule.onNodeWithText("Share").performClick()
@@ -214,7 +217,7 @@ class BuildShareUiTest {
     fun rapidSpendRefundUndoRedoThenShareExportsTheCurrentStateWhileAutosaveIsPending() {
         val record = seedWarriorDraft()
         composeApp()
-        openEditorFromHome("Warrior · Forever")
+        openEditorFromHome("Warrior build")
         storage.hold() // every autosave from here on stays pending
 
         composeRule.onNodeWithContentDescription("Improved Rend").performClick()
@@ -244,7 +247,7 @@ class BuildShareUiTest {
     fun undoAndRedoBetweenSharesAlwaysExportTheStateOnScreen() {
         seedWarriorDraft()
         composeApp()
-        openEditorFromHome("Warrior · Forever")
+        openEditorFromHome("Warrior build")
         composeRule.onNodeWithContentDescription("Improved Rend").performClick()
         spend(2)
 
@@ -273,7 +276,7 @@ class BuildShareUiTest {
     fun aFailedAutosaveNeitherBlocksSharingNorIsMaskedByIt() {
         val record = seedWarriorDraft()
         composeApp()
-        openEditorFromHome("Warrior · Forever")
+        openEditorFromHome("Warrior build")
         storage.failWrites = true
 
         composeRule.onNodeWithContentDescription("Improved Rend").performClick()
@@ -295,7 +298,7 @@ class BuildShareUiTest {
     fun shareFailuresAreReportedAndCancellationIsSilent() {
         seedWarriorDraft()
         composeApp()
-        openEditorFromHome("Warrior · Forever")
+        openEditorFromHome("Warrior build")
         openShareSheet()
 
         sharing.shareOutcome = TextShareOutcome.Cancelled
@@ -329,7 +332,7 @@ class BuildShareUiTest {
     fun backClosesTheSheetAndKeepsTheEditorState() {
         seedWarriorDraft()
         composeApp()
-        openEditorFromHome("Warrior · Forever")
+        openEditorFromHome("Warrior build")
         composeRule.onNodeWithContentDescription("Improved Rend").performClick()
         spend(1)
 
@@ -337,7 +340,7 @@ class BuildShareUiTest {
         assertTrue(systemBack())
         awaitGone("Copy code")
 
-        composeRule.onNodeWithText("Warrior · Forever").assertExists()
+        composeRule.onNodeWithText("Warrior build").assertExists()
         composeRule.onNodeWithText("−").assertExists() // the selected talent still has its rank
     }
 
@@ -397,7 +400,7 @@ class BuildShareUiTest {
         uiLanguage.language = AppLanguage.RUSSIAN
         seedWarriorDraft()
         composeApp()
-        openEditorFromHome("Воин · Forever", continueLabel = "Продолжить")
+        openEditorFromHome("Билд воина", continueLabel = "Продолжить")
 
         composeRule.onNodeWithContentDescription("открыть действия с билдом").performClick()
         awaitText("Поделиться")

@@ -145,7 +145,7 @@ class M51AppFlowUiTest {
         composeRule.onNodeWithText("Continue editing").performClick()
 
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithText("0 / 51").assertExists()
     }
@@ -192,7 +192,7 @@ class M51AppFlowUiTest {
 
         // the editor is visible AND the draft is already persisted
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
         }
         val payload = storedPayload()
         assertTrue(payload.contains("\"class\":\"WARRIOR\""), "a real Warrior BuildFile must be stored")
@@ -209,7 +209,7 @@ class M51AppFlowUiTest {
         composeRule.onNodeWithText("Mage").performClick()
 
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Mage · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Mage build").fetchSemanticsNodes().isNotEmpty()
         }
         assertTrue(storedPayload().contains("\"class\":\"MAGE\""))
     }
@@ -222,7 +222,7 @@ class M51AppFlowUiTest {
         awaitText("Warrior")
         composeRule.onNodeWithText("Warrior").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
         }
 
         composeRule.onNodeWithContentDescription("go back").performClick()
@@ -280,7 +280,7 @@ class M51AppFlowUiTest {
         awaitText("Continue editing")
         composeRule.onNodeWithText("Continue editing").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
         }
 
         // spend one rank of Improved Rend through the real control
@@ -309,7 +309,7 @@ class M51AppFlowUiTest {
         awaitText("Continue editing")
         composeRule.onNodeWithText("Continue editing").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.waitUntil(10_000) { storage.writeCount >= 2 } // create + open-touch
         val writesBefore = storage.writeCount

@@ -92,7 +92,7 @@ class BackNavigationReentrancyUiTest {
         awaitText("Continue editing")
         composeRule.onNodeWithText("Continue editing").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
         }
     }
 
@@ -106,7 +106,7 @@ class BackNavigationReentrancyUiTest {
         composeRule.onNodeWithContentDescription("go back").performClick()
         // still on the editor — the flush is held in flight by the write delay
         composeRule.waitUntil(5_000) {
-            composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithContentDescription("go back").performClick()
     }
@@ -134,7 +134,7 @@ class BackNavigationReentrancyUiTest {
 
         // exactly ONE pop: [Home, Editor] -> [Home]; the second Back was a no-op
         awaitText("CONTINUE")
-        composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().let {
+        composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().let {
             assertEquals(0, it.size, "the editor must be gone after the single pop")
         }
         composeRule.onAllNodesWithContentDescription("go back").fetchSemanticsNodes().let {
@@ -155,7 +155,7 @@ class BackNavigationReentrancyUiTest {
         awaitText("Builds 2")
         composeRule.onNodeWithText("Warrior · Forever · Just now").performClick()
         composeRule.waitUntil(10_000) {
-            composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
         }
         storage.writeDelayMillis = 2_500
         spendOneRank()
@@ -163,7 +163,7 @@ class BackNavigationReentrancyUiTest {
 
         // exactly one pop: [Home, AllBuilds, Editor] -> [Home, AllBuilds]
         awaitText("Builds 2")
-        composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().let {
+        composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().let {
             assertEquals(0, it.size)
         }
         assertEquals(1, storedWarriorRank())
@@ -226,7 +226,7 @@ class BackNavigationReentrancyUiTest {
         // one Back now pops exactly one destination — and only one
         composeRule.onNodeWithContentDescription("go back").performClick()
         awaitText("CONTINUE")
-        composeRule.onAllNodesWithText("Warrior · Forever").fetchSemanticsNodes().let {
+        composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().let {
             assertEquals(0, it.size)
         }
         assertEquals(1, storedWarriorRank(), "the retried newest state (rank 1) is the persisted one")

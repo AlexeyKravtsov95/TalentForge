@@ -121,7 +121,6 @@
     <!-- editor header -->
     <string name="editor_undo_action">Undo talent change</string>
     <string name="editor_redo_action">Redo talent change</string>
-    <string name="editor_draft_name_action">Draft · tap to name</string>
     <string name="editor_build_actions_open">open build actions</string>
 
     <!-- editor loading, failures and autosave -->

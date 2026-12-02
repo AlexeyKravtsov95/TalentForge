@@ -93,7 +93,9 @@ class SectionTabsAutosaveUiTest {
     private fun openEditorFromHome() {
         awaitText("Continue editing")
         composeRule.onNodeWithText("Continue editing").performClick()
-        awaitText("Warrior · Forever")
+        composeRule.waitUntil(10_000) {
+            composeRule.onAllEditorTitles("Warrior build").fetchSemanticsNodes().isNotEmpty()
+        }
         awaitText("Arms")
         composeRule.waitForIdle()
     }
