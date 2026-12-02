@@ -94,10 +94,15 @@ class AdaptiveSpecializationTabsUiTest {
 
             runOnIdle { window = IntSize(320, 568) }
             assertActiveTab(third)
-            onNodeWithText(first).performClick()
-            assertActiveTab(first)
-            // Browsing the strip itself reveals tabs without switching the tree.
             val strip = onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange))
+            strip.performTouchInput {
+                swipe(Offset(left + 12f, center.y), Offset(right - 12f, center.y), durationMillis = 280)
+            }
+            onNodeWithText(third).assertIsSelected()
+            onNodeWithText(first).performTouchInput { click() }
+            assertActiveTab(first)
+
+            // Browsing the strip itself reveals tabs without switching the tree.
             val thumb = onNodeWithTag(TALENT_SECTION_SCROLL_THUMB_TAG)
             val underline = onNodeWithTag(TALENT_SECTION_INDICATOR_TAG)
                 .fetchSemanticsNode().boundsInRoot

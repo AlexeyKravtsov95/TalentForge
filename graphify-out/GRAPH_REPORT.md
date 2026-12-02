@@ -1,17 +1,17 @@
 # Graph Report - TalentForge-w1-09-compact-editor-toolbar  (2026-12-02)
 
 ## Corpus Check
-- 845 files · ~1,014,438 words
+- 845 files · ~1,014,505 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: .xml 9, (none) 4, .properties 2)
 
 ## Summary
-- 17037 nodes · 54869 edges · 509 communities (373 shown, 136 thin omitted)
+- 17037 nodes · 54871 edges · 509 communities (373 shown, 136 thin omitted)
 - Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 5577 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `48c1fa26`
+- Built from commit: `9cfb08d6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2034,7 +2034,7 @@ Nodes (3): referenced_spells(), walk(), walk_expression()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `ClassToken` connect `ClassToken` to `AboutScreen.kt`, `BundledRepositoryTest`, `TalentForgeTheme`, `TalentTooltipsContractTest`, `LocalBuildRepository`, `EdgeSwipeBackAppUiTest`, `SystemBackOrderAppUiTest`, `HomeScreen.kt`, `EditorLocalizationUiTest`, `LocalBuildRepositoryTest`, `HomeRedesignUiTest`, `BuildActionsPresenter.kt`, `TalentVisualsRepositoryTest`, `BuildImportBundledDatasetsTest`, `AllBuildsRowLayoutUiTest`, `BuildImportFailure`, `TalentTreeScreen.kt`, `TalentSpecializationNamesUiTest`, `BuildMigrationTest`, `prepareBuildImport`, `StagedUpdate`, `.decode`, `TalentTooltipRank`, `BuildShareUiTest`, `LocalBuildRepository`, `TalentTreeIconUiTest`, `TalentTooltipsRepositoryTest`, `buildTalentTreePresentation`, `ImportBuildScreen.kt`, `buildTalentTreeSections`, `BuildActionsUiTest`, `.decodeTalentDataDocument`, `TalentTreeSectionTabs`, `LocalizationLoadError`, `ConformanceSuite.kt`, `OtaScenarioTest`, `BundledTalentDatasetRepository`, `BuildFavoriteCoordinationTest`, `BuildRenameCoordinationTest`, `ShellLocalizationUiTest`, `BuildImportFlowTest`, `ClassToken`, `M51AppFlowUiTest`, `buildTalentTreeUiModel`, `BuildLibraryStorage`, `.document`, `.readyStateOf`, `NewBuildScreen.kt`, `TalentLocalizationDocument.kt`, `TalentTreeViewport`, `BuildOpeningTest`, `BuildShareCodeTest`, `.entry`, `DatasetVersionCompatibilityTest`, `BackNavigationReentrancyUiTest`, `.productionPublicationsInstallActivateAndRollBack`, `IosOtaDevice`, `.toolbarKeepsItsControlsAndCounterAtPhoneAndTabletWidths`, `TooltipsLoadError`, `BuildManagementUiTest`, `OtaStagingE2ETest`, `TalentVisualsContractTest`, `TalentTreeCanvas`, `VisualsLoadError`?**
-  _High betweenness centrality (0.061) - this node is a cross-community bridge._
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
 - **Are the 11 inferred relationships involving `ClassToken` (e.g. with `.parsesAndRoundTripsBuildFile()` and `.parsesMinimalTalentDataDocument()`) actually correct?**
   _`ClassToken` has 11 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Home`, `NewBuild`, `ImportBuild` to the rest of the system?**

@@ -103,9 +103,9 @@ class TalentTreeScreenUiTest {
         compose(readyState)
 
         composeRule.onNodeWithText("Warrior").assertExists()
-        // every node of the open section and the overflow button
+        // Every node of the open section plus the overflow, Undo and Redo controls.
         composeRule.onAllNodes(anyContentDescription())
-            .assertCountEquals(firstSection().model.nodes.size + 1)
+            .assertCountEquals(firstSection().model.nodes.size + 3)
         // the data-driven section tabs (the dataset names no section)
         for (label in listOf("Arms", "Fury", "Protection")) {
             composeRule.onNodeWithText(label).assertExists()
