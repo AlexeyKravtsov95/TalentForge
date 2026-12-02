@@ -45,7 +45,7 @@ import io.github.alexeykravtsov95.talentforge.ui.library.PRODUCT_BUNDLE
 import io.github.alexeykravtsov95.talentforge.ui.library.REFERENCE_BUNDLE
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
 import io.github.alexeykravtsov95.talentforge.ui.theme.classAccentFor
-import io.github.alexeykravtsov95.talentforge.ui.assertCompactHistoryActionEnabled
+import io.github.alexeykravtsov95.talentforge.ui.assertHistoryActionEnabled
 import io.github.alexeykravtsov95.talentforge.ui.performTalentHistoryAction
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -207,7 +207,7 @@ class TalentTreeSectionTabsUiTest {
         // build, counter and history untouched
         assertEquals(1, reported.size, "a tab switch is not a build change")
         composeRule.onNodeWithText("1 / 51").assertExists()
-        composeRule.assertCompactHistoryActionEnabled("Undo talent change", enabled = true)
+        composeRule.assertHistoryActionEnabled("Undo talent change", enabled = true)
 
         openTab("Protection")
         openTab("Arms")
@@ -350,18 +350,26 @@ class TalentTreeSectionTabsUiTest {
         composeRule.waitForIdle()
 
         openTab("Fury")
+        val furyCamera = cameras.stateOf(1)
+        val fittedViewport = assertNotNull(furyCamera.viewport)
+        dragCanvasDown(80f)
+        val pannedViewport = assertNotNull(furyCamera.viewport)
+        assertNotEquals(fittedViewport, pannedViewport)
+
         composeRule.performTalentHistoryAction("Undo talent change")
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText("Fury").assertIsSelected() // 1A v2 S8: no tab switch
         composeRule.onNodeWithText("0 / 51").assertExists()
         assertEquals("0 points spent", tabState("Arms"))
+        assertEquals(pannedViewport, furyCamera.viewport)
 
         composeRule.performTalentHistoryAction("Redo talent change")
         composeRule.waitForIdle()
         composeRule.onNodeWithText("1 / 51").assertExists()
         assertEquals("1 point spent", tabState("Arms"))
         composeRule.onNodeWithText("Fury").assertIsSelected()
+        assertEquals(pannedViewport, furyCamera.viewport)
         // spend, undo, redo — and nothing else — reached the autosave observer
         assertEquals(listOf(1, 0, 1), reported.map { readyState.engine.spentPoints(it) })
     }
@@ -509,9 +517,9 @@ class TalentTreeSectionTabsUiTest {
                 assertFalse(boxes[i].overlaps(boxes[j]), "talents overlap: ${boxes[i]} / ${boxes[j]}")
             }
         }
-        // below 360 dp the tab icons give way to the labels (1A v2 03)
+        // Standard-scale tabs keep their icons in the compact viewport.
         assertEquals(
-            0,
+            3,
             composeRule.onAllNodes(hasTestTag(TALENT_SECTION_TAB_ICON_TAG), useUnmergedTree = true)
                 .fetchSemanticsNodes().size,
         )

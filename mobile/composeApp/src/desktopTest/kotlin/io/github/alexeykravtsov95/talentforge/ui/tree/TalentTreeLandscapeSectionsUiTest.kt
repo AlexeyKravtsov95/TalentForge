@@ -218,17 +218,20 @@ class TalentTreeLandscapeSectionsUiTest {
                 rotate(session, width, height)
                 assertEquals(1, session.cameras.selectedSection)
                 assertTrue(isShown("Add rank to $talent"), "selected talent stays open at $width x $height")
+                val undo = undoBounds()
+                val menu = onNodeWithContentDescription("open build actions").fetchSemanticsNode().boundsInRoot
+                assertEquals(48f, undo.width)
+                assertEquals(48f, undo.height)
+                assertTrue(undo.left >= 0 && undo.top >= 0 && undo.right <= width && undo.bottom <= height)
                 if (width >= 600) {
-                    val undo = undoBounds()
-                    assertTrue(undo.left >= 0 && undo.top >= 0 && undo.right <= width && undo.bottom <= height)
+                    assertEquals(menu.top, undo.top)
                 } else {
-                    onNodeWithContentDescription("Undo talent change").assertDoesNotExist()
+                    assertTrue(undo.top >= menu.bottom)
                 }
                 assertEquals(reports, session.reported.size, "resize must not emit an allocation change")
                 assertEquals(afterSpend, session.reported.last())
             }
-            onNodeWithContentDescription("open build actions").performClick()
-            onNodeWithText("Undo talent change").performClick()
+            onNodeWithContentDescription("Undo talent change").performClick()
             settle()
             assertEquals(readyState.buildState, session.reported.last(), "undo history survives folding")
         }

@@ -63,9 +63,9 @@ class FirstBuildJourneyUiTest {
                 onNodeWithText("0 / 51").assertExists()
                 onNodeWithContentDescription(copy("Add rank to $rend", "Добавить ранг: $rend")).performClick()
                 awaitText(points)
-                performTalentHistoryAction(copy("Undo talent change", "Отменить изменение талантов"), actions)
+                performTalentHistoryAction(copy("Undo talent change", "Отменить изменение талантов"))
                 awaitText("0 / 51")
-                performTalentHistoryAction(copy("Redo talent change", "Повторить изменение талантов"), actions)
+                performTalentHistoryAction(copy("Redo talent change", "Повторить изменение талантов"))
                 awaitText(points)
 
                 onNodeWithText(draftHint).assertDoesNotExist()

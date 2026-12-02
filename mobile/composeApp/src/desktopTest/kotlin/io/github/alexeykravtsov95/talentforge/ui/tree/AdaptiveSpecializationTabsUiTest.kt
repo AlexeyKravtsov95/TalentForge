@@ -26,6 +26,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.runDesktopComposeUiTest
 import androidx.compose.ui.test.swipe
@@ -96,10 +97,41 @@ class AdaptiveSpecializationTabsUiTest {
             onNodeWithText(first).performClick()
             assertActiveTab(first)
             // Browsing the strip itself reveals tabs without switching the tree.
-            val tabY = onNodeWithText(first).fetchSemanticsNode().boundsInRoot.center.y
+            val strip = onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange))
+            val thumb = onNodeWithTag(TALENT_SECTION_SCROLL_THUMB_TAG)
+            val underline = onNodeWithTag(TALENT_SECTION_INDICATOR_TAG)
+                .fetchSemanticsNode().boundsInRoot
+            val stripBounds = strip.fetchSemanticsNode().boundsInRoot
+            val undo = onNodeWithContentDescription(EditorCopy.Russian.undoAction)
+            val redo = onNodeWithContentDescription(EditorCopy.Russian.redoAction)
+            val undoBounds = undo.fetchSemanticsNode().boundsInRoot
+            val redoBounds = redo.fetchSemanticsNode().boundsInRoot
+            assertEquals(undoBounds.left, stripBounds.right)
+            assertFalse(undoBounds.overlaps(redoBounds))
+            assertEquals(48f, undoBounds.width)
+            assertEquals(48f, redoBounds.width)
+
+            val start = thumb.fetchSemanticsNode().boundsInRoot
+            assertEquals(stripBounds.left, start.left)
+            assertTrue(start.bottom < underline.top)
+            val axis = strip.fetchSemanticsNode().config[SemanticsProperties.HorizontalScrollAxisRange]
+            val range = axis.maxValue()
+            assertEquals(stripBounds.width * stripBounds.width / (stripBounds.width + range), start.width, 1f)
+            strip.performSemanticsAction(SemanticsActions.ScrollBy) { it(range / 2f, 0f) }
+            val middle = thumb.fetchSemanticsNode().boundsInRoot
+            assertTrue(axis.value() > 0f && axis.value() < range)
+            assertEquals(start.left + (stripBounds.width - start.width) * axis.value() / range, middle.left, 1f)
+
             onRoot().performTouchInput {
-                swipe(Offset(290f, tabY), Offset(52f, tabY), durationMillis = 280)
+                swipe(
+                    Offset(stripBounds.right - 12f, stripBounds.center.y),
+                    Offset(stripBounds.left + 12f, stripBounds.center.y),
+                    durationMillis = 280,
+                )
             }
+            assertEquals(stripBounds.right, thumb.fetchSemanticsNode().boundsInRoot.right)
+            assertEquals(undoBounds, undo.fetchSemanticsNode().boundsInRoot)
+            assertEquals(redoBounds, redo.fetchSemanticsNode().boundsInRoot)
             onNodeWithText(first).assertIsSelected()
             val browsedTab = onNodeWithText(third).fetchSemanticsNode()
             assertEquals(browsedTab.size.width.toFloat(), browsedTab.boundsInRoot.width)
@@ -206,6 +238,7 @@ class AdaptiveSpecializationTabsUiTest {
                 assertEquals(120f, onNodeWithText(label).fetchSemanticsNode().boundsInRoot.width)
             }
 
+            onNodeWithTag(TALENT_SECTION_SCROLL_THUMB_TAG).assertDoesNotExist()
             val longLabel = "The first specialization"
             runOnIdle { firstLabel = longLabel }
             onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange))

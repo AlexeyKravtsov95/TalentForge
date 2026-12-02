@@ -139,6 +139,8 @@ const val TALENT_SECTION_TAB_ICON_TAG = "talent-section-tab-icon"
 /** Test tag of the tab indicator (its bounds follow the pages, PR #19 motion). */
 const val TALENT_SECTION_INDICATOR_TAG = "talent-section-indicator"
 
+internal const val TALENT_SECTION_SCROLL_THUMB_TAG = "talent-section-scroll-thumb"
+
 /** One tab: the section, its display label, its live spent points and its icon node. */
 data class TalentSectionTab(
     val index: Int,
@@ -330,6 +332,29 @@ fun TalentTreeSectionTabs(
                 val line = measurables.single().measure(Constraints.fixed(indicatorWidth, height))
                 layout(constraints.maxWidth, constraints.maxHeight) {
                     line.placeRelative(indicatorStart, constraints.maxHeight - height)
+                }
+            }
+        }
+
+        if (scrollState != null && viewportWidth > 0) {
+            // Measure in the fixed viewport and read the live offset during placement.
+            Layout(
+                content = {
+                    Box(
+                        Modifier
+                            .testTag(TALENT_SECTION_SCROLL_THUMB_TAG)
+                            .background(colors.textMuted, RoundedCornerShape(percent = 50)),
+                    )
+                },
+                modifier = Modifier.matchParentSize(),
+            ) { measurables, constraints ->
+                val width = constraints.maxWidth
+                val visibleFraction = width.toFloat() / (width + scrollRange)
+                val thumbWidth = (width * visibleFraction).roundToInt().coerceIn(1, width)
+                val thumb = measurables.single().measure(Constraints.fixed(thumbWidth, 2.dp.roundToPx()))
+                layout(width, constraints.maxHeight) {
+                    val progress = scrollState.value.coerceAtMost(scrollRange).toFloat() / scrollRange
+                    thumb.placeRelative(((width - thumbWidth) * progress).roundToInt(), 1.dp.roundToPx())
                 }
             }
         }

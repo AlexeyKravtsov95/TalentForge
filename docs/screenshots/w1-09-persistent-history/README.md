@@ -4,6 +4,20 @@ Captured from the Android Debug app on a Pixel 9a emulator running API 35. Width
 Android window widths before safe-area insets. Portrait screenshots use 100% system
 font scale unless specified.
 
+## Scroll indicator
+
+| Window | Evidence |
+| --- | --- |
+| 320 dp RU · Hunter | [Start of the strip](320dp-ru-hunter-scroll-start.png) |
+| 360 dp RU · Warlock | [Start of the strip](360dp-ru-warlock-scroll-start.png) · [End of the strip after a swipe](360dp-ru-warlock-scroll-end.png) |
+| 740 × 360 dp RU · Hunter | [All tabs fit after rotation](740dp-ru-hunter-scroll-fit.png) |
+
+The gray indicator sits along the top of the existing tab viewport. Its width
+shows the fraction of tabs in view, and its horizontal position follows the
+scroll offset. The active specialization keeps its underline below the tabs.
+
+## Initial layout review
+
 | Window | EN | RU |
 | --- | --- | --- |
 | 320 dp portrait | | [Hunter](320dp-ru-hunter-empty.png) |
@@ -26,8 +40,7 @@ font scale unless specified.
 
 The compact layout leaves a 220 dp tab viewport on a 320 dp window. At 360 dp in
 Russian, Warlock shows two complete tabs and its third tab becomes visible after
-a swipe. A scroll-position indicator within the existing strip is an alternative
-if a stronger cue is needed for additional tabs.
+a swipe.
 
 Android touch input verified the points counter through Spend → Undo → Redo
 (0 → 1 → 0 → 1), including Undo and Redo with the expanded inspector. Accessibility

@@ -96,11 +96,11 @@ class TalentTreeHeaderLayoutUiTest {
                             val where = "$window $classToken"
                             val titleLayout = title.textLayout()
                             assertEquals(copy.unnamedTitle(classToken), titleLayout.layoutInput.text.text, where)
-                            if (width > 320 || scale > 1f) {
+                            if (wide || (width > 320 && scale == 1f)) {
                                 titleLayout.assertFullyVisible("$where title")
                             }
-                            if (!wide && scale == 1f) {
-                                assertEquals(52f, toolbar.bounds().height, where)
+                            if (!wide) {
+                                if (scale == 1f) assertEquals(52f, toolbar.bounds().height, where)
                                 assertEquals(1, titleLayout.lineCount, where)
                                 assertTrue(back.bounds().right <= title.bounds().left, where)
                                 assertTrue(title.bounds().right <= points.bounds().left, where)
@@ -108,7 +108,7 @@ class TalentTreeHeaderLayoutUiTest {
                             }
                             points.textLayout().assertFullyVisible("$where counter")
                             if (width == 320 && scale == 2f) {
-                                assertTrue(title.bounds().bottom <= points.bounds().top, where)
+                                assertTrue(title.bounds().top < points.bounds().bottom && points.bounds().top < title.bounds().bottom, where)
                             }
                             if (width == 1280 && scale == 1f) {
                                 assertTrue(title.bounds().top < points.bounds().bottom && points.bounds().top < title.bounds().bottom, where)

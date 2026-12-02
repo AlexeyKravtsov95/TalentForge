@@ -28,7 +28,7 @@ import androidx.compose.ui.unit.dp
 import io.github.alexeykravtsov95.talentforge.allocation.BuildState
 import io.github.alexeykravtsov95.talentforge.ui.lang.AppLanguageRule
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
-import io.github.alexeykravtsov95.talentforge.ui.assertCompactHistoryActionEnabled
+import io.github.alexeykravtsov95.talentforge.ui.assertHistoryActionEnabled
 import io.github.alexeykravtsov95.talentforge.ui.performTalentHistoryAction
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -390,13 +390,13 @@ class TalentTreeEditingUiTest {
     fun compactUndoAndRedoActionsReflectTheHistories() {
         compose(readyState)
 
-        composeRule.assertCompactHistoryActionEnabled("Undo talent change", enabled = false)
-        composeRule.assertCompactHistoryActionEnabled("Redo talent change", enabled = false)
+        composeRule.assertHistoryActionEnabled("Undo talent change", enabled = false)
+        composeRule.assertHistoryActionEnabled("Redo talent change", enabled = false)
 
         spend("Improved Rend")
 
-        composeRule.assertCompactHistoryActionEnabled("Undo talent change", enabled = true)
-        composeRule.assertCompactHistoryActionEnabled("Redo talent change", enabled = false)
+        composeRule.assertHistoryActionEnabled("Undo talent change", enabled = true)
+        composeRule.assertHistoryActionEnabled("Redo talent change", enabled = false)
     }
 
     @Test
@@ -424,13 +424,13 @@ class TalentTreeEditingUiTest {
         spend("Improved Rend")
         composeRule.performTalentHistoryAction("Undo talent change")
         composeRule.waitForIdle()
-        composeRule.assertCompactHistoryActionEnabled("Redo talent change", enabled = true)
+        composeRule.assertHistoryActionEnabled("Redo talent change", enabled = true)
 
         select("Deflection")
         composeRule.onNodeWithText("+").performClick()
         composeRule.waitForIdle()
 
-        composeRule.assertCompactHistoryActionEnabled("Redo talent change", enabled = false)
+        composeRule.assertHistoryActionEnabled("Redo talent change", enabled = false)
         composeRule.onNodeWithText("1 / 51").assertExists()
     }
 
@@ -625,7 +625,7 @@ class TalentTreeEditingUiTest {
         composeRule.waitForIdle()
 
         composeRule.onNodeWithText("0 / 51").assertExists()
-        composeRule.assertCompactHistoryActionEnabled("Undo talent change", enabled = false)
+        composeRule.assertHistoryActionEnabled("Undo talent change", enabled = false)
         composeRule.onNodeWithText("Talents reset · 0 points cleared").assertDoesNotExist()
     }
 

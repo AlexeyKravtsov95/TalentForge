@@ -494,7 +494,7 @@ class TalentLocalizationUiTest {
             assertEquals(camera, cameras.stateOf(0).viewport, "the camera is untouched")
 
             // undo still undoes the spend made before the switch
-            performTalentHistoryAction(EditorCopy.Russian.undoAction, EditorCopy.Russian.buildActionsOpen)
+            performTalentHistoryAction(EditorCopy.Russian.undoAction)
             waitForIdle()
             assertEquals(2, reported.size)
             assertEquals(0, reported.last().rankOf(nodeIdOf(warrior, WarriorText.REND_EN)))
