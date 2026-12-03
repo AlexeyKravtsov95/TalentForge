@@ -1,8 +1,8 @@
-# W1.10.1 — Google Play graphics and assets checklist
+# Google Play graphics and assets checklist
 
 | | |
 |---|---|
-| Status | Icon file **prepared**, with L-6 still pending in this checklist. Feature graphic and 1.2.0 screenshot sets are **pending** for W1.10.2 |
+| Status | Icon file **prepared**, with L-6 still pending. The W1.10.2 feature graphics and 1.2.0 screenshot sets are **prepared for owner visual review**. [Gallery](assets/w1-10-2/README.md) |
 | Requirements | [Add preview assets](https://support.google.com/googleplay/android-developer/answer/9866151) and [Metadata policy](https://support.google.com/googleplay/android-developer/answer/9898842), checked 2026-12-03 |
 | Rule | No invented screenshots, mock-ups or edited game UI. Every screenshot is an unmodified capture of the running release build |
 | Related | [listing EN](store-listing-en.md) · [listing RU](store-listing-ru.md) · [RuStore/AppGallery assets](../appgallery/assets-checklist.md) |
@@ -12,8 +12,8 @@
 | Asset | Requirement | Status |
 |---|---|---|
 | App icon | 512 × 512 px, **32-bit PNG with alpha**, at most 1024 KB. Play applies the round mask; no badges or third-party logos | **Prepared**: `assets/TalentForge-GooglePlay-512.png` (§2) |
-| Feature graphic | 1024 × 500 px, JPEG or **24-bit PNG without alpha**; alt text ≤ 140 characters. No "Best", "#1", "Top", "New", "Sale", no calls to action ("Download now"), no store badges, no third-party trademarked characters or logos without permission. Important content away from the edges | **Pending approval of the release asset** (§3) |
-| Phone screenshots | at least 2 (across device types) to publish, at most 8 per device type. JPEG or **24-bit PNG without alpha**. Each side 320–3840 px; the long side at most 2.3 × the short side. For promotion eligibility: at least 4 screenshots of at least 1080 px, e.g. 9:16 at 1080 × 1920 | **Pending capture** (§4) |
+| Feature graphic | 1024 × 500 px, JPEG or **24-bit PNG without alpha**; alt text ≤ 140 characters. No "Best", "#1", "Top", "New", "Sale", no calls to action ("Download now"), no store badges, no third-party trademarked characters or logos without permission. Important content away from the edges | **EN and RU drafts prepared and format-checked** (§3) |
+| Phone screenshots | at least 2 (across device types) to publish, at most 8 per device type. JPEG or **24-bit PNG without alpha**. Each side 320–3840 px; the long side at most 2.3 × the short side. For promotion eligibility: at least 4 screenshots of at least 1080 px, e.g. 9:16 at 1080 × 1920 | **8 en-US and 8 ru-RU captures validated** (§4) |
 | 7-inch / 10-inch tablet screenshots | optional. Large-screen promotion wants at least 4 screenshots of 1080–7680 px | outside the W1.10.2 phone sequence |
 | Promo video (YouTube) | optional | not planned |
 
@@ -51,21 +51,19 @@ PY
 Whether the icon's rights review was recorded is still owner item L-6
 ([LEGAL.1 options §5](../legal1-release-options.md#5-owner-decisions)): the concept was AI-assisted.
 
-## 3. Feature graphic (pending, owner)
+## 3. W1.10.2 feature graphic
 
-- A new 1024 × 500 image, 24-bit PNG without alpha or JPEG. It must be original TalentForge
-  artwork: the app icon or brand mark plus the name, optionally a short tagline in the listing
-  language.
-- **Do not** use game logos, class paintings, talent icons or other game art: the feature graphic
-  rule forbids third-party trademarked characters and logos without permission, and LR-1/LR-3 are
-  open. Do not add promotional words or store badges.
-- Alt text draft (≤ 140): "TalentForge app icon and name on a dark background".
-  Adjust to the final image.
-- Before upload: `file`/Pillow check that it is 1024 × 500 and has no alpha channel (mode `RGB`).
+- [en-US](assets/w1-10-2/en-US/feature-graphic.png) and
+  [ru-RU](assets/w1-10-2/ru-RU/feature-graphic.png) use the existing TalentForge mark on an
+  original dark background with gold accents and localized descriptors.
+- Both files passed PNG validation at 1024 × 500, RGB 8-bit per channel, with no alpha.
+  See the [gallery for localized alt text](assets/w1-10-2/README.md#feature-graphic).
+- Owner visual approval is pending. The artwork contains no game logos, class art,
+  ratings, store badges, or download buttons.
 
 ## 4. W1.10.2 phone screenshot sequence
 
-Capture two portrait sets, en-US and ru-RU, from the signed Android 1.2.0 (7) release with production OTA enabled. Use a 1080 × 1920 capture surface and export 24-bit RGB PNG or JPEG. Keep the actual app UI intact and set up a clean device state with sample builds. Review each set at store thumbnail size. Use the same class and equivalent UI states in both languages. The phrases below are draft alt text for the real captures and can be adjusted to match what is visible.
+Capture two portrait sets, en-US and ru-RU, from the signed Android 1.2.0 (7) release with production OTA enabled. Use a 1080 × 1920 capture surface and export 24-bit RGB PNG. Keep the actual app UI intact and set up a clean device state with sample builds. Review each set at store thumbnail size. Use the same class and equivalent UI states in both languages. The phrases below are draft alt text for the real captures and can be adjusted to match what is visible.
 
 | # | Screen and capture state | Alt text EN | Alt text RU |
 | --- | --- | --- | --- |
@@ -82,13 +80,15 @@ For frames 5–6, prepare a sample build on an older local dataset before activa
 
 Check that each localized set has eight files in order, each 1080 × 1920 with no alpha. Keep alt text at 140 characters or fewer and match it to the finished capture. Keep game and publisher names out of alt text and graphic text for Variant A. Screenshots may show game icons, talent texts or class artwork and are subject to the existing LR-1 and LR-3 review regardless of the listing text. The owner's recorded decision to continue preparation carries the existing risk and leaves the rights findings open. [Legal constraints](readiness.md#6-legal-constraints-m5legal1)
 
+The [W1.10.2 gallery](assets/w1-10-2/README.md) records the source APK, the actual capture states, and the local validation results.
+
 ## 5. Checklist
 
 - [x] Icon file is 512 × 512, 32-bit PNG with alpha, ≤ 1024 KB, and RGB pixels match the approved source (§2)
 - [ ] Icon rights review recorded (L-6)
 - [ ] Feature graphic is approved, 1024 × 500, original art only, with localized alt text (§3)
-- [ ] EN phone screenshots captured and validated from the signed 1.2.0 release (§4)
-- [ ] RU phone screenshots captured and validated from the signed 1.2.0 release (§4)
+- [x] EN phone screenshots captured and validated from the signed 1.2.0 release (§4)
+- [x] RU phone screenshots captured and validated from the signed 1.2.0 release (§4)
 - [ ] Game content and screenshots reviewed under the existing LR-1/LR-3 rules
 - [ ] Final EN and RU listing copy approved by the owner, with LR-2 approval required for Variant B
 - [ ] Privacy policy URL and App access wording checked against the OTA ON release configuration
