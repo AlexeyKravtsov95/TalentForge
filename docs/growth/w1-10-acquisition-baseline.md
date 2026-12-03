@@ -1,6 +1,6 @@
 # W1.10.1 · Baseline привлечения в Google Play
 
-**Срез на 3 декабря 2026 года.** Пакет `io.github.alexeykravtsov95.talentforge`, основная карточка Google Play, целевые локали en-US и ru-RU. Для аудита доступна публичная карточка. Выгрузка Play Console с измерениями по приложению отсутствует. **NOT AVAILABLE** обозначает отсутствие подтверждённого значения.
+**Подтверждено владельцем 3 декабря 2026 года по Google Play Console.** Пакет `io.github.alexeykravtsov95.talentforge`, целевые локали en-US и ru-RU. **NOT AVAILABLE** обозначает отсутствие подтверждённого значения или среза.
 
 ## Публичный срез до изменения карточки
 
@@ -16,25 +16,63 @@
 
 Публичная дата берётся из поля Updated on. Версия 1.2.0 (7) — целевой RC из репозитория. [Google Play](https://play.google.com/store/apps/details?id=io.github.alexeykravtsov95.talentforge) · [W1.09 RC](../release/w1-09-android-1.2.0-rc.md)
 
-## Данные привлечения до изменения
+## Отчёт по карточке
 
-| Показатель | Все языки | en-US | ru-RU | Где взять при наличии доступа |
-| --- | --- | --- | --- | --- |
-| Посетители карточки | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | Store listings → Listing conversion analysis |
-| Уникальные клики Install | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | Listing conversion analysis |
-| CTR по определению Play | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | Listing conversion analysis |
-| Посетители и клики из Google Play search | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | Listing conversion analysis, фильтр источника |
-| Посетители и клики из Google Play explore | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | Listing conversion analysis, фильтр источника |
-| Доступные поисковые термины и метрики карточки по ним | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | Listing conversion analysis, Search term |
-| Фактические привлечения из карточки (store listing acquisitions) | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | Statistics или CSV-отчёт, сегменты по доступности |
-| Конверсия в фактическое привлечение | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | Только совместимые acquisitions и visitors с одинаковым периодом и фильтрами |
-| Объёмы поисковых запросов и позиции в выдаче Google Play | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | В рамках аудита не измеряются |
+Период с **2026-11-03 по 2026-11-30** включительно, 28 дней. Значения приведены с той детализацией, которую подтвердил владелец.
 
-В актуальном отчёте Play по карточке отдельно учитываются клики и CTR. Успешные привлечения берутся из Statistics или экспортов. Google Play search и explore фиксируются отдельно по измерению карточки. В explore могут входить и категорийные запросы. Для сравнений сохраняйте исходные названия сегментов Console и не используйте суммарную категорию Paid and direct из Grow overview как показатель чистого органического поиска. [Справка Play Console по метрикам и источникам](https://support.google.com/googleplay/android-developer/answer/9859173)
+| Показатель Play Console | Значение |
+| --- | ---: |
+| Visitors | 84 |
+| Unique install button clicks | 27 |
+| CTR | 32% |
+| Default store listing visitors | 82 |
+| Default store listing conversion rate | 29.3% |
+| Last listing update | 2026-10-22 |
+
+CTR и конверсия основной карточки записаны как отдельные показатели Play Console. Дата Last listing update относится к карточке в Console. Поле Updated on в публичном срезе приведено отдельно. [Справка Play Console по метрикам карточки](https://support.google.com/googleplay/android-developer/answer/9859173)
+
+## Общая статистика приложения
+
+Источник — отдельный отчёт Play Console, подтверждённый владельцем 3 декабря 2026 года. **Период отчёта: NOT AVAILABLE.**
+
+| Показатель Play Console | Значение |
+| --- | ---: |
+| Impressions | 672 |
+| Installs | 32 |
+| First opens | 20 |
+| Monthly active devices | 33 |
+| Google Play Explore | 27 installs |
+| Ads and referrals | 3 installs |
+| Uncategorized | 2 installs |
+| Rating | 5.00 |
+
+Распределение установок по источникам относится к общей статистике. Для расчёта конверсии нужны числитель и знаменатель из совместимых срезов одного периода. [Справка Play Console по метрикам и источникам](https://support.google.com/googleplay/android-developer/answer/9859173)
+
+## Недоступные данные
+
+| Показатель или срез | Значение |
+| --- | --- |
+| География | NOT AVAILABLE |
+| Поисковые запросы | NOT AVAILABLE |
+| Объёмы запросов и позиции в поиске Google Play | NOT AVAILABLE |
+| Метрики карточки отдельно по en-US и ru-RU | NOT AVAILABLE |
+| Посетители и клики карточки в разрезе Google Play search и explore | NOT AVAILABLE |
+| Store listing acquisitions | NOT AVAILABLE |
+| Удержание D7 | NOT AVAILABLE |
+| Crash rate | NOT AVAILABLE |
+| ANR | NOT AVAILABLE |
+
+## Цели на 28 дней
+
+| Показатель | Цель | Срез для сравнения |
+| --- | ---: | --- |
+| Visitors | 200 | Отчёт по карточке, с теми же фильтрами, что и у значения 84 |
+| Listing conversion | 35% | Default store listing conversion rate, тот же показатель, что и 29.3% |
+| Installs | 50 | Общая статистика, за подтверждённый 28-дневный период |
 
 ## Сопоставимый замер после согласования
 
 1. Зафиксируйте T0, когда новая редакция EN/RU стала публичной, и выбранный вариант A или B. Если графика меняется в другую дату, отметьте её отдельно.
 2. Выгрузите 28 полных дней перед T0 и первые 28 полных дней после T0, исключив сам день смены. Сохраните диапазоны и часовой пояс отчёта, имя карточки, языки, страны, источники и состояние установки. Используйте одинаковые фильтры, включая сегмент новых пользователей, если выбран. Язык в Console — настройка устройства, страна — отдельное измерение.
-3. Сравните search и explore по посетителям, уникальным кликам Install и CTR. Запишите фактические привлечения отдельно. Сравнивайте конверсию в установку только при совместимых числителе и знаменателе. Неполные, скрытые или недоступные значения оставьте **NOT AVAILABLE**.
+3. Сравните показатели карточки с одноимёнными показателями и одинаковыми фильтрами. Если доступны разрезы search и explore, сравните их отдельно. Для цели по установкам используйте Installs из общей статистики за тот же 28-дневный интервал. Неполные и недоступные значения оставьте **NOT AVAILABLE**.
 4. Отметьте совпавшие по времени релиз 1.2.0, смену графики и изменения доступности по странам. Сравнение до и после описывает наблюдаемую динамику. Причинный вклад текста потребует отдельного эксперимента карточки.
