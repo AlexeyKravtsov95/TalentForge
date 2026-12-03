@@ -103,7 +103,7 @@ class TalentTreeScreenUiTest {
         compose(readyState)
 
         composeRule.onNodeWithText("Warrior").assertExists()
-        // every node of the open section + the three M4.3 header controls (undo, redo, ⋯)
+        // Every node of the open section plus the overflow, Undo and Redo controls.
         composeRule.onAllNodes(anyContentDescription())
             .assertCountEquals(firstSection().model.nodes.size + 3)
         // the data-driven section tabs (the dataset names no section)

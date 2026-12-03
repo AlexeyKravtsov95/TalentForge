@@ -1,8 +1,12 @@
 package io.github.alexeykravtsov95.talentforge.ui
 
 import androidx.compose.ui.test.SemanticsNodeInteractionsProvider
+import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.performClick
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildClock
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildLibraryReadException
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildLibraryStorage
@@ -12,6 +16,15 @@ import io.github.alexeykravtsov95.talentforge.ui.tree.TALENT_TREE_HEADER_TITLE_T
 
 internal fun SemanticsNodeInteractionsProvider.onAllEditorTitles(title: String) =
     onAllNodes(hasTestTag(TALENT_TREE_HEADER_TITLE_TAG) and hasText(title), useUnmergedTree = true)
+
+internal fun SemanticsNodeInteractionsProvider.performTalentHistoryAction(label: String) {
+    onNodeWithContentDescription(label).performClick()
+}
+
+internal fun SemanticsNodeInteractionsProvider.assertHistoryActionEnabled(label: String, enabled: Boolean) {
+    val action = onNodeWithContentDescription(label)
+    if (enabled) action.assertIsEnabled() else action.assertIsNotEnabled()
+}
 
 /**
  * Deterministic desktop-test doubles for the M5.1 app environment: an

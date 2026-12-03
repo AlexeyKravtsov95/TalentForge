@@ -503,7 +503,7 @@ class EditorLocalizationUiTest {
     // ------------------------------------------------------------------ 9. header
 
     @Test
-    fun headerButtonsAndTheirAccessibilityLabelsReadInBothLanguages() {
+    fun compactHistoryIsLocalizedAndStaysOutsideBuildActions() {
         val warrior = productState("WARRIOR").copy(buildTitle = "Arms PvP")
         for (language in AppLanguage.entries) {
             val copy = EditorCopy.of(language)
@@ -511,8 +511,23 @@ class EditorLocalizationUiTest {
             onEditor(language, content = tree(warrior)) {
                 assertShows("Arms PvP", "0 / 51")
                 onNodeWithText("$warriorName · Forever").assertDoesNotExist()
-                assertA11y(copy.undoAction, copy.redoAction, copy.buildActionsOpen, copy.goBack)
-                if (language == AppLanguage.RUSSIAN) assertNoEnglishEditorCopy("header")
+                assertA11y(copy.buildActionsOpen, copy.goBack)
+                val menu = onNodeWithContentDescription(copy.buildActionsOpen)
+                val menuBounds = menu.fetchSemanticsNode().boundsInRoot
+                val undo = onNodeWithContentDescription(copy.undoAction).assertIsNotEnabled().fetchSemanticsNode().boundsInRoot
+                val redo = onNodeWithContentDescription(copy.redoAction).assertIsNotEnabled().fetchSemanticsNode().boundsInRoot
+                for (bounds in listOf(undo, redo)) {
+                    assertEquals(48f, bounds.width)
+                    assertEquals(48f, bounds.height)
+                    assertTrue(bounds.top >= menuBounds.bottom)
+                }
+                assertEquals(undo.top, redo.top)
+                assertEquals(undo.right, redo.left)
+
+                menu.performClick()
+                onNodeWithText(copy.undoAction).assertDoesNotExist()
+                onNodeWithText(copy.redoAction).assertDoesNotExist()
+                if (language == AppLanguage.RUSSIAN) assertNoEnglishEditorCopy("compact menu")
             }
         }
     }

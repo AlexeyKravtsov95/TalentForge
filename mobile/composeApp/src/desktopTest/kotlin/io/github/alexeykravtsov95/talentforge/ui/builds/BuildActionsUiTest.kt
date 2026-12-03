@@ -43,6 +43,7 @@ import io.github.alexeykravtsov95.talentforge.ui.share.RecordingBuildCodeSharing
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import io.github.alexeykravtsov95.talentforge.ui.performTalentHistoryAction
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -454,7 +455,7 @@ class BuildActionsUiTest {
         // same session: the selection is still on screen and the history still undoes
         assertTrue(has("+"), "the selected talent's inspector is still open")
         assertEquals(saved.copy(name = "Fury"), persisted(record.localId), "allocation and updatedAt untouched")
-        composeRule.onNodeWithContentDescription("Undo talent change").performClick()
+        composeRule.performTalentHistoryAction("Undo talent change")
         composeRule.waitUntil(10_000) { persisted(record.localId).build.allocations.singleOrNull()?.rank == 1 }
         assertEquals("Fury", persisted(record.localId).name, "the autosave after a rename keeps the name")
 

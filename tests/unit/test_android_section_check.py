@@ -30,7 +30,7 @@ PLAIN_RESOURCE_KEYS = {
     "new_build": "common_new_build",
     "warrior": "class_name_warrior",
     "continue_editing": "home_continue_editing",
-    "undo_change": "editor_undo_action",
+    "build_actions_open": "editor_build_actions_open",
 }
 # The + control's label carries the talent name as its argument (%1$s).
 ADD_RANK_RESOURCE_KEY = "inspector_add_rank"
@@ -90,7 +90,7 @@ def test_english_selectors() -> None:
     assert copy.tabs == ("Arms", "Fury", "Protection")
     assert copy.add_rank(TALENT) == "Add rank to Improved Rend"
     # every localized field is set: an empty selector can never find its control
-    for field in ("new_build", "warrior", "continue_editing", "undo_change", "add_rank_to"):
+    for field in ("new_build", "warrior", "continue_editing", "build_actions_open", "add_rank_to"):
         assert getattr(copy, field)
     assert copy.not_talents
 
@@ -100,7 +100,7 @@ def test_russian_selectors() -> None:
     copy = check.UI_COPY_BY_LANGUAGE["ru"]
     assert copy.tabs == ("Оружие", "Неистовство", "Защита")
     assert copy.add_rank(TALENT) == "Добавить ранг: Improved Rend"
-    for field in ("new_build", "warrior", "continue_editing", "undo_change", "add_rank_to"):
+    for field in ("new_build", "warrior", "continue_editing", "build_actions_open", "add_rank_to"):
         assert getattr(copy, field)
     assert copy.not_talents
 
@@ -114,7 +114,7 @@ def test_the_two_sets_differ_field_by_field() -> None:
     assert en.new_build != ru.new_build
     assert en.warrior != ru.warrior
     assert en.continue_editing != ru.continue_editing
-    assert en.undo_change != ru.undo_change
+    assert en.build_actions_open != ru.build_actions_open
     assert en.add_rank_to != ru.add_rank_to
     assert en.not_talents != ru.not_talents
     assert not (en.not_talents & ru.not_talents)

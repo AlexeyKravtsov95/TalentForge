@@ -39,6 +39,7 @@ import io.github.alexeykravtsov95.talentforge.ui.lang.AppLanguageRule
 import io.github.alexeykravtsov95.talentforge.ui.library.ALL_BUNDLES
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
 import kotlin.math.abs
+import io.github.alexeykravtsov95.talentforge.ui.performTalentHistoryAction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -222,7 +223,7 @@ class TalentInspectorAdaptiveUiTest {
                     val counter = bounds(hasTestTag(TALENT_TREE_HEADER_POINTS_TAG))
                     onNode(hasTestTag(TALENT_TREE_HEADER_POINTS_TAG) and hasText(points(state, 3)), useUnmergedTree = true)
                         .assertIsDisplayed()
-                    val controls = listOf("go back", "Undo talent change", "Redo talent change", "open build actions")
+                    val controls = listOf("go back", "open build actions")
                         .map { label -> label to bounds(hasContentDescription(label)) }
                     for ((label, rect) in controls) {
                         assertTrue(rect.within(screen), "$label inside the screen: $where")
@@ -458,16 +459,16 @@ class TalentInspectorAdaptiveUiTest {
             onNodeWithContentDescription(EditorCopy.English.collapse).performClick()
             settle()
             onNode(counter(2), useUnmergedTree = true).assertExists()
-            onNodeWithContentDescription("Undo talent change").performClick()
+            performTalentHistoryAction("Undo talent change")
             settle()
             onNode(counter(1), useUnmergedTree = true).assertExists()
             expand()
-            onNodeWithContentDescription("Redo talent change").performClick()
+            performTalentHistoryAction("Redo talent change")
             settle()
             onNode(counter(2), useUnmergedTree = true).assertExists()
-            onNodeWithContentDescription("Undo talent change").performClick()
+            performTalentHistoryAction("Undo talent change")
             settle()
-            onNodeWithContentDescription("Undo talent change").performClick()
+            performTalentHistoryAction("Undo talent change")
             settle()
             onNode(counter(0), useUnmergedTree = true).assertExists()
             assertEquals(6, session.reported.size, "spend, spend, undo, redo, undo, undo")

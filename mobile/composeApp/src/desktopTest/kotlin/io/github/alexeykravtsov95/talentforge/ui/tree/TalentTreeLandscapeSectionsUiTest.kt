@@ -197,9 +197,9 @@ class TalentTreeLandscapeSectionsUiTest {
 
     /** The tabs keep their own row below the header (portrait, compact landscape). */
     private fun ComposeUiTest.assertTabsBelowHeader() {
-        val undo = undoBounds()
+        val overflow = onNodeWithContentDescription("open build actions").fetchSemanticsNode().boundsInRoot
         for (label in listOf("Arms", "Fury", "Protection")) {
-            assertTrue(bounds(label).top >= undo.bottom - 0.5f, "$label is below the header: ${bounds(label)} / $undo")
+            assertTrue(bounds(label).top >= overflow.bottom - 0.5f, "$label is below the header: ${bounds(label)} / $overflow")
         }
     }
 
@@ -219,7 +219,15 @@ class TalentTreeLandscapeSectionsUiTest {
                 assertEquals(1, session.cameras.selectedSection)
                 assertTrue(isShown("Add rank to $talent"), "selected talent stays open at $width x $height")
                 val undo = undoBounds()
+                val menu = onNodeWithContentDescription("open build actions").fetchSemanticsNode().boundsInRoot
+                assertEquals(48f, undo.width)
+                assertEquals(48f, undo.height)
                 assertTrue(undo.left >= 0 && undo.top >= 0 && undo.right <= width && undo.bottom <= height)
+                if (width >= 600) {
+                    assertEquals(menu.top, undo.top)
+                } else {
+                    assertTrue(undo.top >= menu.bottom)
+                }
                 assertEquals(reports, session.reported.size, "resize must not emit an allocation change")
                 assertEquals(afterSpend, session.reported.last())
             }

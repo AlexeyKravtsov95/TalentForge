@@ -39,6 +39,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
@@ -339,9 +340,8 @@ fun TalentTreeScreen(
 }
 
 /**
- * The Ready workspace: header (title · undo · redo · x / 51 · ⋯), the
- * adaptive canvas/inspector layouts, the editing session that drives them,
- * and the ⋯ / reset overlays over the whole workspace.
+ * The Ready workspace groups the editor controls, adaptive canvas and inspector,
+ * their editing session, and the build actions and reset overlays.
  */
 @Composable
 private fun ReadyTalentTreeScreen(
@@ -594,6 +594,7 @@ private fun ReadyTalentTreeScreen(
         // M5.UX.2b.1: ONE layout class for the header and the canvas region
         // below it, from the whole workspace (the header hosts the landscape tabs).
         val layoutClass = talentTreeWorkspaceLayoutClass(maxWidth.value, maxHeight.value)
+        val showHistoryInHeader = maxWidth >= TalentTreeHeaderMetrics.HISTORY_INLINE_MIN_WIDTH_DP
         // M5.UX.1 (portrait) and M5.UX.2b.1 (landscape phones): one section
         // per tab (1A v2 / B3 05), all over the ONE BuildState. Tablet keeps
         // the whole-tree canvas (its own milestone), and so does a tree whose
@@ -716,7 +717,7 @@ private fun ReadyTalentTreeScreen(
 
         // M5.UX.2b.1 (B3 05): a landscape phone merges the tabs into the one
         // header bar when they fit, otherwise they keep the portrait row below it.
-        val landscapeTabs = if (layoutClass == TalentTreeLayoutClass.LANDSCAPE && pagedSections != null) {
+        val landscapeTabs = if (showHistoryInHeader && layoutClass == TalentTreeLayoutClass.LANDSCAPE && pagedSections != null) {
             talentTreeLandscapeTabs(maxWidth.value, LocalDensity.current.fontScale, pagedSections.sections.size)
         } else {
             null
@@ -742,6 +743,7 @@ private fun ReadyTalentTreeScreen(
                     highlightToken = tabHighlight?.token ?: 0,
                     onSelectSection = onSectionSelected,
                     indicatorPosition = indicatorPosition,
+                    keepIconsInNarrowStrip = !showHistoryInHeader,
                 )
             }
         }
@@ -752,6 +754,7 @@ private fun ReadyTalentTreeScreen(
                 isDraft = current.isDraft,
                 spentPoints = presentation.spentPoints,
                 pointBudget = presentation.pointBudget,
+                showHistoryInHeader = showHistoryInHeader,
                 canUndo = editing.canUndo,
                 canRedo = editing.canRedo,
                 onUndo = ::performUndo,
@@ -772,7 +775,7 @@ private fun ReadyTalentTreeScreen(
                 // constraints are only implicitly available at this level.
                 // In sectioned portrait the tab row sits above the canvas
                 // region, so the sheet and the canvas share the height below it.
-                val areaHeight = if (activeSection != null) {
+                val areaHeight = if (activeSection != null || !showHistoryInHeader) {
                     maxHeight - TalentTreeSectionTabsMetrics.TAB_HEIGHT_DP
                 } else {
                     maxHeight
@@ -1154,7 +1157,33 @@ private fun ReadyTalentTreeScreen(
                         // tabs in the B3 header bar when they fit, and the B3 05 side panel
                         // instead of the bottom inspector.
                         TalentTreeLayoutClass.PORTRAIT, TalentTreeLayoutClass.LANDSCAPE -> Column(Modifier.fillMaxSize()) {
-                            if (!tabsInHeader) SectionTabs()
+                            if (!showHistoryInHeader) {
+                                val border = talentForgeColors().borderDefault
+                                Row(Modifier.fillMaxWidth()) {
+                                    Box(Modifier.weight(1f)) { SectionTabs() }
+                                    TalentTreeHistoryButtons(
+                                        canUndo = editing.canUndo,
+                                        canRedo = editing.canRedo,
+                                        onUndo = ::performUndo,
+                                        onRedo = ::performRedo,
+                                        modifier = Modifier.drawBehind {
+                                            val dividerX = if (rtl) size.width - 0.5f else 0.5f
+                                            drawLine(
+                                                color = border,
+                                                start = Offset(dividerX, 10.dp.toPx()),
+                                                end = Offset(dividerX, size.height - 10.dp.toPx()),
+                                            )
+                                            drawLine(
+                                                color = border,
+                                                start = Offset(0f, size.height - 0.5f),
+                                                end = Offset(size.width, size.height - 0.5f),
+                                            )
+                                        }.padding(end = TalentTreeHeaderMetrics.EDGE_DP),
+                                    )
+                                }
+                            } else if (!tabsInHeader) {
+                                SectionTabs()
+                            }
                             Box(Modifier.fillMaxSize()) {
                                 if (activeSectionModel != null) {
                                     // PR #19 motion: the section pages. One canvas per

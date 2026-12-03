@@ -62,6 +62,7 @@ import io.github.alexeykravtsov95.talentforge.ui.library.loadEditorSession
 import io.github.alexeykravtsov95.talentforge.ui.motion.LocalReducedMotion
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
 import io.github.alexeykravtsov95.talentforge.ui.theme.classAccentFor
+import io.github.alexeykravtsov95.talentforge.ui.performTalentHistoryAction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -493,7 +494,7 @@ class TalentLocalizationUiTest {
             assertEquals(camera, cameras.stateOf(0).viewport, "the camera is untouched")
 
             // undo still undoes the spend made before the switch
-            onNodeWithContentDescription(EditorCopy.Russian.undoAction).performSemanticsAction(SemanticsActions.OnClick)
+            performTalentHistoryAction(EditorCopy.Russian.undoAction)
             waitForIdle()
             assertEquals(2, reported.size)
             assertEquals(0, reported.last().rankOf(nodeIdOf(warrior, WarriorText.REND_EN)))

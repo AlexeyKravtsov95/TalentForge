@@ -148,6 +148,30 @@ class AutosaveExitGuaranteeUiTest {
     }
 
     @Test
+    fun undoAndRedoAutosaveFromTheCompactEditor() {
+        openWarriorEditorFromHome()
+        composeRule.onNodeWithContentDescription("Improved Rend").performClick()
+        composeRule.onNodeWithText("+").performClick()
+
+        composeRule.waitUntil(10_000) {
+            freshRepositoryRecords().single().build.allocations.singleOrNull()?.rank == 1
+        }
+        composeRule.performTalentHistoryAction("Undo talent change")
+        awaitText("0 / 51")
+        composeRule.waitUntil(10_000) { freshRepositoryRecords().single().build.allocations.isEmpty() }
+
+        composeRule.performTalentHistoryAction("Redo talent change")
+        awaitText("1 / 51")
+        composeRule.waitUntil(10_000) {
+            freshRepositoryRecords().single().build.allocations.singleOrNull()?.rank == 1
+        }
+        composeRule.onNodeWithContentDescription("go back").performClick()
+        awaitText("CONTINUE")
+        composeRule.onNodeWithText("Continue editing").performClick()
+        awaitText("1 / 51")
+    }
+
+    @Test
     fun aFailedSaveVisiblyBlocksBackUntilRetrySucceeds() {
         openWarriorEditorFromHome()
 

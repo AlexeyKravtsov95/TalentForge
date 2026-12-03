@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -24,6 +25,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pinch
 import androidx.compose.ui.test.runDesktopComposeUiTest
@@ -426,7 +428,9 @@ class TalentTreeMotionUiTest {
             val labels = listOf("Beast Mastery", "Marksmanship", "Survival")
             val widths = labels.map { onNodeWithText(it).fetchSemanticsNode().size.width }
             assertTrue(widths.distinct().size > 1, "this case exercises unequal tab widths")
-            assertTrue(widths.sum() > w, "this case exercises horizontal scrolling")
+            val strip = onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.HorizontalScrollAxisRange))
+            val stripBounds = strip.fetchSemanticsNode().boundsInRoot
+            assertTrue(widths.sum() > stripBounds.width, "this case exercises horizontal scrolling")
             assertEquals(0f, indicator(), 0.02f)
 
             drag(dx = -10f, steps = 10, release = false)
@@ -439,7 +443,15 @@ class TalentTreeMotionUiTest {
             assertEquals(1f, indicator(), 0.02f)
 
             val last = session.sections.last()
-            onNodeWithText("Survival").performClick()
+            val survival = onNodeWithText("Survival")
+            val revealDistance = survival.fetchSemanticsNode().positionInRoot.x + 24f - stripBounds.right
+            if (revealDistance > 0f) {
+                strip.performSemanticsAction(SemanticsActions.ScrollBy) { it(revealDistance, 0f) }
+                rest()
+            }
+            val visibleSurvival = survival.fetchSemanticsNode().boundsInRoot
+            assertTrue(visibleSurvival.width in 1f..<widths.last().toFloat())
+            onRoot().performTouchInput { click(visibleSurvival.center) }
             repeat(18) {
                 advance(16)
                 val shown = 1f + (w - leftOf(last)) / w

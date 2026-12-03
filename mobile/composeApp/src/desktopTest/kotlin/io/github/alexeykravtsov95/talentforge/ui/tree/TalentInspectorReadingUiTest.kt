@@ -41,6 +41,7 @@ import io.github.alexeykravtsov95.talentforge.ui.lang.LocalAppLanguage
 import io.github.alexeykravtsov95.talentforge.ui.navigation.DesktopBackDispatcher
 import io.github.alexeykravtsov95.talentforge.ui.navigation.PlatformBackHandler
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
+import io.github.alexeykravtsov95.talentforge.ui.performTalentHistoryAction
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -300,10 +301,10 @@ class TalentInspectorReadingUiTest {
             onNodeWithContentDescription(EditorCopy.English.maxOut(name)).performClick()
             settle()
             assertSheetShows(name)
-            onNodeWithContentDescription(EditorCopy.English.undoAction).performClick()
+            performTalentHistoryAction(EditorCopy.English.undoAction)
             settle()
             assertSheetShows(name)
-            onNodeWithContentDescription(EditorCopy.English.redoAction).performClick()
+            performTalentHistoryAction(EditorCopy.English.redoAction)
             settle()
             assertSheetShows(name)
             assertEquals(6, session.reported.size, "spend, spend, refund, max, undo, redo — each one autosave report")
