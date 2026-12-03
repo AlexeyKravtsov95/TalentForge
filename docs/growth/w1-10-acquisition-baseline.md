@@ -14,7 +14,7 @@
 | Опубликованный versionName/versionCode | 1.2.0 (7), rollout 100%. Публикация подтверждена владельцем 2026-12-03. |
 | Дата применения текстов W1.10.1 (T0) | NOT AVAILABLE |
 
-Публичная дата берётся из поля Updated on. Версия 1.2.0 (7) — целевой RC из репозитория. [Google Play](https://play.google.com/store/apps/details?id=io.github.alexeykravtsov95.talentforge) · [W1.09 RC](../release/w1-09-android-1.2.0-rc.md)
+Updated on — дата обновления из публичной карточки Google Play. Публикацию версии 1.2.0 (7) с rollout 100% владелец подтвердил 3 декабря 2026 года по Play Console. [Google Play](https://play.google.com/store/apps/details?id=io.github.alexeykravtsov95.talentforge)
 
 ## Отчёт по карточке
 
