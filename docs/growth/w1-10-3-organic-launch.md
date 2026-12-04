@@ -80,16 +80,17 @@ https://play.google.com/store/apps/details?id=io.github.alexeykravtsov95.talentf
 
 | Событие | Дата и время | Часовой пояс | Ссылка или подтверждение | Расходы и валюта |
 | --- | --- | --- | --- | --- |
-| Согласование варианта A (en-US и ru-RU) и графики | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | — |
+| Выбранный вариант текста | — | — | Вариант B, с упоминанием WoW Forever. Подтверждён по публичным карточкам en-US и ru-RU | — |
 | Production 1.2.0 (7), подтверждение владельцем | 2026-12-03, время NOT AVAILABLE | NOT AVAILABLE | [Baseline, rollout 100%](w1-10-acquisition-baseline.md#публичный-срез-до-изменения-карточки) | — |
-| Тексты A en-US появились публично | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | — |
-| Тексты A ru-RU появились публично | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | — |
+| Первое публичное подтверждение текстов B en-US | 2026-12-04 15:49 | UTC+07:00 | [Публичная карточка en-US](https://play.google.com/store/apps/details?id=io.github.alexeykravtsov95.talentforge&hl=en_US) | — |
+| Первое публичное подтверждение текстов B ru-RU | 2026-12-04 15:49 | UTC+07:00 | [Публичная карточка ru-RU](https://play.google.com/store/apps/details?id=io.github.alexeykravtsov95.talentforge&hl=ru) | — |
 | Графика en-US появилась публично | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | — |
 | Графика ru-RU появилась публично | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | — |
-| T0 карточки | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | — |
-| Mythweld `#announcements` EN | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE |
-| Mythweld `#announcements` RU | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE | NOT AVAILABLE |
+| T0 карточки | 2026-12-04 15:49 | UTC+07:00 | Первое публичное подтверждение новых текстов в обеих локалях. Точное время появления неизвестно | — |
+| Анонс в Mythweld Discord | 2026-12-04 15:58 | UTC+07:00 | [Сообщение, указанное владельцем](https://discord.com/channels/1566057491232718901/1566060986522402856/1578334587778768988) | NOT AVAILABLE |
 | Всего расходов на запуск | — | — | NOT AVAILABLE | NOT AVAILABLE |
+
+Время анонса определено по идентификатору сообщения Discord. Язык сообщения и наличие отдельной публикации для второй локали не подтверждены.
 
 ### Сопоставимые периоды Play Console
 
