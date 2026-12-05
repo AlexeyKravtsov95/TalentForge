@@ -4,7 +4,8 @@
   "notifiedRelease": "1.60.1.71309-r1",
   "failuresNotified": [
     "ota-production/reconcile/PUBLISH",
-    "ota-production/publish/PLANNING/BASE_NOT_CURRENT"
+    "ota-production/publish/PLANNING/BASE_NOT_CURRENT",
+    "ota-production/publish/PLANNING/REQUEST_AUTHORIZATION_FAILED"
   ],
-  "updatedAt": "2026-12-05T12:35:46+00:00"
+  "updatedAt": "2026-12-05T12:56:53+00:00"
 }
