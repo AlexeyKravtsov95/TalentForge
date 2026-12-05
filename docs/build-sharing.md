@@ -22,9 +22,9 @@ messages (section 9, and "Build sharing UI" in
 | Typical length | 58 characters (empty build) – 170 characters (largest full build of the bundled datasets) |
 | Hard limits | 4096 raw input characters, 1024 code characters, 128 allocations |
 
-TalentForge does not claim compatibility with any third-party calculator or
-website format, and there is no TalentForge website or deep-link domain: a
-share code is plain text and nothing else.
+M5.SHARE exports and imports a plain-text code. The proposed
+[W2.01 build link](w2-01-build-links.md) carries that same code in an HTTPS URL.
+The TF1 format is specific to TalentForge.
 
 ## 1. What a code carries
 
