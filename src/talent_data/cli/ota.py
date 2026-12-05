@@ -564,13 +564,18 @@ def _cmd_validate(args: argparse.Namespace) -> int:
     now = _instant(args.now)
     store = _store(args)
     under_test = load_under_test(args.manifest.expanduser(), _repo_root(args))
-    approval = load_approval_record(under_test.manifest.release_id, args.releases_docs.expanduser())
+    channel = Channel(args.channel)
+    approval = None
+    if channel is Channel.PRODUCTION:
+        approval = load_approval_record(
+            under_test.manifest.release_id, args.releases_docs.expanduser()
+        )
     results = validate_release(
         under_test,
         repo_root=_repo_root(args),
         store=store,
         live=_live(args, store, "production", now),
-        channel=Channel(args.channel),
+        channel=channel,
         now=now,
         approval=approval,
         main_ref=args.main_ref,

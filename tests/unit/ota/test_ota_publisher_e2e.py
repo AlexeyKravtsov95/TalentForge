@@ -93,9 +93,13 @@ class Env:
     def manifest(self, build: str) -> Path:
         return self.artifacts / f"{build}-r1" / "release.json"
 
-    def validate(self, build: str, *, manifest: Path | None = None) -> int:
+    def validate(
+        self, build: str, *, manifest: Path | None = None, channel: str = "production"
+    ) -> int:
         return self.cli(
             "validate",
+            "--channel",
+            channel,
             "--game",
             GAME,
             "--manifest",
@@ -436,6 +440,26 @@ def test_dry_runs_write_nothing(tmp_path: Path) -> None:
     )  # no --execute
     assert not (env.artifacts / "pending-production.payload.json").exists()
     assert not (env.store / "v1").exists()
+
+
+def test_staging_validates_a_base_with_owner_merge_approval(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    env = Env(tmp_path / "owner-merge-base")
+    (env.docs / f"{A}.md").write_text(
+        f"- Release: {A}\n- Authorization mode: owner-merge-v1\n", encoding="utf-8"
+    )
+    assert env.build(BUILD_A) == 0
+
+    assert env.validate(BUILD_A, channel="staging") == 0
+    assert "staging needs no live-build evidence" in capsys.readouterr().out
+    assert env.stage(BUILD_A) == 0
+
+    assert env.validate(BUILD_A) == 1
+    assert "owner merge authorization requires independent API proof" in capsys.readouterr().err
+    assert env.promote(BUILD_A) == 1
+    assert "owner merge authorization requires independent API proof" in capsys.readouterr().err
+    assert not (env.store / catalog_key(Channel.PRODUCTION)).exists()
 
 
 def test_promote_refuses_a_flag_without_an_approval_record(tmp_path: Path) -> None:
