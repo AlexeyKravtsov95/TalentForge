@@ -27,6 +27,9 @@ update.
 * Scheduled times are 10:17, 15:17 and 20:17 in `Asia/Novosibirsk` (UTC+7).
   Running off the hour reduces exposure to [GitHub Actions peak load](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
   GitHub can still delay or drop scheduled runs.
+* The separate hourly `OTA production watch` schedule dispatches `Dataset freshness` on `main`
+  if its history has no recent run in the last five hours. A recent queued, running or completed
+  check prevents another dispatch. If both schedules are delayed, recovery waits for the next run.
 * Only the build index (`GET https://wago.tools/api/builds`) is read; no DB2 table is
   downloaded.
 * Permissions: `contents: read`, `issues: write`; the built-in `GITHUB_TOKEN`, no PAT.
