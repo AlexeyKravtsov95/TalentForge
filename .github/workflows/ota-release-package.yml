@@ -13,9 +13,8 @@ run-name: ${{ inputs.automation_key != '' && format('ota-package-{0}', inputs.au
 # approval record merged into main, blob upload, offline signature, catalog write - is the
 # owner's, with scripts/ota_production_release.py. Runbook: docs/ota/production-release.md
 #
-# A pull request touching the package tooling runs the first delivery (1.60.1.70532 over
-# 1.60.1.70450, staging run 40691815787) as a self-test; that staging artifact is kept 30 days
-# (until 2026-11-27), after which the pull-request default has to name a newer staging run.
+# Pull requests exercise the package builder with local staging evidence from the test suite.
+# Only a dispatch consumes a real staging run and uploads a release package.
 on:
   workflow_dispatch:
     inputs:
@@ -117,13 +116,18 @@ jobs:
       - name: Install
         run: pip install -e ".[dev]"
 
+      - name: Test release packaging with local staging evidence
+        if: github.event_name == 'pull_request'
+        run: pytest tests/unit/ota/test_ota_release_package.py
+
       # The staging evidence is taken from the run itself: its metadata (workflow, conclusion,
       # commit) and its artifact. The package script proves it is evidence for these files.
       - name: Fetch the staging evidence
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          STAGING_RUN: ${{ inputs.staging_run || '40691815787' }}
+          STAGING_RUN: ${{ inputs.staging_run }}
           STAGING_ATTEMPT: ${{ inputs.staging_attempt }}
         run: |
           case "$STAGING_RUN" in
@@ -141,6 +145,7 @@ jobs:
       # Exits 0 ready for the owner's review, 1 a FAIL, 3 the staging evidence is missing, 2
       # usage; recorded so the package is uploaded either way, restored by the last step.
       - name: Build the release package
+        if: github.event_name == 'workflow_dispatch'
         id: package
         shell: bash
         env:
@@ -175,7 +180,7 @@ jobs:
       # approval record template) and summary.md. Kept 90 days; the owner keeps a local copy -
       # its manifest bytes are what the approval record pins.
       - name: Upload the release package
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: ota-release-package-${{ github.run_id }}-${{ github.run_attempt }}
@@ -184,7 +189,7 @@ jobs:
           path: ${{ runner.temp }}/package
 
       - name: Final status
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         shell: bash
         env:
           PACKAGE_EXIT: ${{ steps.package.outputs.exit_code }}

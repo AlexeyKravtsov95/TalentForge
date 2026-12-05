@@ -433,6 +433,21 @@ def test_the_workflow_takes_its_inputs_and_holds_no_secret() -> None:
         assert forbidden not in jobs, forbidden
 
 
+def test_pull_requests_check_packaging_without_a_retained_staging_artifact() -> None:
+    text = WORKFLOW.read_text(encoding="utf-8")
+    self_test = _step(text, "Test release packaging with local staging evidence")
+    assert "if: github.event_name == 'pull_request'" in self_test
+    assert "pytest tests/unit/ota/test_ota_release_package.py" in self_test
+    for step in (
+        "Fetch the staging evidence",
+        "Build the release package",
+        "Upload the release package",
+        "Final status",
+    ):
+        assert "github.event_name == 'workflow_dispatch'" in _step(text, step)
+    assert "STAGING_RUN: ${{ inputs.staging_run }}" in text
+
+
 def test_the_workflow_reads_the_staging_run_and_uploads_the_package() -> None:
     text = WORKFLOW.read_text(encoding="utf-8")
     fetch = _step(text, "Fetch the staging evidence")
