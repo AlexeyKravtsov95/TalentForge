@@ -57,3 +57,24 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/telegram_notify.py production --repo . --state-dir "$RUNNER_TEMP/notify-state"
+
+  # The independent watch schedule can catch a freshness run GitHub delayed or dropped.
+  freshness-backup:
+    if: github.repository == 'AlexeyKravtsov95/TalentForge' && github.ref == 'refs/heads/main' && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # list freshness runs and dispatch the existing workflow
+    steps:
+      - name: Recover a missed dataset freshness check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          workflow="repos/${GITHUB_REPOSITORY}/actions/workflows/dataset-freshness.yml"
+          since=$(date -u -d '5 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          recent=$(gh api --method GET "$workflow/runs" -f branch=main -f "created=>=$since" \
+            -f per_page=100 --jq '.workflow_runs | map(select(.conclusion != "cancelled" and .conclusion != "skipped" and .conclusion != "startup_failure")) | length')
+          if [[ "$recent" == 0 ]]; then
+            gh api --method POST "$workflow/dispatches" -f ref=main
+          fi

@@ -232,6 +232,54 @@ def test_one_metadata_commit_is_idempotent_and_keeps_data(tmp_path):
     assert all(path != "/pulls" for _, path, _ in writer.writes)
 
 
+def test_metadata_bind_waits_for_a_lagging_pr_head(tmp_path, monkeypatch):
+    from talent_data.ota.automation import premerge
+
+    repo, reader, writer, candidate, request, binding = setup(tmp_path)
+    read = reader.repo
+    delays = []
+
+    def lagging_read(method, path, **kwargs):
+        data = read(method, path, **kwargs)
+        if (
+            path == "/pulls/141"
+            and reader.pull["head"]["sha"] != candidate.source_sha
+            and not delays
+        ):
+            data = copy.deepcopy(data)
+            data["head"]["sha"] = candidate.source_sha
+        return data
+
+    reader.repo = lagging_read
+    monkeypatch.setattr(premerge, "sleep", delays.append)
+    head = premerge.bind_candidate_request(reader, writer, repo, candidate, request, binding)
+    assert head == reader.pull["head"]["sha"]
+    assert len(delays) == 1
+    assert sum(path == "/graphql" for _, path, _ in writer.writes) == 1
+
+
+@pytest.mark.parametrize("foreign_association", [False, True])
+def test_original_ci_allows_only_the_verified_review_head_in_the_pr_association(
+    tmp_path, foreign_association
+):
+    from talent_data.ota.automation.premerge import bind_candidate_request
+
+    repo, reader, writer, candidate, request, binding = setup(tmp_path)
+    head = bind_candidate_request(reader, writer, repo, candidate, request, binding)
+    association = reader.runs[201]["pull_requests"][0]
+    association["head"]["sha"] = reader.base if foreign_association else head
+    kwargs = {
+        "source_sha": candidate.source_sha,
+        "ci_pin": candidate.ci_pin,
+        "metadata": (request, binding),
+    }
+    if foreign_association:
+        with pytest.raises(PreparationBlocked, match="PR association"):
+            verify_candidate(reader, repo, 141, **kwargs)
+    else:
+        assert verify_candidate(reader, repo, 141, **kwargs).ci_pin == candidate.ci_pin
+
+
 def test_owner_rewind_at_ref_update_is_not_overwritten(tmp_path):
     from talent_data.ota.automation.premerge import bind_candidate_request
 

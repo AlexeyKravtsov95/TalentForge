@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
@@ -1454,6 +1455,38 @@ def workflow_step_script(name: str, step: str) -> str:
             break
         body.append(line[10:])
     return "\n".join(body) + "\n"
+
+
+@pytest.mark.parametrize("recent", ["0", "1", "api-error"])
+def test_production_watch_dispatches_freshness_only_when_no_recent_run(recent):
+    body = workflow_step_script(
+        "ota-production-watch.yml", "Recover a missed dataset freshness check"
+    )
+    stub = """
+date() { printf '%s\\n' 2026-12-05T05:00:00Z; }
+gh() {
+  if [[ "$1 $2 $3" == "api --method GET" ]]; then
+    [[ "$4" == "repos/owner/repo/actions/workflows/dataset-freshness.yml/runs" ]] || return 7
+    [[ "$6" == "branch=main" && "$8" == "created=>=2026-12-05T05:00:00Z" ]] || return 7
+    [[ "$RECENT" != api-error ]] || return 1
+    printf '%s\\n' "$RECENT"
+  else
+    [[ "$1 $2 $3" == "api --method POST" ]]
+    [[ "$4" == "repos/owner/repo/actions/workflows/dataset-freshness.yml/dispatches" ]]
+    [[ "$5 $6" == "-f ref=main" ]]
+    printf '%s\\n' dispatched
+  fi
+}
+"""
+    completed = subprocess.run(
+        ["bash", "-euo", "pipefail", "-c", stub + body],
+        env={**os.environ, "RECENT": recent, "GITHUB_REPOSITORY": "owner/repo"},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == (1 if recent == "api-error" else 0), completed.stderr
+    assert completed.stdout.splitlines() == (["dispatched"] if recent == "0" else [])
 
 
 def expected_outcome(detect_exit: str, action: str, prepare_exit: str, status: str) -> str:

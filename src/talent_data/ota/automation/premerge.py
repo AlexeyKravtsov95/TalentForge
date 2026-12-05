@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
+from time import sleep
 from typing import Any
 
 import httpx
@@ -237,12 +238,18 @@ def bind_candidate_request(
         "BRANCH_CHANGED",
         "atomic expected-head update refused",
     )
-    same(
-        obj(policy_pull(reader, candidate.pull_number).get("head")).get("sha"),
-        result,
-        "BRANCH_CHANGED",
-        "read-back",
-    )
+    # The PR API may still report the old head after a successful compare-and-set.
+    for attempt in range(5):
+        current = policy_pull(reader, candidate.pull_number)
+        same(obj(current.get("base")).get("sha"), candidate.base_sha, "BASE_CHANGED", "PR base")
+        current_head = obj(current.get("head")).get("sha")
+        if current_head == result:
+            break
+        same(current_head, head, "BRANCH_CHANGED", "read-back")
+        if attempt < 4:
+            sleep(2)
+    else:
+        raise PreparationBlocked("BRANCH_CHANGED", "PR head did not reflect the update")
     verify_metadata_head(reader, result, request, binding)
     return result
 

@@ -141,7 +141,12 @@ def ci_pull_number(api: GitHub, run: dict[str, Any]) -> int:
 
 
 def verify_pr_ci_subject(
-    api: GitHub, run: dict[str, Any], pull: dict[str, Any], head_sha: str
+    api: GitHub,
+    run: dict[str, Any],
+    pull: dict[str, Any],
+    head_sha: str,
+    *,
+    review_head_sha: str | None = None,
 ) -> None:
     """Require the exact source or an equal-tree synthetic merge, never branch alone."""
     same(ci_pull_number(api, run), pull.get("number"), "CANDIDATE_CI", "PR number")
@@ -150,11 +155,20 @@ def verify_pr_ci_subject(
     associated = run["pull_requests"]
     if associated:
         association = obj(associated[0])
-        for actual, expected in (
-            (obj(association.get("head")).get("sha"), head_sha),
-            (obj(association.get("base")).get("sha"), base.get("sha")),
-        ):
-            same(actual, expected, "CANDIDATE_CI", "PR association")
+        same(
+            obj(association.get("base")).get("sha"),
+            base.get("sha"),
+            "CANDIDATE_CI",
+            "PR association base",
+        )
+        # GitHub can report the verified metadata head in an earlier run's PR association.
+        # The run and its jobs still have to prove the original source or an equal-tree merge.
+        association_head = obj(association.get("head")).get("sha")
+        require(
+            association_head in (head_sha, review_head_sha or head_sha),
+            "CANDIDATE_CI",
+            "PR association head differs",
+        )
     sha = run.get("head_sha")
     require(
         isinstance(sha, str) and re.fullmatch(COMMIT_PATTERN, sha) is not None,
@@ -237,7 +251,7 @@ def verify_full_pr_ci(
     }.items():
         same(run.get(field), expected, "CANDIDATE_CI", field)
     _repositories(run, code="CANDIDATE_CI")
-    verify_pr_ci_subject(api, run, pull, head_sha)
+    verify_pr_ci_subject(api, run, pull, head_sha, review_head_sha=review_head_sha)
     jobs = api.pages(f"/actions/runs/{pin.run_id}/attempts/{pin.attempt}/jobs", "jobs")
     ids = [positive(j.get("id")) for j in jobs]
     require(len(set(ids)) == len(ids), "CANDIDATE_CI", "duplicate jobs")
