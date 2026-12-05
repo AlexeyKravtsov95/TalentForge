@@ -47,8 +47,17 @@ that was a measured MISS, not proof of this new flow's target. The next ordinary
 must establish its actual end-to-end result. Healthy/pending turns stay quiet; the MR's ready
 transition occurs once, and existing public-proof completion/error notifications retain dedup.
 
-The remaining manual procedures are recovery/reference for existing legacy packages; they
-are not extra steps in ordinary new patch delivery.
+If candidate data reached `main` before the bot bound its package and the change is outside
+standing data-only policy, open a separate draft for owner review. On `main`, manually run
+**OTA release preparation** with the exact successful `main` push CI run and attempt, plus the
+expected `review_release_id` (for example `1.60.1.71309-r1`). For a staging tooling fix, use a
+successful `main` CI run that includes the fix so preparation gets a fresh source identity.
+The workflow verifies the package and live base and checks the requested release ID before
+opening the draft. The owner reviews the exact manifest and records the applicable gate
+acceptances and live-build evidence before merging the release PR.
+
+The manual procedures below are recovery/reference for legacy packages. Ordinary new patch
+delivery uses the single-MR path described above.
 
 ## 0. Rehearse offline first
 
