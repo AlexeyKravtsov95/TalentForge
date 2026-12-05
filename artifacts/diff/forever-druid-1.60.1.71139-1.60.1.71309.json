@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 11,
+    "token": "DRUID",
+    "name": "Druid"
+  },
+  "fromBuild": "1.60.1.71139",
+  "toBuild": "1.60.1.71309",
+  "fromContentHash": "sha256:3b9996c77749b05a434fa8b6d32c0479a1679a85003c2545f3d75729faf88243",
+  "toContentHash": "sha256:6f6abbc98eaf56b658118ef2265359058133337317737481637388b77e649c07",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 6,
+    "changesByKind": {
+      "descriptionChanged": 6,
+      "effectAdded": 2,
+      "effectBasePointsChanged": 1,
+      "effectRankValueChanged": 19,
+      "effectStatusChanged": 2,
+      "maxRankChanged": 1,
+      "renamed": 2,
+      "spellReplaced": 1
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 104923,
+      "treeId": 1089,
+      "name": "Starlight Wrath",
+      "changes": [
+        {
+          "kind": "renamed",
+          "entryId": 129583,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Improved Wrath",
+          "new": "Starlight Wrath"
+        },
+        {
+          "kind": "descriptionChanged",
+          "entryId": 129583,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Reduces the cast time of your Wrath spell by $/1000;S1 sec and its Mana cost by $s2%.",
+          "new": "Reduces the cast time of your Wrath and Starfire spells by $/1000;S1 sec and the Mana cost of your Wrath spell by $s2%."
+        }
+      ]
+    },
+    {
+      "nodeId": 104931,
+      "treeId": 1089,
+      "name": "Moon and Stars",
+      "changes": [
+        {
+          "kind": "renamed",
+          "entryId": 129591,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Improved Moonfire",
+          "new": "Moon and Stars"
+        },
+        {
+          "kind": "descriptionChanged",
+          "entryId": 129591,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Increases the damage and critical strike chance of your Moonfire spell by $s1%.",
+          "new": "Increases the damage and critical strike chance of your Moonfire spell by $s1% and gives your Starfire spell a $s4% chance not to lose casting time from taking damage."
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 129591,
+          "effectIndex": 3,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 3,
+            "perRank": [
+              {
+                "rank": 1,
+                "value": 50
+              },
+              {
+                "rank": 2,
+                "value": 100
+              }
+            ],
+            "perRankStatus": "resolved",
+            "basePoints": 100,
+            "unresolvedReason": null
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": 104933,
+      "treeId": 1089,
+      "name": "Improved Starfire",
+      "changes": [
+        {
+          "kind": "maxRankChanged",
+          "entryId": null,
+          "effectIndex": null,
+          "rank": null,
+          "old": 5,
+          "new": 2
+        },
+        {
+          "kind": "descriptionChanged",
+          "entryId": 129593,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Reduces the cast time of Starfire by $/1000;S1 sec and Starfire has a $s2% chance to stun its target for $16922d.\r\n",
+          "new": "Your Starfire spell has a $s2% chance to stun its target for $16922d.\r\n"
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129593,
+          "effectIndex": 0,
+          "rank": 3,
+          "old": -300,
+          "new": null
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129593,
+          "effectIndex": 0,
+          "rank": 4,
+          "old": -400,
+          "new": null
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129593,
+          "effectIndex": 0,
+          "rank": 5,
+          "old": -500,
+          "new": null
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129593,
+          "effectIndex": 1,
+          "rank": 1,
+          "old": 3,
+          "new": 8
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129593,
+          "effectIndex": 1,
+          "rank": 2,
+          "old": 6,
+          "new": 15
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129593,
+          "effectIndex": 1,
+          "rank": 3,
+          "old": 9,
+          "new": null
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129593,
+          "effectIndex": 1,
+          "rank": 4,
+          "old": 12,
+          "new": null
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129593,
+          "effectIndex": 1,
+          "rank": 5,
+          "old": 15,
+          "new": null
+        }
+      ]
+    },
+    {
+      "nodeId": 104935,
+      "treeId": 1089,
+      "name": "Eclipse",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 129595,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Your Wrath spell reduces the cast time of your next $s3 Starfire spells by ${$m2/-1000}.2 sec. Stores up to $408255u charges. Lasts $408255d.",
+          "new": "Increases the critical strike chance of your Wrath spell by $s5%, and your Wrath spell reduces the cast time of your next $s3 Starfire spells by ${$m2/-1000}.2 sec. Stores up to $408255u charges. Lasts $408255d."
+        },
+        {
+          "kind": "effectStatusChanged",
+          "entryId": 129595,
+          "effectIndex": 2,
+          "rank": null,
+          "old": "none",
+          "new": "resolved"
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129595,
+          "effectIndex": 2,
+          "rank": 1,
+          "old": null,
+          "new": 2
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129595,
+          "effectIndex": 2,
+          "rank": 2,
+          "old": null,
+          "new": 2
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129595,
+          "effectIndex": 2,
+          "rank": 3,
+          "old": null,
+          "new": 2
+        },
+        {
+          "kind": "effectStatusChanged",
+          "entryId": 129595,
+          "effectIndex": 3,
+          "rank": null,
+          "old": "none",
+          "new": "resolved"
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129595,
+          "effectIndex": 3,
+          "rank": 1,
+          "old": null,
+          "new": 7
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129595,
+          "effectIndex": 3,
+          "rank": 2,
+          "old": null,
+          "new": 13
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129595,
+          "effectIndex": 3,
+          "rank": 3,
+          "old": null,
+          "new": 20
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 129595,
+          "effectIndex": 4,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 4,
+            "perRank": [
+              {
+                "rank": 1,
+                "value": 7
+              },
+              {
+                "rank": 2,
+                "value": 13
+              },
+              {
+                "rank": 3,
+                "value": 20
+              }
+            ],
+            "perRankStatus": "resolved",
+            "basePoints": 20,
+            "unresolvedReason": null
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": 104936,
+      "treeId": 1089,
+      "name": "Dreamstate",
+      "changes": [
+        {
+          "kind": "spellReplaced",
+          "entryId": 129596,
+          "effectIndex": null,
+          "rank": null,
+          "old": {
+            "spellId": 16896,
+            "name": "Moonfury"
+          },
+          "new": {
+            "spellId": 408258,
+            "name": "Dreamstate"
+          }
+        },
+        {
+          "kind": "descriptionChanged",
+          "entryId": 129596,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Increases the damage done by your Arcane and Nature spells by $m1%.",
+          "new": "When you cast Innervate on a target other than yourself, you gain $s1% of the effect as well."
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129596,
+          "effectIndex": 0,
+          "rank": 1,
+          "old": 2,
+          "new": 20
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129596,
+          "effectIndex": 0,
+          "rank": 2,
+          "old": 4,
+          "new": 40
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129596,
+          "effectIndex": 0,
+          "rank": 3,
+          "old": 6,
+          "new": 60
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129596,
+          "effectIndex": 0,
+          "rank": 4,
+          "old": 8,
+          "new": 80
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129596,
+          "effectIndex": 0,
+          "rank": 5,
+          "old": 10,
+          "new": 100
+        },
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 129596,
+          "effectIndex": 0,
+          "rank": null,
+          "old": 2,
+          "new": 100
+        }
+      ]
+    },
+    {
+      "nodeId": 104937,
+      "treeId": 1089,
+      "name": "Moonkin Form",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 129597,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Shapeshift into Moonkin Form, increasing Omen of Clarity's chance to trigger by $s5%, Armor contribution from items by $24905s1%, and all party or raid members within $24907a1 yards have their Critical Strike chance increased by $24907s1%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\r\n\r\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects.",
+          "new": "Shapeshift into Moonkin Form, increasing Arcane and Nature damage done by $24905s4%, Omen of Clarity's chance to trigger by $s5%, Armor contribution from items by $24905s1%, and all party or raid members within $24907a1 yards have their Critical Strike chance increased by $24907s1%. Also protects the caster from Polymorph effects and prevents the use of healing spells.\r\n\r\nThe act of shapeshifting frees the caster of Polymorph and Movement Impairing effects."
+        }
+      ]
+    }
+  ]
+}

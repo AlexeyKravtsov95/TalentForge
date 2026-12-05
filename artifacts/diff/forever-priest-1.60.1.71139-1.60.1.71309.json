@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 5,
+    "token": "PRIEST",
+    "name": "Priest"
+  },
+  "fromBuild": "1.60.1.71139",
+  "toBuild": "1.60.1.71309",
+  "fromContentHash": "sha256:76ae1c8644a48c5cd788715f1abd5d1c0eb1fe268be5f69e4fd93ac0b5f3bc7b",
+  "toContentHash": "sha256:7f272c9fad4b61b2e06a72703b0048713bb7a91ae43a0f13dcf20929d618bb23",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "changesByKind": {}
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": []
+}
