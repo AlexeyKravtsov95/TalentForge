@@ -7,7 +7,8 @@ name: Dataset freshness
 # Runbook: docs/dataset-freshness-watch.md
 on:
   schedule:
-    - cron: "0 3,8,13 * * *" # 10:00, 15:00, 20:00 Asia/Novosibirsk (UTC+7); GitHub may delay runs
+    # Avoid the start of the hour, when GitHub is more likely to delay or drop runs.
+    - cron: "17 3,8,13 * * *" # 10:17, 15:17, 20:17 Asia/Novosibirsk (UTC+7)
   workflow_dispatch:
 
 permissions:

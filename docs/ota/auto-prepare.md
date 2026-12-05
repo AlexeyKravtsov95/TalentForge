@@ -34,7 +34,7 @@ unchanged. The manual recovery reference below applies to those legacy packages 
 ## How it runs
 
 ```
-Dataset freshness (03:00/08:00/13:00 UTC daily, M5.DATA.WATCH)  ──completed──▶  OTA data preparation
+Dataset freshness (03:17/08:17/13:17 UTC daily, M5.DATA.WATCH)  ──completed──▶  OTA data preparation
 Actions → OTA data preparation → Run workflow (build / base / force)  ──▶  (same job)
 
   1. checkout main (full history), Python 3.12, pip install -e ".[dev]"
@@ -61,7 +61,7 @@ CI on final H -> verify frozen package + mark same MR ready
 owner ordinary Merge M -> own short main CI -> protected publisher -> independent public proof
 ```
 
-The scheduled checks run at 10:00, 15:00 and 20:00 in `Asia/Novosibirsk` (UTC+7).
+The scheduled checks run at 10:17, 15:17 and 20:17 in `Asia/Novosibirsk` (UTC+7).
 GitHub may delay scheduled runs. Each completed check triggers the preparation workflow;
 the existing review and publication gates still apply.
 
