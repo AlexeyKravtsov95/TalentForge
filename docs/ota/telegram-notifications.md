@@ -11,7 +11,7 @@ Telegram credentials остаются только в `notifications`.
 
 | # | Событие | Откуда | Сообщение (русское) | Дедупликация |
 | --- | --- | --- | --- | --- |
-| 1 | Обнаружен новый игровой билд | `Dataset freshness` (ежедневно, job `notify`) | версия, источник (`is_bgdl=false`), `PRODUCT_BUNDLE`, ссылка на tracking issue | один раз на версию билда (`freshness.json`) |
+| 1 | Обнаружен новый игровой билд | `Dataset freshness` (три раза в день, job `notify`) | версия, источник (`is_bgdl=false`), `PRODUCT_BUNDLE`, ссылка на tracking issue | один раз на версию билда (`freshness.json`) |
 | 2 | Кандидат OTA подготовлен | `OTA data preparation` (job `notify`) | releaseId, база, итог проверок (шаги, гейты, требуемые шаги), ссылка на PR или артефакт | один раз на releaseId (`candidate.json`) |
 | 3 | Production OTA обновился | `OTA production watch` (ежечасно) и direct publication status | активный releaseId, sequence, результат проверки публичного endpoint | один раз на активный releaseId (`production.json`) |
 | 4 | Подготовка или проверка сломалась | все выше, включая publisher/reconciliation/renewal | этап, короткая причина, ссылка на запуск | один раз на эпизод сбоя этапа |
