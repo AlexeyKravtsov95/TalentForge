@@ -57,7 +57,10 @@ sealed interface ImportProblem {
     data object InputTooLong : ImportProblem
 
     /** `prepareBuildImport` rejected the code. */
-    data class Rejected(val failure: BuildImportFailure) : ImportProblem
+    data class Rejected(val failure: BuildImportFailure, val fromLink: Boolean = false) : ImportProblem
+
+    /** The URL did not have the canonical build-link route and fragment. */
+    data object InvalidLink : ImportProblem
 
     /** Paste found no text on the clipboard. */
     data object ClipboardEmpty : ImportProblem
@@ -102,6 +105,7 @@ class BuildImportController(
         private set
 
     private var generation = 0
+    private var inputFromLink = false
 
     val text: String get() = input.value
 
@@ -131,11 +135,31 @@ class BuildImportController(
         }
         if (newText == input.value) return
         input.value = newText
+        inputFromLink = false
         generation += 1
         phase = ImportPhase.Editing
     }
 
     fun clear() = onInputChange("")
+
+    /** Supersedes any check or preview. A link arriving during a save waits until the save ends. */
+    internal fun openLink(request: BuildLinkRequest): Boolean {
+        if (isSaving()) return false
+        generation += 1
+        inputFromLink = true
+        when (request) {
+            is BuildLinkRequest.Code -> {
+                input.value = request.value
+                phase = ImportPhase.Editing
+                submit()
+            }
+            BuildLinkRequest.Invalid -> {
+                input.value = ""
+                phase = ImportPhase.Problem(ImportProblem.InvalidLink)
+            }
+        }
+        return true
+    }
 
     /** Continue: validate the current input. */
     fun submit() {
@@ -146,6 +170,7 @@ class BuildImportController(
             return
         }
         val token = ++generation
+        val fromLink = inputFromLink
         phase = ImportPhase.Checking(code)
         scope.launch {
             val result = withContext(work) {
@@ -162,7 +187,7 @@ class BuildImportController(
             if (token != generation || input.value != code || phase != ImportPhase.Checking(code)) return@launch
             phase = when (result) {
                 is BuildImportPreparation.Ready -> ImportPhase.Confirming(code = code, preview = result.preview)
-                is BuildImportPreparation.Rejected -> ImportPhase.Problem(ImportProblem.Rejected(result.failure))
+                is BuildImportPreparation.Rejected -> ImportPhase.Problem(ImportProblem.Rejected(result.failure, fromLink))
             }
         }
     }

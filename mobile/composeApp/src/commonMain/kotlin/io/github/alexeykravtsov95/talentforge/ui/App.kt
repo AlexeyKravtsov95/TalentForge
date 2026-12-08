@@ -52,6 +52,7 @@ import io.github.alexeykravtsov95.talentforge.ui.ota.SessionDatasets
 import io.github.alexeykravtsov95.talentforge.ui.newbuild.NewBuildScreen
 import io.github.alexeykravtsov95.talentforge.ui.share.BuildCodeSharing
 import io.github.alexeykravtsov95.talentforge.ui.share.ImportBuildScreen
+import io.github.alexeykravtsov95.talentforge.ui.share.IncomingBuildLinks
 import io.github.alexeykravtsov95.talentforge.ui.share.rememberPlatformBuildCodeSharing
 import io.github.alexeykravtsov95.talentforge.ui.theme.TalentForgeTheme
 import io.github.alexeykravtsov95.talentforge.ui.tree.TalentTreeBuildScreen
@@ -186,8 +187,8 @@ internal fun decodeDestinations(values: List<String>): List<AppDestination>? {
 @Composable
 fun App(
     storage: BuildLibraryStorage,
-    clock: BuildClock = platformBuildClock(),
-    ids: LocalBuildIdGenerator = RandomLocalBuildIdGenerator(clock),
+    clock: BuildClock = remember { platformBuildClock() },
+    ids: LocalBuildIdGenerator = remember(clock) { RandomLocalBuildIdGenerator(clock) },
     sharing: BuildCodeSharing = rememberPlatformBuildCodeSharing(),
     appVersion: AppVersion? = null,
     /**
@@ -196,6 +197,7 @@ fun App(
      * on its bundled datasets only.
      */
     ota: OtaRuntime? = null,
+    incomingBuildLinks: IncomingBuildLinks? = null,
 ) {
     val environment = remember(storage, clock, ids) {
         AppEnvironment(
@@ -251,6 +253,12 @@ fun App(
     // remember, deliberately not saveable: a composition that dies mid-flush
     // never popped, and a fresh composition starts with no pop in flight.
     val popInFlight = remember { mutableStateOf(false) }
+    val pendingLink = incomingBuildLinks?.pending
+    LaunchedEffect(pendingLink, destinations.last(), popInFlight.value) {
+        if (pendingLink != null && !popInFlight.value && destinations.last() != AppDestination.ImportBuild) {
+            destinations = destinations + AppDestination.ImportBuild
+        }
+    }
 
     /**
      * Pops the screen at [level] once the newest save is confirmed; `true` when
@@ -374,6 +382,7 @@ fun App(
                     )
 
                     AppDestination.ImportBuild -> ImportBuildScreen(
+                        incomingBuildLinks = incomingBuildLinks.takeIf { level == destinations.lastIndex && !popInFlight.value },
                         repository = environment.repository,
                         datasets = session.datasets,
                         sharing = sharing,
