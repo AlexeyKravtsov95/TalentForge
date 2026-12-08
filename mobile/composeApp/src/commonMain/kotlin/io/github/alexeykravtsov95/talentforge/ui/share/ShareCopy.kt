@@ -8,6 +8,8 @@ import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.imp
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_error_damaged
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_error_dataset
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_error_empty
+import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_error_invalid_link
+import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_error_unsupported_link
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_error_not_a_code
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_error_paste_empty
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_error_paste_failed
@@ -44,6 +46,10 @@ sealed interface ImportMessage {
     /** A TalentForge code damaged or cut off in transit (checksum, truncation, malformed body). */
     data object Damaged : ImportMessage
 
+    data object InvalidLink : ImportMessage
+
+    data object UnsupportedLink : ImportMessage
+
     /** Made with game data this app does not ship; [clientBuild] is named exactly. */
     data class ClientBuildUnavailable(val clientBuild: String) : ImportMessage
 
@@ -63,11 +69,18 @@ sealed interface ImportMessage {
 /** The one mapping from typed import problems to message categories. */
 fun importMessageOf(problem: ImportProblem): ImportMessage = when (problem) {
     ImportProblem.EmptyInput -> ImportMessage.EmptyInput
+    ImportProblem.InvalidLink -> ImportMessage.InvalidLink
     ImportProblem.InputTooLong -> ImportMessage.TooLong
     ImportProblem.ClipboardEmpty -> ImportMessage.ClipboardEmpty
     is ImportProblem.ClipboardUnavailable -> ImportMessage.ClipboardUnavailable
     is ImportProblem.Rejected -> when (val failure = problem.failure) {
-        is BuildImportFailure.InvalidCode -> decodeMessageOf(failure.error)
+        is BuildImportFailure.InvalidCode -> if (!problem.fromLink) {
+            decodeMessageOf(failure.error)
+        } else if (failure.error is ShareCodeDecodeError.UnsupportedFormatVersion) {
+            ImportMessage.UnsupportedLink
+        } else {
+            ImportMessage.InvalidLink
+        }
         is BuildImportFailure.ClientBuildUnavailable -> ImportMessage.ClientBuildUnavailable(failure.clientBuild)
         is BuildImportFailure.ClassUnavailable -> ImportMessage.ClassUnavailable
         is BuildImportFailure.TreeMismatch -> ImportMessage.InvalidAllocation
@@ -105,6 +118,8 @@ fun ImportMessage.text(): String = when (this) {
     ImportMessage.NotACode -> stringResource(Res.string.import_error_not_a_code)
     ImportMessage.UnsupportedVersion -> stringResource(Res.string.import_error_unsupported_version)
     ImportMessage.Damaged -> stringResource(Res.string.import_error_damaged)
+    ImportMessage.InvalidLink -> stringResource(Res.string.import_error_invalid_link)
+    ImportMessage.UnsupportedLink -> stringResource(Res.string.import_error_unsupported_link)
     is ImportMessage.ClientBuildUnavailable -> stringResource(Res.string.import_error_client_build, clientBuild)
     ImportMessage.ClassUnavailable -> stringResource(Res.string.import_error_class)
     ImportMessage.InvalidAllocation -> stringResource(Res.string.import_error_allocation)

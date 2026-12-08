@@ -64,12 +64,12 @@ class BuildImportUiTest {
 
     private fun repository() = LocalBuildRepository(storage, clock, ids)
 
-    private fun composeApp() {
+    private fun composeApp(links: IncomingBuildLinks? = null) {
         composeRule.setContent {
             TalentForgeTheme {
                 CompositionLocalProvider(LocalDensity provides Density(1f)) {
                     Box(Modifier.size(360.dp, 760.dp)) {
-                        App(storage = storage, clock = clock, ids = ids, sharing = sharing)
+                        App(storage = storage, clock = clock, ids = ids, sharing = sharing, incomingBuildLinks = links)
                     }
                 }
             }
@@ -326,6 +326,76 @@ class BuildImportUiTest {
         composeRule.onNodeWithText("Import").performClick()
         awaitText("Warrior build")
         assertEquals(1, records().size)
+    }
+
+    @Test
+    fun rejectsMalformedLinksAndDistinguishesTheUnknownTfVersion() {
+        val links = IncomingBuildLinks()
+        composeApp(links)
+        val route = "https://open.mythweld.com/build"
+        val changedDigit = if (WARRIOR_13_OF_51[20] == '0') "1" else "0"
+        val damagedCode = WARRIOR_13_OF_51.replaceRange(20, 21, changedDigit)
+        for (url in listOf(
+            route,
+            "$route#",
+            "$route/#$WARRIOR_13_OF_51",
+            "$route?q=1#$WARRIOR_13_OF_51",
+            "$route#%54${WARRIOR_13_OF_51.drop(1)}",
+            "$route#${WARRIOR_13_OF_51.lowercase()}",
+            "$route# $WARRIOR_13_OF_51",
+            "$route#${"T".repeat(BuildShareCode.MAX_CODE_LENGTH + 1)}",
+            "$route#$damagedCode",
+            "http://open.mythweld.com/build#$WARRIOR_13_OF_51",
+            "https://mythweld.com/build#$WARRIOR_13_OF_51",
+            "https://open.mythweld.com.evil.example/build#$WARRIOR_13_OF_51",
+        )) {
+            composeRule.runOnIdle { links.open(url) }
+            awaitText("This build link is invalid or damaged.")
+            composeRule.onNodeWithText("Import this build?").assertDoesNotExist()
+            assertEquals(0, storage.writeCount, url)
+        }
+
+        composeRule.runOnIdle { links.open("$route#TF2${WARRIOR_13_OF_51.drop(3)}") }
+        awaitText("Unsupported build link format.")
+        composeRule.onNodeWithText("Import this build?").assertDoesNotExist()
+        assertEquals(0, storage.writeCount)
+    }
+
+    @Test
+    fun repeatedLinkConfirmationCreatesOneDraftAndEditorCopiesTheOriginalCode() {
+        val links = IncomingBuildLinks()
+        val url = "https://open.mythweld.com/build#$WARRIOR_13_OF_51"
+        val existing = seed(MAGE_EMPTY, "Frost")
+        val originalLibrary = storage.payload
+        links.open(url)
+        composeApp(links)
+
+        awaitText("Import this build?")
+        composeRule.onNodeWithText("Game build 1.60.1.70374").assertExists()
+        composeRule.onNodeWithText("Booming Voice").assertExists()
+        assertEquals(originalLibrary, storage.payload)
+        composeRule.onNodeWithText("Cancel").performClick()
+        awaitGone("Import this build?")
+        assertEquals(originalLibrary, storage.payload)
+
+        composeRule.runOnIdle { links.open(url) }
+        awaitText("Import this build?")
+        storage.writeDelayMillis = 1_500
+        composeRule.onNodeWithText("Import").performClick()
+        awaitText("Importing…")
+        composeRule.onNodeWithText("Import").assertIsNotEnabled().performClick()
+        awaitText("Warrior build")
+
+        val drafts = records().filter { it.localId != existing.localId }
+        assertEquals(decoded(WARRIOR_13_OF_51), drafts.single().build)
+        assertEquals(existing, records().single { it.localId == existing.localId })
+
+        composeRule.onNodeWithContentDescription("open build actions").performClick()
+        composeRule.onNodeWithText("Share").performClick()
+        awaitText("Copy code")
+        composeRule.onNodeWithText("Copy code").performClick()
+        awaitText("Code copied")
+        assertEquals(listOf(WARRIOR_13_OF_51), sharing.copied)
     }
 
     // ------------------------------------------------------------------ localization

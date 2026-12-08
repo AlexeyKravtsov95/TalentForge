@@ -281,6 +281,9 @@
     <!-- import confirmation -->
     <string name="import_preview_title">Import this build?</string>
     <string name="import_preview_points">Points: %1$d / %2$d</string>
+    <string name="import_preview_empty">No points spent</string>
+    <string name="import_preview_entry">Talent %1$d</string>
+    <string name="import_preview_talents">Allocated talents</string>
     <string name="import_preview_body">Importing adds a new, independent build to this device. Your other builds stay unchanged.</string>
     <string name="import_confirm">Import</string>
     <string name="import_saving">Importing…</string>
@@ -291,6 +294,8 @@
     <string name="import_error_not_a_code">This isn't a TalentForge build code</string>
     <string name="import_error_unsupported_version">This code was made by a newer version of TalentForge. Update the app to import it.</string>
     <string name="import_error_damaged">This code is damaged or incomplete. Copy it again from the original message.</string>
+    <string name="import_error_invalid_link">This build link is invalid or damaged.</string>
+    <string name="import_error_unsupported_link">Unsupported build link format.</string>
     <string name="import_error_client_build">This build uses talent data %1$s, which this version of TalentForge doesn't include.</string>
     <string name="import_error_class">This build is for a class that this talent data doesn't include.</string>
     <string name="import_error_allocation">The talents in this code aren't a valid build for its talent data.</string>

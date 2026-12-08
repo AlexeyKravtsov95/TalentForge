@@ -1,72 +1,72 @@
-# Graph Report - TalentForge-ota-staging-base  (2026-12-05)
+# Graph Report - TalentForge  (2026-12-08)
 
 ## Corpus Check
-- 852 files · ~1,025,937 words
+- 856 files · ~1,028,878 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 24 file(s) not represented in the graph (top: .xml 9, (none) 4, .properties 2)
 
 ## Summary
-- 17096 nodes · 54965 edges · 543 communities (386 shown, 157 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 5590 edges (avg confidence: 0.9)
+- 17155 nodes · 55136 edges · 554 communities (394 shown, 160 thin omitted)
+- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 5596 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `da91b3a2`
+- Built from commit: `63c7ffe8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - TalentDataDocument
-- BackSwipeStack.kt
-- fetch
-- ios_privacy_pages.py
-- AndroidBuildMigrationTest
+- EdgeSwipeBackAppUiTest
+- test_bounded_parallel_downloads_keep_full_validation_and_live_progress
+- test_automation_prepare.py
+- ota_production_release.py
 - main
-- test_automation_probe.py
+- test_automation_e2e.py
 - TalentForgeTheme
 - tables.py
-- TalentTooltipsDocument
+- test_source.py
 - localization/generate.py
-- git
-- dataclasses
-- EdgeSwipeBackAppUiTest
-- LocalBuildRepositoryTest
-- allocation/models.py
-- EditorLocalizationUiTest
 - single_merge_e2e_kit.py
+- dataclasses
+- publication
+- LocalBuildRepositoryTest
+- test_contract_and_pipeline.py
+- EditorLocalizationUiTest
+- git
 - test_ota_preflight.py
 - test_freshness.py
-- main.py
-- argparse
+- ClientVersion
+- hashlib
 - test_verify_ios_archive.py
-- LicensesScreenUiTest.kt
-- DatasetCache
-- automation/cli.py
-- DatasetDownloadManager
+- AboutScreenUiTest
+- OtaState
+- prepare.py
+- mobile_bundles.py
 - IosOtaPorts.kt
 - LicensesScreen
 - OtaPublisherError
-- TalentTreeCanvas.kt
-- tooltips/render.py
+- SwipePhase
+- test_render.py
 - .start
 - telegram.py
 - TalentTreeLandscapeSectionsUiTest
 - test_ota_prepare.py
-- Channel
+- verify.py
 - OtaContract.kt
-- BuildShareCodeTest.kt
-- notify_status
+- BuildLibraryWriteException
+- SendResult
 - TalentInspectorRevealTracker
 - OtaFailure
 - TalentTreeCanvasInteractionTest
 - BuildShareUiTest
 - AllocationEngineTest
 - TooltipsLoadError
-- LocalCsvDb2Source
-- OpenSourceNoticesTest
+- SourceError
+- ota_staging_verify.py
 - talentForgeColors
 - test_data_only_policy.py
-- TalentAllocationEngine
+- test_ota_production_release.py
 - TalentTooltipsRepositoryTest
 - ios_ota_e2e.py
 - OtaRemoteStagingCheck
@@ -76,49 +76,48 @@
 - BuildActionsUiTest
 - verify_ios_archive.py
 - verify_release_apk.py
-- orchestrate.py
+- parse_strict
 - TalentTabletSectionHeadersTest
-- TalentTooltipRank
+- deliver
 - LocalizationLoadError
-- pathlib
+- json
 - test_ota_propose.py
 - ConformanceSuite.kt
 - SeamlessFavoritesUiTest
-- class_scenarios
+- ContentHash
 - test_store_delivery.py
 - composeApp/build.gradle.kts
-- test_freshness_watch.py
+- FakeGitHub
 - OtaScenarioTest
 - OtaKeyring
-- StagingStand
+- StagedUpdate
 - test_android_section_check.py
 - test_ios_simulator_smoke.py
 - ShellLocalizationUiTest
 - BuildImportFlowTest
 - OtaIoException
-- TalentRenderer
-- mobile_bundles.py
+- grammar.py
+- argparse
 - TalentTreeMotionUiTest
-- deliver
+- test_owner_merge_authorization.py
 - TalentTreeEditingUiTest
-- BuildFile
-- BuildState
+- TalentRenderer
 - Path
 - DatasetDownloadManager
 - diff/engine.py
 - env
 - TalentLocalizationDocument.kt
-- TalentTreeViewportState
+- TalentTreeViewport
 - DatasetVersionCompatibilityTest
 - verify_ios_project.py
 - BuildImportController
 - BuildShareCodeTest
 - .entry
-- OtaContract.kt
+- TalentTreeViewportState
 - EditorCopy
-- watch/runner.py
+- GitHubIssues
 - IosOtaStagingE2ETest
-- M5Rel2aScreenshotTest
+- ClassToken
 - test_verify_appstore_screenshots.py
 - pytest
 - TalentEditorText.kt
@@ -127,7 +126,7 @@
 - BuildMigrationResult
 - test_engine.py
 - test_telegram_notify.py
-- hashlib
+- verify_appstore_screenshots.py
 - Test
 - TalentLocalizationRepositoryTest
 - grid.py
@@ -138,31 +137,31 @@
 - talent-localization.v1 ruRU presentation overlay
 - NewBuildClassSelectionUiTest
 - TalentInspectorReadingUiTest
-- E2EStand
+- IosOtaDevice
 - with
 - VisualsLoadError
-- TalentInspectorDescription.kt
-- TalentTreeHeaderBar
-- test_build_share_code_spec.py
-- TalentNode
+- TalentTooltipRank
+- .toolbarKeepsItsControlsAndCounterAtPhoneAndTabletWidths
+- struct
+- talents.py
 - ota_historical_replay.py
-- values.py
+- google_play_production.py
 - productState
 - AllocationIssueCode
 - BundledRepositoryTest
 - test_ota_staging_stand.py
-- loadBaselineWarriorTreeState
+- M5Ui2ScreenshotTest
 - ShareCopy.kt
 - test_ota_s3_production.py
 - TalentEntry.kt
-- test_reproduction.py
+- AssetNotFoundException
 - TalentInspectorAdaptiveUiTest
-- .parseOrNull
-- DatasetCache
+- CatalogVerifier
+- OpenSourceNoticesTest
 - OtaFetchRetryTest
 - test_generate_oss_notices.py
 - Unverified Russian plural and decimal rendering
-- OtaUi.kt
+- Failure
 - with
 - HomeRedesignUiTest
 - .fail
@@ -173,28 +172,29 @@
 - OtaUpdateCoordinator
 - watch
 - TalentTreeM5Ux2ScreenshotTest
-- clickLabelled
+- OtaUiTest.kt
 - BuildCodeSharing.android.kt
 - store_delivery.py
 - generate_oss_notices.py
-- TalentTreeSectionCameras
+- TalentTreeSectionCamerasTest
 - TalentTreeSectionTabsUiTest
 - prepareBuildImport
 - test_verify_play_bundle.py
 - test_verify_ios_project.py
 - env
-- TalentTreeUiState
+- TalentTabletSectionHeadersUiTest
 - .decode
 - InspectorText
 - OtaFetcherTransportTest
 - test_verify_appstore_metadata.py
-- OtaConfig
+- AndroidBuildLibraryStorage
 - with
 - test_ota_release_package.py
 - TalentTreeIconUiTest
 - OtaPerformanceBenchmark
 - RecordingBuildCodeSharing
 - load_dedup
+- AppLanguage.android.kt
 - verify_play_bundle.py
 - buildTalentTreePresentation
 - .check
@@ -204,16 +204,16 @@
 - English
 - tracking.py
 - DatasetActivationManager
-- test_automation_ci_validation.py
-- _Context
+- TalentTreeCanvas
+- ios_privacy_pages.py
 - Portrait compact bottom inspector
 - .decodeTalentDataDocument
 - TalentTreeGestureRulesTest
 - TalentClassTextTest
-- RequestState
-- hashlib
+- sha256_ref
+- visuals/pipeline.py
 - notify/state.py
-- Failure
+- app_scenarios
 - Final OTA Android policy owner rollout
 - steps
 - test_telegram_setup.py
@@ -221,47 +221,47 @@
 - W1.02 · Аудит первого билда
 - TalentInspectorUiTest
 - TalentTreeM5Ux2b1ScreenshotTest
-- test_visuals_fetch_reads_the_normalized_dataset_and_the_other_fetches_do_not
-- GameId
+- TalentTreeSectionCameras
+- ClassToken
 - Response
 - M51AppFlowUiTest
 - ProductDatasetContractTest
 - buildTalentTreeUiModel
-- .parseOrNull
+- confirm_candidate_event
 - .document
 - contents
 - BuildCodeSharing.ios.kt
 - .readyStateOf
-- android_section_check.py
-- tooltip_template_inventory.py
+- Device
+- AppLanguage.kt
 - TooltipTokenCategory
 - android_artifacts.py
 - Verdict
 - gitstate.py
-- json
+- tooltip_template_inventory.py
 - mobile/composeApp: application and UI host
 - steps
 - inputs
 - BackNavigationReentrancyUiTest
-- .productionPublicationsInstallActivateAndRollBack
+- test_verification_retry_uses_elapsed_time_for_catalog_expiry
 - notify/cli.py
 - test_ota_staging_verify.py
 - env
 - ShareLayoutUiTest
-- .decodeTalentDataDocument
+- .decodeAllocationBuildFile
 - TalentSectionPaging.kt
-- localization/source.py
-- argparse
-- Path
+- test_automation_ci_validation.py
+- workflow_jobs
+- AndroidBuildSortingScreenshotTest.kt
 - with
 - inputs
-- _production
+- test_ota_historical_replay.py
 - test_ota_production_keys.py
 - android-store-check
 - test_ios_ota_e2e.py
-- types
+- test_ios_privacy_pages.py
 - BuildImportUiTest
-- .decodeConformanceSuite
+- Test
 - TalentVisualsContractTest
 - OtaPlatformAdapterTest
 - Ускорение OTA-доставки в существующем GitHub Actions
@@ -269,27 +269,27 @@
 - ci.yml
 - base
 - inspect_only
-- .tap_label
-- printcert_output
-- AndroidBuildSortingScreenshotTest
+- ._walk
+- run_bounded
+- OpenSourceNotices.kt
 - M5Share2ScreenshotTest
 - GitHub production publication: validation, 2026-11-01
 - Observer
-- ContentHash
+- WarriorInteractiveAllocationTest
 - BuildMigrationUiTest
 - android-build
 - TalentTooltipsContractTest
 - .of
-- test_real_structures.py
+- android_section_check.py
 - BuildCodeSharing.desktop.kt
-- LocalBuildRepository
-- color
-- loadEditorSession
+- TalentTreeBuildScreen.kt
+- Forever 1.60.1.70707 talent tooltip coverage (M5.V2)
+- BuildOpeningTest
 - TalentInspectorActions.kt
 - EditorLocalizationLayoutUiTest
 - Gated OTA publication and exact-byte approval
 - TalentNodeState
-- StagedUpdate
+- ._expression
 - TalentTreeM5V1ScreenshotTest
 - BuildShareCode
 - with
@@ -298,45 +298,45 @@
 - ContentView
 - steps
 - AllBuildsRowLayoutUiTest
-- LocalizationContentHash.kt
-- mechanics.py
-- M5Ui2ScreenshotTest
-- TalentSpecializationNamesUiTest
+- sha256Hex
+- TalentBuildEditingState
+- _HistoryReads
+- TalentTreeScreen
 - ci_attempt
 - BuildMigrationTest
-- MemoryJournal
+- M5Rel2aScreenshotTest
 - OTA: один MR, его слияние владельцем разрешает production
-- OpenSourceNotices.kt
-- Device
+- MainActivity.kt
+- M5Rel2bScreenshotTest
 - W1.10.1 · Baseline привлечения в Google Play
 - with
-- OtaUiTest.kt
+- JvmOtaPorts.kt
 - TalentTreeLandscapeLayoutTest
-- TalentTreeM5UxScreenshotTest
-- TalentTreeGestureRecordingTest
+- loadBaselineWarriorTreeState
+- TalentTreeSectionCameras
 - test_android_store_delivery.py
 - TalentTreeM5V2ScreenshotTest
-- test_conformance.py
+- AllocationRules
 - buildTalentTreeSections
 - notify
 - propose
 - ota-release-package.yml
 - W1.10.3 · Organic Launch
-- Mutation
+- Any
 - propose.py
-- product_build
+- classArtworkResourceFor
 - play_signing_selftest.sh
-- status
+- gate
 - Planned publication outcome and notification verification
 - with
 - inputs
 - with
 - CrashingStore
 - propose
-- EdgeSwipeBackDispatcherTest
+- TalentIconFailure
 - ruRU talent text coverage: forever 1.60.1.70707
-- .node
-- TemplateSyntaxError
+- TalentNodePresentationTest.kt
+- TalentTreeM51ScreenshotTest
 - dataset-freshness.yml
 - ios-ota-e2e
 - steps
@@ -349,7 +349,7 @@
 - TalentSpecializationNamesScreenshotTest
 - BuildRenameCoordinationTest
 - JsonDuplicateNamesTest
-- allocation/conftest.py
+- EdgeSwipeBack.kt
 - ios_simulator_smoke.sh
 - release_signing_selftest.sh
 - steps
@@ -357,36 +357,36 @@
 - env
 - with
 - ios-simulator-smoke
-- measure
+- test_automation_workflows.py
 - M7.IOS.DUO.1 — iPhone Duo validation
 - BuildImportFailure
 - release_id
 - reconcile
 - mobile-ci.yml
-- test_invariants.py
+- licenses
 - apk-store-check
 - prepare
-- google_play_production.py
-- test_ota_strict_json_vectors.py
+- MultiClassDraftLoopUiTest
+- BrokenTls
 - Parallelism 8 plus origin gzip
 - env
 - notify
 - env
 - revision
 - steps
-- Publisher
-- sync_mobile_ota_fixtures.py
+- ReadOnlyStore
+- Forever 1.60.1.70753 talent tooltip coverage (M5.V2)
 - TooltipsDriftTest
 - AllocationRoutingEnforcementTest
 - BundledBaselineTest
-- M5Rel2bScreenshotTest
+- Forever 1.60.1.70755 talent tooltip coverage (M5.V2)
 - env
 - jobs
 - certs/README.md
 - mobile-linux
-- document
-- importlib_util
-- ruRU talent text coverage: forever 1.60.1.71139
+- test_freshness_watch.py
+- Forever 1.60.1.70790 talent tooltip coverage (M5.V2)
+- missing
 - DatasetDriftTest
 - LocalizationDriftTest
 - ios_delivery_signing.sh
@@ -396,12 +396,12 @@
 - source_revision
 - base
 - candidate
-- TalentNodeLocalization
+- Forever 1.60.1.70862 talent tooltip coverage (M5.V2)
 - premerge-main-change
 - PlatformOtaFileStore
-- derive_test_key
+- Forever 1.60.1.70888 talent tooltip coverage (M5.V2)
 - SystemBackHandler.android.kt
-- ContractKind
+- .decode
 - automation_key
 - base
 - test_additional_ca_is_used_only_for_exact_rustore_host
@@ -422,7 +422,7 @@
 - TalentTreeCanvasMetrics.kt
 - ContractFixtures.kt
 - .run
-- HelpScreen.kt
+- Forever 1.60.1.70938 talent tooltip coverage (M5.V2)
 - Frozen Talent Tree interaction contract
 - talent-data
 - test_google_play_production.py
@@ -432,17 +432,17 @@
 - public-journal
 - Fast data-only patches — M8.OTA.FAST.1
 - jobs
-- TalentTreeM43ScreenshotTest
+- Forever 1.60.1.70959 talent tooltip coverage (M5.V2)
 - renewal-preflight
-- _handler
+- Forever 1.60.1.71037 talent tooltip coverage (M5.V2)
 - BuildFavoritesUiTest
-- contents
+- jobs
 - File Map
-- .document
+- Forever 1.60.1.71091 talent tooltip coverage (M5.V2)
 - steps
-- ObservedStorage
+- Forever 1.60.1.71139 talent tooltip coverage (M5.V2)
 - android-deliver
-- EdgeSwipeInput.ios.kt
+- Forever 1.60.1.71309 talent tooltip coverage (M5.V2)
 - play-production-notify
 - M8.OTA.HOTFIX.2 — reliable delivery after authorization
 - delivery-status
@@ -450,14 +450,14 @@
 - android-store-reconcile.yml
 - Build Library Search & Filters implementation plan
 - notify
-- TalentTreeM42ScreenshotTest
+- OtaFileStore
 - writer
 - env
-- RecordingFetcher
+- TemplateSyntaxError
 - steps
-- .documents
+- BuildManagementScreenshotTest
 - Android store delivery implementation plan
-- huawei_jwt
+- .directoryAssetSource
 - OtaCandidateStagingTest
 - VisualsDriftTest
 - LocalizationTestBundle.kt
@@ -466,17 +466,17 @@
 - premerge
 - ruRU talent text coverage: forever 1.60.1.70755
 - ruRU talent text coverage: forever 1.60.1.70753
-- missing
-- ruRU talent text coverage: forever 1.60.1.71309
+- product_build
+- test_ota_strict_json_vectors.py
 - public-approval
-- ssl
+- handler
 - candidate_ci_attempt
 - candidate_ci_run_id
-- NumberValueRoundTripTest
+- sync_mobile_ota_fixtures.py
 - candidate_pr
 - candidate_ci_run_id
 - candidate_pr
-- handler
+- importlib_util
 - W1.10.1 · Аудит ASO для Google Play
 - ota-prepare.yml
 - W1.04 — копирование билда на активный патч
@@ -484,54 +484,64 @@
 - ruRU talent text coverage: forever 1.60.1.70959
 - ruRU talent text coverage: forever 1.60.1.71037
 - ManagementNotice
-- AppLanguage.kt
-- FirstUseHelpUiTest
+- JsonViolation
+- OtaCrashRecoveryTest
 - release_revision
-- workflow_jobs
+- .manifest
 - DatasetAssetSource
 - referenced_spells
 - on
 - candidate_base_release_id
-- AppLanguage.ios.kt
+- TalentTreeM43ScreenshotTest
 - staging_run
 - generate_ota_fixtures.py
-- NoticesState
+- klib_native_content
 - M6.LIB.2 — favorites and safe local-library migration
 - RenameProblem
 - platforms
-- prepare
-- AppIconResourceTest.kt
-- SwipePhase
-- BuildLibraryFiltersUiTest
-- RecordingAssetSource
-- ReducedMotion.ios.kt
-- DatasetAssetSource
+- orchestrate.py
+- test_visuals_fetch_reads_the_normalized_dataset_and_the_other_fetches_do_not
+- Expect
+- huawei_jwt
+- ssl
+- HistoricalProduction
+- .aFirstBuildCanBeNamedFromItsTitleAndReopenedAfterRestart
 - ruRU talent text coverage: forever 1.60.1.70790
 - ruRU talent text coverage: forever 1.60.1.70862
 - ruRU talent text coverage: forever 1.60.1.71091
 - S3Client
 - RelativeBuildTime.kt
 - _parser
-- PlatformEdgeSwipeInput
+- ruRU talent text coverage: forever 1.60.1.71139
+- ruRU talent text coverage: forever 1.60.1.71309
 - sha256Hex
-- contains_text
+- ClassAccentPolicyTest
 - .directoryAssetSource
-- ToolResult
-- load_validator
+- MemoryJournal
+- NoticesState
 - premerge-review
 - mode
-- ClassAccentPolicyTest
-- struct
+- ShareFeedback
+- TalentNodeDescriptions
+- EditorBackStep
+- IosAboutFactsTest.kt
+- BuildState.kt
+- .allNineClassesOnEveryCommittedDatasetKeepRequirementsAndDirections
 - PlatformSignatureVerifier
-- PlatformEdgeSwipeInput
-- ota_staging_verify.py
+- ReducedMotion.ios.kt
+- DatasetAssetSource
+- counted_puts
+- _load_apk_checks
+- differences
+- LinkedComponent
+- NativeInventory
 - load_validator
 
 ## God Nodes (most connected - your core abstractions)
 1. `ClassToken` - 271 edges
 2. `TalentDataDocument` - 255 edges
-3. `TalentForgeTheme()` - 174 edges
-4. `LocalBuildRepository` - 174 edges
+3. `LocalBuildRepository` - 178 edges
+4. `TalentForgeTheme()` - 174 edges
 5. `ClientVersion` - 172 edges
 6. `OtaPublisherError` - 169 edges
 7. `GameId` - 160 edges
@@ -540,16 +550,16 @@
 10. `Channel` - 140 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Task 2: Prove a generated candidate and exact full PR CI` --references--> `VerifiedCandidate`  [INFERRED]
-  docs/superpowers/plans/2026-11-11-ota-single-merge-approval.md → src/talent_data/ota/automation/candidate.py
-- `Task 8: Reuse final full PR validation in main CI safely` --references--> `verify_main_ci_evidence()`  [INFERRED]
-  docs/superpowers/plans/2026-11-11-ota-single-merge-approval.md → src/talent_data/ota/automation/ci_validation.py
-- `Task 7: Verify owner merge at production barriers and enforce revocation` --references--> `VerifiedOwnerMerge`  [INFERRED]
-  docs/superpowers/plans/2026-11-11-ota-single-merge-approval.md → src/talent_data/ota/automation/merge_approval.py
-- `Delivery fault` --references--> `verify_publication()`  [INFERRED]
-  docs/ota/2026-11-02-70707-operations.md → src/talent_data/ota/automation/public_verify.py
-- `Кэш каталога и публичный proof` --references--> `verify_publication()`  [INFERRED]
-  docs/superpowers/specs/2026-11-08-ota-delivery-latency-design.md → src/talent_data/ota/automation/public_verify.py
+- `Token categories` --references--> `color()`  [INFERRED]
+  docs/research/forever-1.60.1.70707-tooltip-coverage.md → mobile/composeApp/src/commonMain/kotlin/io/github/alexeykravtsov95/talentforge/ui/tree/TalentInspector.kt
+- `Token categories` --references--> `color()`  [INFERRED]
+  docs/research/forever-1.60.1.70753-tooltip-coverage.md → mobile/composeApp/src/commonMain/kotlin/io/github/alexeykravtsov95/talentforge/ui/tree/TalentInspector.kt
+- `Token categories` --references--> `color()`  [INFERRED]
+  docs/research/forever-1.60.1.70755-tooltip-coverage.md → mobile/composeApp/src/commonMain/kotlin/io/github/alexeykravtsov95/talentforge/ui/tree/TalentInspector.kt
+- `Token categories` --references--> `color()`  [INFERRED]
+  docs/research/forever-1.60.1.70790-tooltip-coverage.md → mobile/composeApp/src/commonMain/kotlin/io/github/alexeykravtsov95/talentforge/ui/tree/TalentInspector.kt
+- `Token categories` --references--> `color()`  [INFERRED]
+  docs/research/forever-1.60.1.70862-tooltip-coverage.md → mobile/composeApp/src/commonMain/kotlin/io/github/alexeykravtsov95/talentforge/ui/tree/TalentInspector.kt
 
 ## Import Cycles
 - None detected.
@@ -565,155 +575,155 @@
 - **Fail-closed release trust across publisher and client** — docs_ota_adr_0001_remote_dataset_delivery_signed_hash_chain, docs_ota_ota_contract_v1_ordered_verification, docs_ota_publisher_and_security_publisher_gates, docs_ota_client_implementation_notes_strict_client_reader [INFERRED 0.95]
 - **Successful release notifications require full public-byte verification before shared deduplication** — docs_superpowers_specs_2026_10_31_ota_github_publication_design_publication_outcome_verification, docs_ota_telegram_notifications_verified_publication_notifications, docs_ota_telegram_notifications_durable_delivery_deduplication [INFERRED 0.95]
 
-## Communities (543 total, 157 thin omitted)
+## Communities (554 total, 160 thin omitted)
 
 ### Community 0 - "TalentDataDocument"
 Cohesion: 0.02
-Nodes (148): submit(), diff_documents(), DiffReport, render_text(), TalentDataDocument, BatchClassResult, diff(), diff_batch() (+140 more)
+Nodes (154): submit(), Counter, diff_documents(), render_text(), TalentDataDocument, diff_batch(), ValidationIssue, _find_cycle() (+146 more)
 
-### Community 1 - "BackSwipeStack.kt"
-Cohesion: 0.11
-Nodes (7): EdgeSwipeBackDispatcher, EdgeSwipeBackHandler(), Handler, Handler, PlatformEdgeSwipeInput(), Handler, SystemBackHandler()
+### Community 1 - "EdgeSwipeBackAppUiTest"
+Cohesion: 0.06
+Nodes (10): PlatformEdgeSwipeInput(), EdgeSwipeBackDispatcher, Handler, Handler, PlatformEdgeSwipeInput(), EdgeSwipeBackAppUiTest, EdgeSwipeBackDispatcherTest, Recording (+2 more)
 
-### Community 2 - "fetch"
-Cohesion: 0.13
-Nodes (19): Check, check_catalog(), check_dns(), check_plain_http(), check_private(), _check_release(), get_blob(), read_file() (+11 more)
+### Community 2 - "test_bounded_parallel_downloads_keep_full_validation_and_live_progress"
+Cohesion: 0.15
+Nodes (13): TlsInfo, TlsRefused, entry(), handshake(), resolve(), test_bounded_parallel_downloads_keep_full_validation_and_live_progress(), test_main_prints_and_writes_the_report(), test_only_a_production_keyring_is_accepted() (+5 more)
 
-### Community 3 - "ios_privacy_pages.py"
-Cohesion: 0.11
-Nodes (8): format_date(), has_early_utf8_meta(), http_fetch(), main(), MetaCharsetParser, render(), ToolError, verify_live()
+### Community 3 - "test_automation_prepare.py"
+Cohesion: 0.08
+Nodes (38): current_ci(), candidate_repository(), commit(), FakeGitHub, run_prepare(), stage_zip_with_wrong_base(), staging_zip_info(), test_ambiguous_prior_package_runs_are_not_silently_chosen() (+30 more)
 
-### Community 4 - "AndroidBuildMigrationTest"
-Cohesion: 0.21
-Nodes (3): AndroidBuildMigrationTest, SharedPreferences, Editor
+### Community 4 - "ota_production_release.py"
+Cohesion: 0.10
+Nodes (24): Ambiguous, approvals_dir(), assess(), cmd_check(), cmd_prepare(), cmd_publish(), cmd_verify(), journal() (+16 more)
 
 ### Community 5 - "main"
 Cohesion: 0.04
-Nodes (71): main(), source_unavailable(), ManifestClassEntry, ManifestValidation, _Model, test_cli_check_passes_on_the_committed_files(), test_cli_refuses_an_unsupported_locale(), _merge_class_fixtures() (+63 more)
+Nodes (60): main(), source_unavailable(), resolve_build(), _merge_class_fixtures(), project(), test_diff_all_classes_writes_aggregate(), test_diff_offline_prints_report_and_writes_json(), test_manifest_command_verifies_dataset() (+52 more)
 
-### Community 6 - "test_automation_probe.py"
-Cohesion: 0.02
-Nodes (118): Task 10: Workflow routing для event, watchdog и daily renewal, Task 7: Closed delivery telemetry и неизменный approval t0, Task 8: Read-only probe и ограниченный recovery backoff, Рабочая среда и карта файлов, _emit(), _git_authentication(), read_status(), _combine() (+110 more)
+### Community 6 - "test_automation_e2e.py"
+Cohesion: 0.03
+Nodes (62): Task 12: Общая проверка и reviewable delivery change, Task 6: Разделение trigger CI и request CI, Рабочая среда и карта файлов, advance_main(), code_only_recovery(), rehearsal(), main_commit(), pages() (+54 more)
 
 ### Community 7 - "TalentForgeTheme"
-Cohesion: 0.05
-Nodes (36): ComposeResourceDatasetAssetSource, TalentDescriptionsLoader, TalentIconsLoader, AppLanguage, ENGLISH, RUSSIAN, classAccentFor(), TalentForgeTheme() (+28 more)
+Cohesion: 0.08
+Nodes (15): AppLanguage, ENGLISH, RUSSIAN, TalentForgeTheme(), DesktopBackDispatcher, RecordingUriHandler, runAboutUiTest(), assertHistoryActionEnabled() (+7 more)
 
 ### Community 8 - "tables.py"
 Cohesion: 0.04
 Nodes (32): Curve, CurvePoint, Db2Record, _float(), GlobalString, _int(), SkillLineXTraitTree, SkillRaceClassInfo (+24 more)
 
-### Community 9 - "TalentTooltipsDocument"
-Cohesion: 0.05
-Nodes (67): ClassText, resolve_class_text(), LocalizationInputs, check_localization_document(), _numbers(), TalentTooltipsDocument, entry_named(), with_russian() (+59 more)
+### Community 9 - "test_source.py"
+Cohesion: 0.10
+Nodes (27): _by_id(), LocalizationSourceError, LocalizationSourceErrorKind, _text_columns(), verify_localized_table(), WagoLocalizedDb2Source, test_an_unsupported_locale_value_silently_returns_english(), test_rurU_is_served_for_the_exact_build_and_verifies() (+19 more)
 
 ### Community 10 - "localization/generate.py"
 Cohesion: 0.02
-Nodes (131): _cmd_check(), _cmd_fetch(), _cmd_normalize(), _cmd_report(), _localize(), _print(), register(), _sources() (+123 more)
+Nodes (164): build_report(), ClassCoverage, ClassInput, _counts(), CoverageCounts, _description_cell(), DescriptionCounts, DescriptionException (+156 more)
 
-### Community 11 - "git"
-Cohesion: 0.08
-Nodes (20): API, CandidateAPI, poison_candidate(), context(), test_changed_mr_during_validation_creates_no_verified_ref(), test_empty_association_never_trusts_branch_alone(), test_empty_ci_association_uses_unique_branch_and_exact_commit(), test_even_consistently_hashed_artifact_cannot_expand_candidate_scope() (+12 more)
+### Community 11 - "single_merge_e2e_kit.py"
+Cohesion: 0.06
+Nodes (36): actual_candidate(), commit_tree(), stamp(), World, secret(), exact_package(), test_archive_roundtrip_is_closed(), test_artifact_identity_is_not_just_its_name() (+28 more)
 
 ### Community 12 - "dataclasses"
-Cohesion: 0.03
-Nodes (94): fmt(), inventory(), TraitDataSet, unique(), ChrClass, TraitCond, ClassRef, content_hash() (+86 more)
+Cohesion: 0.05
+Nodes (60): fmt(), inventory(), main(), TraitDataSet, ChrClass, class_bit(), ClassResolutionError, resolve_class() (+52 more)
+
+### Community 13 - "publication"
+Cohesion: 0.09
+Nodes (32): ProductionStatus, check(), test_cache_reservations_include_inflight_bytes_and_eviction_refetches(), fetch(), test_catalog_change_during_blob_verification_rejects_snapshot(), handler(), test_conflicting_length_references_rejected_even_when_cached(), test_content_verifier_rejects_valid_hashes_of_wrong_documents() (+24 more)
 
 ### Community 14 - "LocalBuildRepositoryTest"
 Cohesion: 0.05
 Nodes (19): BuildFileVersion, LocalBuildLibraryCodec, LocalBuildLibraryFileV1, LocalBuildLibraryFileV2, LocalBuildLibraryFormatException, LocalBuildRecordFileV1, LocalBuildRecordFileV2, Malformed (+11 more)
 
-### Community 15 - "allocation/models.py"
-Cohesion: 0.06
-Nodes (13): AllocationEngineError, _select_tree(), AllocationIssueCode, AllocationResult, BuildFile, BuildValidation, _Model, reason_codes() (+5 more)
+### Community 15 - "test_contract_and_pipeline.py"
+Cohesion: 0.09
+Nodes (27): json_schemas(), _schema_text(), _copy_repo(), _digests(), _imports(), pair(), rehash(), _rendered() (+19 more)
 
-### Community 17 - "single_merge_e2e_kit.py"
-Cohesion: 0.03
-Nodes (87): actual_candidate(), commit_tree(), stamp(), Store, World, handler(), Writer, candidate_fixture() (+79 more)
+### Community 17 - "git"
+Cohesion: 0.05
+Nodes (41): load_script(), API, Writer, candidate_fixture(), CandidateAPI, poison_candidate(), context(), test_changed_mr_during_validation_creates_no_verified_ref() (+33 more)
 
 ### Community 18 - "test_ota_preflight.py"
-Cohesion: 0.03
-Nodes (160): Task 4: Bounded public prefetch с прежней строгой проверкой, Status, TlsInfo, TlsRefused, serialize_manifest(), blob_key(), candidate_repository(), commit() (+152 more)
+Cohesion: 0.11
+Nodes (47): Status, handler(), _a_json_blob(), FakeOrigin, fault_blob_cache_control(), fault_blob_content_encoding(), fault_bucket_policy_readable(), fault_catalog_cache_control() (+39 more)
 
 ### Community 19 - "test_freshness.py"
 Cohesion: 0.09
 Nodes (39): FreshnessStatus, check(), http(), kotlin(), latest_publishable(), load_script(), payload(), payload_70374() (+31 more)
 
-### Community 20 - "main.py"
-Cohesion: 0.05
-Nodes (55): ConformanceSuite, load_suite(), load_suite_documents(), outcome_report(), StepOutcome, _cmd_replay(), _cmd_validate(), register() (+47 more)
+### Community 20 - "ClientVersion"
+Cohesion: 0.03
+Nodes (131): _cmd_replay(), _cmd_validate(), register(), _cmd_check(), _cmd_fetch(), _cmd_normalize(), _cmd_report(), _localize() (+123 more)
 
-### Community 21 - "argparse"
-Cohesion: 0.11
-Nodes (15): activate(), generate_staging_key(), generate_tls(), _git(), inside_git_checkout(), main(), make_server(), _pkcs8_pem() (+7 more)
+### Community 21 - "hashlib"
+Cohesion: 0.08
+Nodes (23): activate(), generate_staging_key(), generate_tls(), _git(), _handler(), do_GET(), do_HEAD(), do_POST() (+15 more)
 
 ### Community 22 - "test_verify_ios_archive.py"
 Cohesion: 0.09
 Nodes (72): app_info(), app_store_profile(), codesign_display(), distribution_tools(), failed(), keyring(), load_validator(), macho() (+64 more)
 
-### Community 23 - "LicensesScreenUiTest.kt"
-Cohesion: 0.19
-Nodes (6): AboutScreenUiTest, assertAbsent(), assertUsableTarget(), awaitText(), clickText(), texts()
+### Community 23 - "AboutScreenUiTest"
+Cohesion: 0.18
+Nodes (8): AboutScreenUiTest, assertAbsent(), assertUsableTarget(), awaitText(), clickLabelled(), clickText(), texts(), open()
 
-### Community 24 - "DatasetCache"
-Cohesion: 0.09
-Nodes (13): CatalogWire, InstallAttempt, InstallAttemptCodec, InstalledRelease, InstalledWire, OtaState, OtaStateCodec, RejectedRelease (+5 more)
+### Community 24 - "OtaState"
+Cohesion: 0.05
+Nodes (18): Absent, DatasetCache, StateRead, Unreadable, Valid, CatalogWire, InstallAttempt, InstallAttemptCodec (+10 more)
 
-### Community 25 - "automation/cli.py"
-Cohesion: 0.02
-Nodes (192): Existing 71037 release, Task 6: Разделение trigger CI и request CI, Task 1: Strict candidate and conditional authorization contracts, main(), notice(), authorize_request(), authorize_request_ci(), committed_requests() (+184 more)
+### Community 25 - "prepare.py"
+Cohesion: 0.03
+Nodes (150): Existing 71037 release, Task 1: Strict candidate and conditional authorization contracts, main(), notice(), authorize_request_ci(), committed_requests(), current_main_ci(), request_bytes() (+142 more)
 
-### Community 26 - "DatasetDownloadManager"
-Cohesion: 0.13
-Nodes (10): Abort, Acquired, Counters, DatasetDownloadManager, InstallReport, Origin, BUNDLE, INSTALLED (+2 more)
+### Community 26 - "mobile_bundles.py"
+Cohesion: 0.11
+Nodes (18): bundled_builds_drift(), BundleKind, check(), check_kotlin_bundled_builds(), directory_drift(), drift(), _file_count(), kotlin_bundled_builds() (+10 more)
 
 ### Community 27 - "IosOtaPorts.kt"
 Cohesion: 0.03
-Nodes (4): BoundedDataDelegate, isRetryableUrlError(), PlatformBlobFetcher, OtaPaths
+Nodes (3): BoundedDataDelegate, isRetryableUrlError(), PlatformBlobFetcher
 
 ### Community 28 - "LicensesScreen"
-Cohesion: 0.22
-Nodes (18): AboutBody(), AboutMeta(), AboutNavigationRow(), AboutScaffold(), AboutSection(), drawForwardChevron(), ForwardChevron(), GroupList() (+10 more)
+Cohesion: 0.16
+Nodes (14): AboutBody(), AboutMeta(), AboutNavigationRow(), AboutScaffold(), AboutSection(), drawForwardChevron(), ForwardChevron(), GroupList() (+6 more)
 
 ### Community 29 - "OtaPublisherError"
-Cohesion: 0.03
-Nodes (89): Task 2: Dedup private reference checks внутри каждого барьера, bind(), ci_gates(), staging_inputs(), _stamp(), PublicStore, _fetch(), budget() (+81 more)
+Cohesion: 0.02
+Nodes (153): Task 2: Dedup private reference checks внутри каждого барьера, Task 3: Parallel immutable uploads и однократная запись catalog, _all_upload_blobs(), _blob_key(), _cmd_attach_signature(), _cmd_build_release(), _cmd_gc(), _cmd_promote() (+145 more)
 
-### Community 30 - "TalentTreeCanvas.kt"
-Cohesion: 0.06
-Nodes (10): animateCamera(), CanvasWindowFrame, centroidOf(), spanOf(), talentNodeContainerHalfSideDp(), talentNodeLayerExtent(), TalentTreeCanvas(), TalentTreeNode() (+2 more)
+### Community 30 - "SwipePhase"
+Cohesion: 0.50
+Nodes (4): SwipePhase, Dragging, Idle, Settling
 
-### Community 31 - "tooltips/render.py"
-Cohesion: 0.10
-Nodes (22): _nested_spells(), value_signature(), category_of(), _closing(), Color, Conditional, DescriptionVariable, Expression (+14 more)
-
-### Community 32 - ".start"
-Cohesion: 0.05
-Nodes (6): TalentBuildEditingState, TalentBuildEditResult, BuildOpeningTest, TalentBuildEditingStateTest, TalentRequirementsAuditTest, WarriorInteractiveAllocationTest
+### Community 31 - "test_render.py"
+Cohesion: 0.07
+Nodes (10): rank_text(), test_conditional_with_different_branches_never_picks_one(), test_conditional_with_identical_branches_needs_no_choice(), test_nested_tooltip_cycle_fails_closed(), test_nested_tooltip_depth_is_bounded(), test_radius(), test_rank_outside_the_entry_is_refused(), test_unknown_reference_letter_is_unknown_syntax() (+2 more)
 
 ### Community 33 - "telegram.py"
 Cohesion: 0.08
-Nodes (17): candidate_chats(), ChatCandidate, _iso(), main(), pick(), cmd_smoke(), _description(), _description_body() (+9 more)
+Nodes (18): candidate_chats(), ChatCandidate, _iso(), main(), pick(), cmd_smoke(), _description(), _description_body() (+10 more)
 
 ### Community 35 - "test_ota_prepare.py"
-Cohesion: 0.08
-Nodes (62): Action, BaseKind, Readiness, detection_outputs(), commit_on_main(), detect(), FakeRunner, gates() (+54 more)
+Cohesion: 0.07
+Nodes (65): Action, BaseKind, Readiness, detection_outputs(), commit_on_main(), detect(), FakeRunner, gates() (+57 more)
 
-### Community 36 - "Channel"
+### Community 36 - "verify.py"
 Cohesion: 0.02
-Nodes (157): fixture(), build_keyring(), check_signature(), key_spec(), KeyInputError, main(), public_key_of(), spki_der() (+149 more)
+Nodes (88): Task 4: Bounded public prefetch с прежней строгой проверкой, phase_publish(), keyring(), _check_active_manifest(), observe_production(), _BlobCache, _fetch(), budget() (+80 more)
 
 ### Community 37 - "OtaContract.kt"
-Cohesion: 0.12
-Nodes (8): SeenCatalog, VerifiedCatalog, OtaDocuments, OtaRejection, reject(), ReleaseVerifier, SnapshotChecker, sha256Ref()
+Cohesion: 0.10
+Nodes (17): CatalogRelease, EnvelopeSignature, FileRole, DATASET_MANIFEST, ICON_IMAGE, ICON_REGISTRY, LOCALIZATION, TALENT_DATA (+9 more)
 
-### Community 38 - "BuildShareCodeTest.kt"
-Cohesion: 0.09
-Nodes (3): installedAppVersion(), MainActivity, TalentForgeColors
+### Community 38 - "BuildLibraryWriteException"
+Cohesion: 0.11
+Nodes (4): DesktopBuildLibraryStorage, main(), BuildLibraryReadException, BuildLibraryWriteException
 
-### Community 39 - "notify_status"
-Cohesion: 0.08
-Nodes (20): notify_status(), observe_production(), SendResult, notify(), send(), test_blocked_candidate_does_not_turn_verified_due_renewal_into_failure(), notify(), send() (+12 more)
+### Community 39 - "SendResult"
+Cohesion: 0.13
+Nodes (15): SendResult, test_blocked_candidate_does_not_turn_verified_due_renewal_into_failure(), notify(), send(), send(), test_notification_reverifies_success_and_failure_delivery_retries(), notify(), send() (+7 more)
 
 ### Community 40 - "TalentInspectorRevealTracker"
 Cohesion: 0.13
@@ -721,31 +731,35 @@ Nodes (11): Presentation, TalentInspectorMeasurement, TalentInspectorRevealTrack
 
 ### Community 41 - "OtaFailure"
 Cohesion: 0.07
-Nodes (60): BlobHashMismatch, BlobSizeMismatch, BuildIdentityConflict, Cancelled, CatalogExpired, CatalogInconsistent, CatalogTooLarge, ChannelMismatch (+52 more)
+Nodes (61): BlobHashMismatch, BlobSizeMismatch, BuildIdentityConflict, Cancelled, CatalogExpired, CatalogInconsistent, CatalogTooLarge, ChannelMismatch (+53 more)
 
 ### Community 45 - "TooltipsLoadError"
 Cohesion: 0.14
 Nodes (20): AssetMissing, AssetUnreadable, BuildMismatch, ClassMismatch, DatasetRevisionMismatch, DuplicateEntry, EntryIdentityMismatch, Failed (+12 more)
 
-### Community 46 - "LocalCsvDb2Source"
-Cohesion: 0.05
-Nodes (41): SpellMisc, LocalCsvDb2Source, display_spell_id(), IconResolution, index_spell_misc(), resolve_document(), _resolve_entry(), unresolved() (+33 more)
+### Community 46 - "SourceError"
+Cohesion: 0.02
+Nodes (103): rows(), unique(), parse_table(), SpellMisc, _candidate(), evaluate_freshness(), report(), FreshnessReport (+95 more)
+
+### Community 47 - "ota_staging_verify.py"
+Cohesion: 0.10
+Nodes (19): checkout_state(), client_not_established(), _git(), _load_stand(), main(), not_executed(), _now(), _phase() (+11 more)
 
 ### Community 48 - "talentForgeColors"
 Cohesion: 0.09
-Nodes (29): ChevronButton(), CloseButton(), CompactActionCluster(), CompactRank(), HandleBar(), InspectorDetail(), InspectorHandle(), InspectorPinnedActions() (+21 more)
+Nodes (31): ChevronButton(), CloseButton(), color(), CompactActionCluster(), CompactRank(), HandleBar(), InspectorDetail(), InspectorHandle() (+23 more)
 
 ### Community 49 - "test_data_only_policy.py"
-Cohesion: 0.13
-Nodes (12): rebuild_candidate(), snapshots(), test_automatic_authorization_creates_only_an_immutable_tag(), repo(), test_automatic_policy_blocks_structural_changes(), test_automatic_policy_rejects_actual_mixed_code_and_data_commits(), test_data_patch_preserves_saved_allocation_decisions(), test_policy_never_approves_missing_images_hash_damage_or_warning_growth() (+4 more)
+Cohesion: 0.14
+Nodes (11): rebuild_candidate(), snapshots(), test_automatic_authorization_creates_only_an_immutable_tag(), repo(), test_automatic_policy_blocks_structural_changes(), test_automatic_policy_rejects_actual_mixed_code_and_data_commits(), test_data_patch_preserves_saved_allocation_decisions(), test_policy_never_approves_missing_images_hash_damage_or_warning_growth() (+3 more)
 
-### Community 50 - "TalentAllocationEngine"
-Cohesion: 0.10
-Nodes (8): run_step(), TalentAllocationEngine, AllocationDecision, BuildState, _exhausted(), golden_build(), test_build_state_is_canonical_and_immutable(), test_decision_orders_and_deduplicates_issues()
+### Community 50 - "test_ota_production_release.py"
+Cohesion: 0.19
+Nodes (19): _change(), owner(), Owner, test_a_catalog_written_by_another_publisher_while_attaching_is_ambiguous(), test_a_damaged_package_is_refused_before_anything_is_written(), test_a_foreign_signature_is_refused(), test_a_live_catalog_that_cannot_be_read_back_is_ambiguous(), flaky() (+11 more)
 
 ### Community 52 - "ios_ota_e2e.py"
-Cohesion: 0.04
-Nodes (41): Task 1: Bounded immutable execution с полным drain, active(), app(), app_env(), app_scenarios(), AppRun, _ca(), choose_runtime() (+33 more)
+Cohesion: 0.09
+Nodes (18): app(), app_env(), _ca(), fixture_test_key(), HarnessError, inside_git_checkout(), _leaf(), main() (+10 more)
 
 ### Community 53 - "OtaRemoteStagingCheck"
 Cohesion: 0.12
@@ -757,193 +771,189 @@ Nodes (58): advance_appgallery(), attach(), upload(), advance_rustore(), create(
 
 ### Community 55 - "HomeScreen.kt"
 Cohesion: 0.01
-Nodes (120): BuildRow(), BuildRowContent(), ImportBuildButton(), isCompactRow(), RowActionsButton(), rowMetaLine(), BuildLibraryFilters(), BuildLibraryOrderingControl() (+112 more)
+Nodes (129): Actions, AllBuildsScreen(), BuildRow(), BuildRowContent(), Hidden, ImportBuildButton(), isCompactRow(), ManagementOverlay (+121 more)
 
 ### Community 58 - "verify_ios_archive.py"
-Cohesion: 0.09
-Nodes (28): _as_utc(), Check, _codesign_fields(), evaluate(), _evaluate_app(), evaluate_ipa(), Evaluation, extract_ipa() (+20 more)
+Cohesion: 0.08
+Nodes (30): _as_utc(), Check, _codesign_fields(), contains_text(), evaluate(), _evaluate_app(), evaluate_ipa(), Evaluation (+22 more)
 
 ### Community 59 - "verify_release_apk.py"
 Cohesion: 0.07
 Nodes (34): add_certificate_role_checks(), Badging, build_report(), Check, debug_certificate_sha256(), elf_load_alignments(), elf_segments(), evaluate() (+26 more)
 
-### Community 60 - "orchestrate.py"
+### Community 60 - "parse_strict"
 Cohesion: 0.03
-Nodes (104): build(), release(), conditions(), _git(), main(), render_conditions(), verdict_of(), _all_upload_blobs() (+96 more)
+Nodes (96): fixture(), bind(), build(), release(), ci_gates(), conditions(), _git(), main() (+88 more)
 
 ### Community 61 - "TalentTabletSectionHeadersTest"
-Cohesion: 0.17
-Nodes (8): largestCluster(), Span, TalentTabletHeaderAnchor, talentTabletHeaderHeightDp(), talentTabletHeaderReserveDp(), TalentTabletHeaderSlot, talentTabletHeaderSlots(), TalentTabletSectionHeadersTest
+Cohesion: 0.16
+Nodes (8): largestCluster(), Span, TalentTabletHeaderAnchor, TalentTabletHeaderSlot, talentTabletHeaderSlots(), talentNodeContainerHalfSideDp(), talentNodeLayerExtent(), TalentTabletSectionHeadersTest
 
-### Community 62 - "TalentTooltipRank"
-Cohesion: 0.18
-Nodes (12): toDisplayRank(), Loaded, TalentTooltipEntry, TalentTooltipRank, TalentTooltipsDocument, TalentTooltipsProvenance, TooltipGap, TooltipGapClassification (+4 more)
+### Community 62 - "deliver"
+Cohesion: 0.12
+Nodes (13): load(), require_production(), validate(), commit(), deliver(), release_notes(), upload(), check_play_track() (+5 more)
 
 ### Community 63 - "LocalizationLoadError"
-Cohesion: 0.10
-Nodes (32): AssetMissing, AssetUnreadable, BuildMismatch, BundledTalentLocalizationRepository, ClassMismatch, ContentHashMismatch, DatasetRevisionMismatch, DecimalValue (+24 more)
+Cohesion: 0.09
+Nodes (35): TalentLocale, RU_RU, AssetMissing, AssetUnreadable, BuildMismatch, BundledTalentLocalizationRepository, ClassMismatch, ContentHashMismatch (+27 more)
 
-### Community 64 - "pathlib"
+### Community 64 - "json"
 Cohesion: 0.02
-Nodes (144): main(), extract_class(), extract_localization(), extract_tooltips(), main(), _write_table(), _cmd_check(), _cmd_fetch() (+136 more)
+Nodes (126): extract_class(), extract_localization(), extract_tooltips(), main(), _write_table(), fetch_tables(), bytes_files(), committed_files() (+118 more)
 
 ### Community 65 - "test_ota_propose.py"
 Cohesion: 0.10
-Nodes (46): save(), save(), Outcome, main(), test_the_workflow_never_turns_a_failed_preparation_green(), workflow_step_script(), advance_main(), bash() (+38 more)
+Nodes (45): save(), save(), Outcome, main(), workflow_step_script(), advance_main(), bash(), branch_tip() (+37 more)
 
 ### Community 66 - "ConformanceSuite.kt"
 Cohesion: 0.07
 Nodes (24): AllocationConformance, StepOutcome, ConformanceDatasetRef, ConformanceMutation, ConformanceMutationOp, ADD_PREREQUISITE, ADD_UNRESOLVED_CONDITION, SET_ENTRY_TYPE (+16 more)
 
-### Community 68 - "class_scenarios"
-Cohesion: 0.14
-Nodes (16): Scenario, Step, NodeAllocation, _ref(), NodeRef, Author, class_scenarios(), Fill (+8 more)
+### Community 67 - "SeamlessFavoritesUiTest"
+Cohesion: 0.15
+Nodes (3): ObservedStorage, SeamlessFavoritesUiTest, DatasetAssetSource
+
+### Community 68 - "ContentHash"
+Cohesion: 0.12
+Nodes (16): ClassTokenSerializer, ContentHash, ContentHashSerializer, GameIdSerializer, ManifestClassEntry, ManifestValidation, TalentIconAsset, TalentIconImageFormat (+8 more)
 
 ### Community 69 - "test_store_delivery.py"
-Cohesion: 0.07
-Nodes (64): android_ci_jobs(), asc_build(), asc_client(), ci_run(), decide(), decide_ios(), distribute(), FakeAsc (+56 more)
+Cohesion: 0.08
+Nodes (60): android_ci_jobs(), asc_build(), asc_client(), ci_run(), decide(), decide_ios(), distribute(), FakeAsc (+52 more)
 
 ### Community 70 - "composeApp/build.gradle.kts"
 Cohesion: 0.06
 Nodes (24): outputs, android, ios, mode, play, sha, AssemblePublishableApk, BundlePublishablePlay (+16 more)
 
-### Community 71 - "test_freshness_watch.py"
+### Community 71 - "FakeGitHub"
 Cohesion: 0.11
-Nodes (29): build(), document(), FakeGitHub, never_connect(), serving_fixture(), test_a_failure_while_writing_is_undelivered_too(), test_a_github_error_is_reported_as_undelivered(), test_a_missing_report_fails_the_run() (+21 more)
+Nodes (27): build(), FakeGitHub, never_connect(), produced(), serving_fixture(), test_a_failure_while_writing_is_undelivered_too(), test_a_github_error_is_reported_as_undelivered(), test_a_missing_report_fails_the_run() (+19 more)
 
 ### Community 72 - "OtaScenarioTest"
 Cohesion: 0.12
 Nodes (3): OtaScenarioTest, SpaceStore, signedCatalog()
 
 ### Community 73 - "OtaKeyring"
-Cohesion: 0.08
-Nodes (15): OtaTestRepo, IosOtaAdapterTest, Entry, InvalidKeyringException, KeyringProblem, BAD_KEY_ID, DUPLICATE_KEY_ID, NOT_A_P256_KEY (+7 more)
+Cohesion: 0.06
+Nodes (17): OtaPublisherInteropTest, StoreOrigin, OtaTestRepo, Entry, InvalidKeyringException, KeyringProblem, BAD_KEY_ID, DUPLICATE_KEY_ID (+9 more)
 
-### Community 74 - "StagingStand"
-Cohesion: 0.08
-Nodes (8): OtaHistoricalReplayTest, Replace, StagingStand, Stall, StandFault, StandOrigin, Status, Truncate
+### Community 74 - "StagedUpdate"
+Cohesion: 0.06
+Nodes (16): RoutingDatasetAssetSource, OtaHistoricalReplayTest, RecordedSession, Corruption, BLOB, MANIFEST, SIGNATURE, StagedUpdate (+8 more)
 
 ### Community 75 - "test_android_section_check.py"
 Cohesion: 0.15
 Nodes (11): load_section_check(), resource_values(), test_english_selectors(), test_exactly_two_language_sets(), test_hierarchy_filters_control_labels_of_its_own_language(), test_primary_locale_selects_the_matching_set(), test_russian_selectors(), test_selectors_mirror_the_apps_resources() (+3 more)
 
 ### Community 76 - "test_ios_simulator_smoke.py"
-Cohesion: 0.14
-Nodes (22): wait_once(), bash(), calls(), fake_env(), smoke(), sourced(), test_a_failed_check_is_retried_a_bounded_number_of_times(), test_a_failing_simctl_is_an_error_not_an_absent_app() (+14 more)
+Cohesion: 0.20
+Nodes (17): bash(), calls(), fake_env(), smoke(), sourced(), test_a_failed_check_is_retried_a_bounded_number_of_times(), test_a_failing_simctl_is_an_error_not_an_absent_app(), test_a_missing_app_is_final_and_never_retried_into_a_pass() (+9 more)
 
 ### Community 77 - "ShellLocalizationUiTest"
-Cohesion: 0.15
+Cohesion: 0.13
 Nodes (3): Build, ShellCopy, ShellLocalizationUiTest
-
-### Community 78 - "BuildImportFlowTest"
-Cohesion: 0.14
-Nodes (7): Confirming, Editing, ImportPhase, BuildImportFlowTest, TalentDatasetRepository, TalentDatasetRepository, BuildImportPreview
 
 ### Community 79 - "OtaIoException"
 Cohesion: 0.30
 Nodes (3): PlatformOtaFileStore, toByteArray(), OtaIoException
 
-### Community 80 - "TalentRenderer"
-Cohesion: 0.07
-Nodes (12): rank_text(), test_a_missing_referenced_spell_is_missing_data(), test_conditional_with_different_branches_never_picks_one(), test_conditional_with_identical_branches_needs_no_choice(), test_nested_tooltip_cycle_fails_closed(), test_nested_tooltip_depth_is_bounded(), test_no_rendered_segment_contains_template_markup(), test_radius() (+4 more)
+### Community 80 - "grammar.py"
+Cohesion: 0.11
+Nodes (18): _nested_spells(), value_signature(), category_of(), _closing(), Conditional, DescriptionVariable, Expression, _expression_ref() (+10 more)
 
-### Community 81 - "mobile_bundles.py"
-Cohesion: 0.10
-Nodes (19): bundled_builds_drift(), BundleKind, check(), check_kotlin_bundled_builds(), directory_drift(), drift(), _file_count(), kotlin_bundled_builds() (+11 more)
+### Community 81 - "argparse"
+Cohesion: 0.03
+Nodes (72): run_phase(), main(), positive_seconds(), run(), stop_group(), changes(), main(), report() (+64 more)
 
 ### Community 82 - "TalentTreeMotionUiTest"
 Cohesion: 0.19
 Nodes (3): talentSectionPageTag(), Session, TalentTreeMotionUiTest
 
-### Community 83 - "deliver"
-Cohesion: 0.12
-Nodes (13): load(), require_production(), validate(), commit(), deliver(), release_notes(), upload(), check_play_track() (+5 more)
-
-### Community 85 - "BuildFile"
-Cohesion: 0.05
-Nodes (26): BuildActionsOverlays(), BuildActionsPresenter, isMissingRecord(), MigrationDialogState, RenameTarget, SharedBuildCode, ShareFailureNotice, text() (+18 more)
-
-### Community 86 - "BuildState"
+### Community 83 - "test_owner_merge_authorization.py"
 Cohesion: 0.10
-Nodes (5): AllocationRules, TreeIndex, AllocationDecision, AllocationResult, BuildValidation
+Nodes (18): check(), merged(), test_closed_pr_ci_empty_associations_still_require_exact_original_and_final_heads(), test_real_owner_merge_of_exact_final_tree_authorizes_without_personal_evidence(), test_wrong_or_withdrawn_merge_never_authorizes(), setup(), test_epoch_is_real_merge_and_survives_code_fix(), test_missing_ready_event_is_unknown_not_ci_timestamp() (+10 more)
+
+### Community 85 - "TalentRenderer"
+Cohesion: 0.15
+Nodes (8): NamedVariable, _Context, _normalize(), _Output, _PluralState, TalentRenderer, test_a_missing_referenced_spell_is_missing_data(), test_no_rendered_segment_contains_template_markup()
 
 ### Community 87 - "Path"
 Cohesion: 0.21
 Nodes (14): elf(), fake_apk(), fake_build_tools(), run_cli(), test_cli_fails_on_a_different_certificate(), test_cli_fails_on_an_unverifiable_apk(), test_cli_missing_or_non_apk_file_is_an_error(), test_cli_needs_an_expected_fingerprint() (+6 more)
 
 ### Community 88 - "DatasetDownloadManager"
-Cohesion: 0.08
-Nodes (24): AttemptEnd, AttemptStart, Create, Delete, DeleteStaging, GarbageReason, ALREADY_INSTALLED, ATTEMPT_MISSING_OR_UNREADABLE (+16 more)
+Cohesion: 0.06
+Nodes (33): Abort, Acquired, Counters, DatasetDownloadManager, InstallReport, Origin, BUNDLE, INSTALLED (+25 more)
 
 ### Community 89 - "diff/engine.py"
-Cohesion: 0.10
-Nodes (28): DiffError, _dump(), _effect_changes(), _entries_changes(), _entry_changes(), _group_by_spell(), _index_nodes(), _node_changes() (+20 more)
+Cohesion: 0.08
+Nodes (31): DiffError, _dump(), _effect_changes(), _entries_changes(), _entry_changes(), _group_by_spell(), _index_nodes(), _node_changes() (+23 more)
 
 ### Community 90 - "env"
 Cohesion: 0.05
 Nodes (41): AAB, ANDROID_RELEASE_CERT_SHA256, ANDROID_RELEASE_KEY_ALIAS, ANDROID_RELEASE_KEYSTORE_BASE64, ANDROID_RELEASE_KEYSTORE_PASSWORD, ANDROID_UPLOAD_CERT_SHA256, ANDROID_UPLOAD_KEY_ALIAS, ANDROID_UPLOAD_KEYSTORE_BASE64 (+33 more)
 
 ### Community 91 - "TalentLocalizationDocument.kt"
-Cohesion: 0.06
-Nodes (38): LocalizationProvenance, LocalizationSourceTable, LocalizationTableLocale, EN_US, RU_RU, LocalizedDescription, LocalizedDescriptionSource, SPELL_DESCRIPTION (+30 more)
-
-### Community 92 - "TalentTreeViewportState"
-Cohesion: 0.06
-Nodes (15): TalentTreeLayoutClass, LANDSCAPE, PORTRAIT, TABLET, sidePanelWouldCover(), TalentTreeViewport, TalentTreeFitPolicy, SECTION (+7 more)
+Cohesion: 0.07
+Nodes (34): LocalizationProvenance, LocalizationSourceTable, LocalizationTableLocale, EN_US, RU_RU, LocalizedDescription, LocalizedDescriptionSource, SPELL_DESCRIPTION (+26 more)
 
 ### Community 94 - "verify_ios_project.py"
 Cohesion: 0.15
 Nodes (13): Check, _configurations(), _dict(), evaluate(), Evaluation, format_summary(), _info_checks(), _list() (+5 more)
 
 ### Community 95 - "BuildImportController"
-Cohesion: 0.12
-Nodes (11): BuildImportController, Checking, ClipboardEmpty, ClipboardUnavailable, EmptyInput, Imported, ImportProblem, InputTooLong (+3 more)
+Cohesion: 0.09
+Nodes (20): W2.01 — ссылки на билды TalentForge, Веб-предпросмотр, Критерии приёмки, Открытие в приложении, Ошибки и запасные сценарии, Пример, Формат ссылки, BuildImportController (+12 more)
 
 ### Community 97 - ".entry"
 Cohesion: 0.28
 Nodes (9): BuildLibrarySearchEntry, BuildLibraryGroup, BuildLibrarySortMode, CLASS, LAST_EDITED, NAME, groupBuildLibrary(), sortBuildLibrary() (+1 more)
 
-### Community 98 - "OtaContract.kt"
-Cohesion: 0.19
-Nodes (15): CatalogRelease, EnvelopeSignature, FileRole, DATASET_MANIFEST, ICON_IMAGE, ICON_REGISTRY, LOCALIZATION, TALENT_DATA (+7 more)
+### Community 98 - "TalentTreeViewportState"
+Cohesion: 0.08
+Nodes (17): sectionSwipeModel(), TalentSectionSwipeModel, EDGE_OVERSCROLL, FIT_SWIPE, TalentTreeLayoutClass, LANDSCAPE, PORTRAIT, TABLET (+9 more)
 
-### Community 100 - "watch/runner.py"
+### Community 100 - "GitHubIssues"
 Cohesion: 0.10
 Nodes (13): GitHubIssues, GitHubIssuesError, Issue, _issue(), _message(), _apply(), _default_run_url(), _latest() (+5 more)
 
 ### Community 101 - "IosOtaStagingE2ETest"
-Cohesion: 0.14
-Nodes (7): E2E, HostFiles, IosOtaStagingE2ETest, KillingStore, PhaseNote, RecordingAssetSource, SpaceLimitedStore
+Cohesion: 0.15
+Nodes (6): HostFiles, IosOtaStagingE2ETest, KillingStore, PhaseNote, RecordingAssetSource, SpaceLimitedStore
+
+### Community 102 - "ClassToken"
+Cohesion: 0.02
+Nodes (98): App(), AppEnvironment, ComposeResourceDatasetAssetSource, TalentDescriptionsLoader, TalentIconsLoader, TalentLocalizationLoader, BuildMigrationController, datasetId() (+90 more)
 
 ### Community 103 - "test_verify_appstore_screenshots.py"
 Cohesion: 0.20
 Nodes (37): add_duo(), chunk(), failed(), make_pack(), png(), production_capture_pack(), replace(), test_a_complete_pack_passes() (+29 more)
 
 ### Community 104 - "pytest"
-Cohesion: 0.05
-Nodes (68): CascFileError, CascFileErrorKind, DownloadError, HttpConfig, _ErrorPayload, _json_error(), _reject_error_payload(), WagoCascFileSource (+60 more)
+Cohesion: 0.06
+Nodes (41): CascFileError, CascFileErrorKind, _json_error(), _reject_error_payload(), WagoCascFileSource, test_unknown_file_and_unknown_build_are_typed(), test_missing_table_column_is_reported_with_table_name(), test_visuals_source_resume_keeps_verified_raw_files_and_fetches_only_missing() (+33 more)
 
 ### Community 105 - "TalentEditorText.kt"
 Cohesion: 0.05
 Nodes (5): MissingValuesNote, CHARACTER_DEPENDENT, NOT_IN_CLIENT_DATA, TalentNodeAccessibilityCopy, text()
 
 ### Community 107 - "Env"
-Cohesion: 0.12
-Nodes (34): env(), Env, read_file(), _git(), neg_env(), _pending(), _rewrite_pending(), test_a_failed_blob_upload_leaves_the_live_catalog_untouched() (+26 more)
+Cohesion: 0.08
+Nodes (38): main(), Publisher, fixture_manifest_sha256(), write_approval_record(), env(), Env, read_file(), _git() (+30 more)
 
 ### Community 108 - "BuildMigrationResult"
-Cohesion: 0.07
-Nodes (36): DatasetsUnavailable, Failed, Library, MigrationPreview, MigrationProblem, MigrationWrite, PendingSaveFailed, Preview (+28 more)
+Cohesion: 0.05
+Nodes (52): DatasetsUnavailable, Failed, Library, MigrationPreview, MigrationProblem, MigrationWrite, PendingSaveFailed, Preview (+44 more)
 
 ### Community 109 - "test_engine.py"
-Cohesion: 0.12
-Nodes (26): apply_mutations(), rehash(), node(), plan(), spend_all(), test_actions_on_an_invalid_state_are_refused(), test_all_failing_rules_are_reported_together(), test_basic_purchase_costs_one_point() (+18 more)
+Cohesion: 0.05
+Nodes (49): ConformanceSuite, load_suite(), load_suite_documents(), build_suite(), dataset_file(), load_documents(), build_70245_docs(), build_70338_docs() (+41 more)
 
 ### Community 110 - "test_telegram_notify.py"
-Cohesion: 0.09
-Nodes (34): SendStatus, test_interrupted_workflow_never_claims_no_write_and_preserves_existing_status(), client(), expected_outcome(), fact(), fail(), ok(), Scripted (+26 more)
+Cohesion: 0.16
+Nodes (19): SendStatus, client(), fail(), ok(), Scripted, test_429_beyond_the_budget_gives_up_instead_of_parking(), test_429_is_waited_within_the_budget_and_retried(), test_429_without_retry_after_fails() (+11 more)
 
-### Community 111 - "hashlib"
+### Community 111 - "verify_appstore_screenshots.py"
 Cohesion: 0.17
 Nodes (14): accepted_sizes(), Check, _check_file(), displays_sizes(), evaluate(), Evaluation, format_summary(), inspect_png() (+6 more)
 
@@ -953,14 +963,14 @@ Nodes (5): effectiveNodeTargetDp(), minimumNodeTargetDp(), nodeAtScreen(), Talen
 
 ### Community 113 - "TalentLocalizationRepositoryTest"
 Cohesion: 0.10
-Nodes (4): LocalizationCase, rankJson(), RepoDataAssets, TalentLocalizationRepositoryTest
+Nodes (5): TalentLocalization, LocalizationCase, rankJson(), RepoDataAssets, TalentLocalizationRepositoryTest
 
 ### Community 114 - "grid.py"
 Cohesion: 0.19
 Nodes (10): Axis, dominant_step(), fit_grid(), Grid, _mode(), test_nudged_column_does_not_collapse_grid(), test_nudged_first_row_does_not_shift_all_rows(), test_regular_grid() (+2 more)
 
 ### Community 115 - "test_mobile_bundles.py"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (14): drifted(), load_script(), mirror(), no_network(), snapshot(), test_a_drifted_runtime_bundled_build_list_fails_every_check(), test_committed_bundle_matches_canonical_without_network(), test_failed_preflight_for_a_missing_canonical_file_changes_nothing() (+6 more)
 
 ### Community 116 - "Path"
@@ -972,12 +982,12 @@ Cohesion: 0.07
 Nodes (30): Python data platform and KMP ownership boundaries, Read-only exact-dataset import preparation, Share UI snapshot ownership, talentforge-share.v1 canonical share codes, BuildSource → Db2Source → TraitDataSet → normalized dataset, Semantic build diff and diagnostic noise classification, Node-centric talent-data.v1 and dataset manifest, Daily dataset freshness watcher (+22 more)
 
 ### Community 121 - "TalentInspectorReadingUiTest"
-Cohesion: 0.19
-Nodes (5): compactScenarios(), InspectorScenario, unlockedScenario(), Session, TalentInspectorReadingUiTest
-
-### Community 122 - "E2EStand"
 Cohesion: 0.17
-Nodes (3): OtaKeySetting, E2ESettings, E2EStand
+Nodes (6): compactScenarios(), inspectorInputsOf(), InspectorScenario, unlockedScenario(), Session, TalentInspectorReadingUiTest
+
+### Community 122 - "IosOtaDevice"
+Cohesion: 0.04
+Nodes (28): AndroidOta, Disabled, DisabledReason, BAD_BASE_URL, BAD_KEYRING, KEY_NOT_FOR_CHANNEL, NO_KEYS, NOT_ENABLED (+20 more)
 
 ### Community 123 - "with"
 Cohesion: 0.06
@@ -987,29 +997,25 @@ Nodes (34): concurrency, cancel-in-progress, group, REPLAY_EXIT, jobs, replay, n
 Cohesion: 0.15
 Nodes (21): AssetMissing, AssetUnreadable, BuildMismatch, ClassMismatch, DatasetRevisionMismatch, DuplicateEntry, DuplicateIcon, EntryIdentityMismatch (+13 more)
 
-### Community 125 - "TalentInspectorDescription.kt"
-Cohesion: 0.30
-Nodes (15): bodyOf(), buildTalentInspectorDescription(), changedValueIndices(), DescriptionBody, DescriptionSpan, Missing, nextRankComparison(), NextRankText (+7 more)
+### Community 125 - "TalentTooltipRank"
+Cohesion: 0.12
+Nodes (22): bodyOf(), buildTalentInspectorDescription(), changedValueIndices(), DescriptionBody, DescriptionSpan, Missing, nextRankComparison(), NextRankText (+14 more)
 
-### Community 126 - "TalentTreeHeaderBar"
-Cohesion: 0.18
-Nodes (5): HistoryIconButton(), OverflowButton(), TalentTreeHeaderBar(), TalentTreeHistoryButtons(), TalentTreeHeaderLayoutUiTest
+### Community 127 - "struct"
+Cohesion: 0.15
+Nodes (17): _ascii(), _base32(), Build, decode(), _doc_codes(), encode(), _Reader, test_checksum_covers_the_prefix() (+9 more)
 
-### Community 127 - "test_build_share_code_spec.py"
-Cohesion: 0.19
-Nodes (15): _ascii(), _base32(), Build, decode(), _doc_codes(), encode(), _Reader, test_checksum_covers_the_prefix() (+7 more)
-
-### Community 128 - "TalentNode"
-Cohesion: 0.13
-Nodes (15): _entry_of(), _invalid_entry(), _unknown_node(), AllocationIssue, availability_issues(), can_purchase_next_rank(), edge_active(), edge_issues() (+7 more)
+### Community 128 - "talents.py"
+Cohesion: 0.02
+Nodes (114): _add_prerequisite(), _add_unresolved_condition(), apply_mutations(), DatasetRef, engine_for(), Expectation, expected_issue(), ExpectedIssue (+106 more)
 
 ### Community 129 - "ota_historical_replay.py"
-Cohesion: 0.09
-Nodes (24): CatalogRead, checkout_state(), _git(), guard_production(), _load_stand(), main(), _now(), _phase() (+16 more)
+Cohesion: 0.08
+Nodes (26): CatalogRead, Check, checkout_state(), _git(), guard_production(), _load_stand(), main(), _now() (+18 more)
 
-### Community 130 - "values.py"
-Cohesion: 0.09
-Nodes (15): _decimal_string(), DurationFormatError, DurationFormats, exact(), format_bare(), format_fixed(), round_fixed(), UnitFormat (+7 more)
+### Community 130 - "google_play_production.py"
+Cohesion: 0.14
+Nodes (12): AssetJournal, canonical(), digest(), journal_for(), notify(), observe(), preflight_alert_journal(), preflight_failure() (+4 more)
 
 ### Community 131 - "productState"
 Cohesion: 0.21
@@ -1019,45 +1025,37 @@ Nodes (3): productState(), Session, TalentTreeGesturesUiTest
 Cohesion: 0.07
 Nodes (26): AllocationIssue, AllocationIssueCode, DEPENDENT_NODE_WOULD_BREAK, DUPLICATE_ALLOCATION, ENTRY_NOT_SELECTED, INVALID_BUILD_STATE, INVALID_ENTRY, MAX_RANK_REACHED (+18 more)
 
-### Community 133 - "BundledRepositoryTest"
-Cohesion: 0.15
-Nodes (4): BundledRepositoryTest, DatasetAssetSource, DatasetAssetSource, DatasetAssetSource
-
 ### Community 134 - "test_ota_staging_stand.py"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (21): _catalog(), _get(), _keyring(), _NoRedirect, origin(), out(), report(), _stand() (+13 more)
 
-### Community 135 - "loadBaselineWarriorTreeState"
-Cohesion: 0.04
-Nodes (27): rankChipFontScale(), AllocationEngine, Dataset, Failed, loadBaselineWarriorTreeState(), loadWarriorTreeState(), TalentTreeUiFailure, UiModel (+19 more)
-
 ### Community 136 - "ShareCopy.kt"
-Cohesion: 0.07
-Nodes (14): ClassUnavailable, ClientBuildUnavailable, ClipboardEmpty, ClipboardUnavailable, Damaged, DatasetProblem, decodeMessageOf(), EmptyInput (+6 more)
+Cohesion: 0.06
+Nodes (16): ClassUnavailable, ClientBuildUnavailable, ClipboardEmpty, ClipboardUnavailable, Damaged, DatasetProblem, decodeMessageOf(), EmptyInput (+8 more)
 
 ### Community 137 - "test_ota_s3_production.py"
 Cohesion: 0.03
-Nodes (100): Task 3: Parallel immutable uploads и однократная запись catalog, main(), writer(), add_bytes(), incomplete(), record_failure(), ReleaseArtifact, check_credentials() (+92 more)
+Nodes (90): CatalogUpdate, resign_catalog(), add_bytes(), incomplete(), record_failure(), ReleaseArtifact, _classify(), refuse() (+82 more)
 
 ### Community 138 - "TalentEntry.kt"
-Cohesion: 0.07
-Nodes (31): CrossSectionFixture, containsRequiredPrerequisiteCycle(), duplicateCodes(), structuralErrorCodes(), Decimal, Integral, NumberValue, NumberValueSerializer (+23 more)
+Cohesion: 0.09
+Nodes (13): Decimal, Integral, NumberValue, NumberValueSerializer, PerRankStatus, INCOMPLETE, NONE, RESOLVED (+5 more)
 
-### Community 139 - "test_reproduction.py"
-Cohesion: 0.18
-Nodes (20): compare_visuals(), VisualsComparison, committed_files(), decoded(), encode(), registry_of(), test_a_changed_client_file_blocks_even_with_the_same_pixels(), test_a_changed_sidecar_blocks() (+12 more)
+### Community 139 - "AssetNotFoundException"
+Cohesion: 0.10
+Nodes (9): ReleaseAssetSource, AssetNotFoundException, AssetReadException, AssetSourceException, DatasetAssetSource, DatasetAssetSource, DatasetAssetSource, DatasetAssetSource (+1 more)
 
 ### Community 140 - "TalentInspectorAdaptiveUiTest"
 Cohesion: 0.22
 Nodes (3): scenarioOf(), Session, TalentInspectorAdaptiveUiTest
 
-### Community 141 - ".parseOrNull"
-Cohesion: 0.15
-Nodes (3): OtaConformanceReplayTest, Verdict, OtaFixtures
+### Community 141 - "CatalogVerifier"
+Cohesion: 0.09
+Nodes (7): IosOtaAdapterTest, CatalogVerifier, SeenCatalog, VerifiedCatalog, UtcInstant, OtaConformanceReplayTest, Verdict
 
-### Community 142 - "DatasetCache"
-Cohesion: 0.11
-Nodes (5): Absent, DatasetCache, StateRead, Unreadable, Valid
+### Community 142 - "OpenSourceNoticesTest"
+Cohesion: 0.15
+Nodes (8): LegalLinks, privacyPolicyLinkOf(), privacyPolicyUrlOf(), PublishedPrivacyPolicy, Android, Ios, NotPublished, OpenSourceNoticesTest
 
 ### Community 144 - "test_generate_oss_notices.py"
 Cohesion: 0.07
@@ -1067,44 +1065,40 @@ Nodes (35): ar(), committed(), component(), edit(), fat(), klib(), load_generato
 Cohesion: 0.08
 Nodes (28): 1.60.1.70009 Russian fallback reasons, 1.60.1.70009 authentic ruRU coverage, 1.60.1.70009 English rank-description coverage, 1.60.1.70009 explicit tooltip gaps, 1.60.1.70245 Russian fallback reasons, 1.60.1.70245 authentic ruRU coverage, 1.60.1.70245 English rank-description coverage, 1.60.1.70245 explicit tooltip gaps (+20 more)
 
-### Community 146 - "OtaUi.kt"
-Cohesion: 0.09
-Nodes (9): dataVersionOf(), DatasetLeaseHolder, diagnostic(), EditorDatasetAccess, EditorDatasetResolution, Ready, Slot, text() (+1 more)
+### Community 146 - "Failure"
+Cohesion: 0.23
+Nodes (4): SpellEffectValues, Ref, Failure, context()
 
 ### Community 147 - "with"
 Cohesion: 0.07
 Nodes (27): if, runs-on, steps, timeout-minutes, concurrency, cancel-in-progress, group, jobs (+19 more)
 
 ### Community 149 - ".fail"
-Cohesion: 0.08
-Nodes (25): Expect, COLON, COMMA_OR_END, DONE, NAME, NAME_OR_END, VALUE, VALUE_OR_END (+17 more)
-
-### Community 151 - "BuildImportBundledDatasetsTest"
-Cohesion: 0.21
-Nodes (3): BuildImportBundledDatasetsTest, DatasetAssetSource, Recording
+Cohesion: 0.19
+Nodes (7): Failure, Frame, JsonDuplicateNames, JsonScan, Lexer, Rejected, Valid
 
 ### Community 152 - "test_verify_release_apk.py"
-Cohesion: 0.11
-Nodes (33): apksigner_output(), evaluate(), failed(), keytool_form(), library(), test_16kb_aligned_64_bit_libraries_pass(), test_4kb_or_unreadable_or_misplaced_64_bit_libraries_fail(), test_a_2048_bit_key_fails_the_strategy() (+25 more)
+Cohesion: 0.09
+Nodes (37): elf_with_segments(), apksigner_output(), evaluate(), failed(), keytool_form(), library(), load_validator(), test_16kb_aligned_64_bit_libraries_pass() (+29 more)
 
 ### Community 153 - "TalentTreeUiModel"
-Cohesion: 0.17
-Nodes (20): boundsOf(), buildTreeUiModel(), DanglingEdgeReference, DuplicateNodeId, EmptyTree, Failed, InvalidLayout, MultipleTrees (+12 more)
+Cohesion: 0.18
+Nodes (19): boundsOf(), buildTreeUiModel(), DanglingEdgeReference, DuplicateNodeId, EmptyTree, Failed, InvalidLayout, MultipleTrees (+11 more)
 
 ### Community 154 - "OtaUpdateCoordinator"
-Cohesion: 0.15
-Nodes (6): Activated, CheckOutcome, Current, Failed, NeedsNewerApp, OtaUpdateCoordinator
+Cohesion: 0.16
+Nodes (7): Activated, CheckOutcome, Current, Failed, NeedsNewerApp, OtaStatus, OtaUpdateCoordinator
 
 ### Community 155 - "watch"
 Cohesion: 0.06
 Nodes (39): concurrency, cancel-in-progress, group, GH_TOKEN, GITHUB_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, if (+31 more)
 
-### Community 157 - "clickLabelled"
-Cohesion: 0.29
-Nodes (13): clickLabelled(), aGroupListsItsLicencesAndOpensEachLicenceText(), aSharedLicenceTextIsShownOnceAndNamesEveryComponentItAppliesTo(), assertNoModuleCoordinates(), englishListShowsOneRowPerGroupWithoutModuleCoordinates(), licenses(), onScreen(), open() (+5 more)
+### Community 157 - "OtaUiTest.kt"
+Cohesion: 0.05
+Nodes (13): AboutToggle(), AppVersion, BackupStatement, AndroidBackupDisabled, IosDeviceBackup, AboutScreen(), AppIdentity(), LicensesLink() (+5 more)
 
 ### Community 158 - "BuildCodeSharing.android.kt"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (4): platformPrefersReducedMotion(), AndroidBuildCodeSharing, findActivity(), rememberPlatformBuildCodeSharing()
 
 ### Community 159 - "store_delivery.py"
@@ -1112,75 +1106,83 @@ Cohesion: 0.05
 Nodes (53): main(), prepare(), _android_ci_passed(), android_version(), api_error(), AppStoreConnect, _asc(), asc_check() (+45 more)
 
 ### Community 160 - "generate_oss_notices.py"
-Cohesion: 0.07
-Nodes (27): archive_members(), arm64_slice(), build_notices(), check(), Component, component_of(), declared_licenses(), differences() (+19 more)
+Cohesion: 0.11
+Nodes (20): build_notices(), check(), Component, component_of(), declared_licenses(), _download(), embedded_notice_licenses(), LicenseText (+12 more)
 
 ### Community 163 - "prepareBuildImport"
 Cohesion: 0.30
 Nodes (5): BuildImportPreparation, prepareBuildImport(), Ready, BuildImportTest, RecordingDatasets
 
 ### Community 164 - "test_verify_play_bundle.py"
-Cohesion: 0.20
-Nodes (22): evaluate(), failed(), libraries(), load_validator(), manifest_with(), signature(), test_32_bit_without_64_bit_fails(), test_4kb_aligned_64_bit_library_fails() (+14 more)
+Cohesion: 0.13
+Nodes (34): evaluate(), failed(), fake_bundle(), fake_tools(), keytool_form(), libraries(), load_validator(), manifest_with() (+26 more)
 
 ### Community 165 - "test_verify_ios_project.py"
-Cohesion: 0.19
+Cohesion: 0.20
 Nodes (18): edit_info(), edit_pbxproj(), failed(), load_validator(), project(), test_another_bundle_id_fails(), test_cli_writes_a_report_and_exits_by_result(), test_committed_signing_settings_fail() (+10 more)
 
 ### Community 166 - "env"
 Cohesion: 0.06
 Nodes (31): ARTIFACT, ARTIFACT_NAME, DETECT_ACTION, DETECT_EXIT, DETECT_KEY, DOWNLOAD_OUTCOME, GH_TOKEN, GITHUB_TOKEN (+23 more)
 
-### Community 167 - "TalentTreeUiState"
+### Community 167 - "TalentTabletSectionHeadersUiTest"
 Cohesion: 0.25
 Nodes (7): talentTabletSectionHeaderTag(), Loading, TalentTreeUiState, withSectionPoints(), Case, TalentTabletSectionHeadersUiTest, Window
 
-### Community 169 - "InspectorText"
+### Community 168 - ".decode"
 Cohesion: 0.09
-Nodes (37): ActionNotAvailable, Available, Blocked, InProgress, InspectorText, Maxed, MaxRankReached, NeededBy (+29 more)
+Nodes (11): ContractKind, ALLOCATION_BUILD, ALLOCATION_CONFORMANCE, DATASET_MANIFEST, TALENT_DATA, TALENT_ICONS, TALENT_LOCALIZATION, TALENT_TOOLTIPS (+3 more)
+
+### Community 169 - "InspectorText"
+Cohesion: 0.13
+Nodes (22): ActionNotAvailable, Available, Blocked, InProgress, InspectorText, Maxed, MaxRankReached, NeededBy (+14 more)
 
 ### Community 170 - "OtaFetcherTransportTest"
-Cohesion: 0.09
-Nodes (9): BrokenTls, Certificate, Counting, OtaFetcherTransportTest, ResettingOrigin, SilentOrigin, TlsOrigin, pinnedTrustSocketFactory() (+1 more)
+Cohesion: 0.19
+Nodes (6): Certificate, Counting, OtaFetcherTransportTest, ResettingOrigin, SilentOrigin, TlsOrigin
 
 ### Community 171 - "test_verify_appstore_metadata.py"
 Cohesion: 0.19
 Nodes (25): failed(), load_validator(), pack(), test_a_missing_field_fails(), test_an_ota_off_claim_fails(), test_categories(), test_character_limits(), test_cli_writes_a_report_and_exits_by_result() (+17 more)
 
-### Community 172 - "OtaConfig"
-Cohesion: 0.13
-Nodes (14): Disabled, DisabledReason, BAD_BASE_URL, BAD_KEYRING, KEY_NOT_FOR_CHANNEL, NO_KEYS, NOT_ENABLED, PRODUCTION_NEEDS_BACKUP_KEY (+6 more)
+### Community 172 - "AndroidBuildLibraryStorage"
+Cohesion: 0.19
+Nodes (4): AndroidBuildMigrationTest, SharedPreferences, Editor, AndroidBuildLibraryStorage
 
 ### Community 173 - "with"
 Cohesion: 0.15
 Nodes (28): steps, steps, steps, steps, steps, steps, steps, steps (+20 more)
 
 ### Community 174 - "test_ota_release_package.py"
-Cohesion: 0.06
-Nodes (56): api_run(), build_package(), filled_record(), load_script(), staging_evidence(), write_staging_artifact(), _change(), counted_puts() (+48 more)
+Cohesion: 0.08
+Nodes (35): api_run(), build_package(), filled_record(), staging_evidence(), write_staging_artifact(), _bind(), _build(), built() (+27 more)
 
 ### Community 176 - "OtaPerformanceBenchmark"
 Cohesion: 0.14
 Nodes (8): Case, COLD, RESUME, WARM, OtaPerformanceBenchmark, Profile, Run, ThrottledOrigin
 
 ### Community 177 - "RecordingBuildCodeSharing"
-Cohesion: 0.08
-Nodes (22): Cancelled, ClipboardRead, ClipboardWrite, Completed, Copied, CopiedToClipboard, Empty, Failed (+14 more)
+Cohesion: 0.10
+Nodes (18): Cancelled, ClipboardRead, ClipboardWrite, Completed, Copied, CopiedToClipboard, Empty, Failed (+10 more)
 
 ### Community 178 - "load_dedup"
-Cohesion: 0.13
-Nodes (25): CandidateDedup, load_dedup(), save_dedup(), _candidate_run(), cli_env(), FakeTelegram, freshness_args(), git() (+17 more)
+Cohesion: 0.08
+Nodes (41): CandidateDedup, load_dedup(), save_dedup(), _candidate_run(), cli_env(), expected_outcome(), FakeTelegram, freshness_args() (+33 more)
+
+### Community 179 - "AppLanguage.android.kt"
+Cohesion: 0.21
+Nodes (4): devicePrimaryLanguageTag(), platformPrimaryLanguageTag(), primaryLanguageTagOf(), platformPrimaryLanguageTag()
 
 ### Community 180 - "verify_play_bundle.py"
-Cohesion: 0.09
-Nodes (27): _attribute_value(), build_report(), BundleManifest, BundleSignature, evaluate(), _flag(), _int_or_none(), _load_apk_checks() (+19 more)
+Cohesion: 0.10
+Nodes (26): _attribute_value(), build_report(), BundleManifest, BundleSignature, evaluate(), _flag(), _int_or_none(), main() (+18 more)
 
 ### Community 181 - "buildTalentTreePresentation"
-Cohesion: 0.16
-Nodes (5): talentNodeFacts(), buildTalentTreePresentation(), syntheticDocument(), syntheticNode(), TalentNodePresentationTest
+Cohesion: 0.11
+Nodes (17): NeededFor, RequiresPrerequisite, TalentName, buildTalentInspectorContent(), prerequisiteLineOf(), ShowAction, talentNodeFacts(), TalentPrerequisiteProgress (+9 more)
 
 ### Community 182 - ".check"
-Cohesion: 0.10
+Cohesion: 0.13
 Nodes (8): Arm, CONTROL, RETRY, Check, CountingTls, OtaRetryRemoteMeasurement, Recording, Try
 
 ### Community 185 - "verify_appstore_metadata.py"
@@ -1192,44 +1194,44 @@ Cohesion: 0.20
 Nodes (20): FreshnessDocument, _append(), _body(), _build_number(), CheckSnapshot, _close_comment(), _fact(), _facts_table() (+12 more)
 
 ### Community 188 - "DatasetActivationManager"
-Cohesion: 0.09
-Nodes (8): DatasetActivationManager, IntactRelease, RecoveryReport, Lease, LeasedSnapshot, SnapshotLeases, Table, RetentionPlan
+Cohesion: 0.05
+Nodes (23): BundleInventory, DatasetActivationManager, IntactRelease, RecoveryReport, Available, DatasetResolution, DatasetUnavailableReason, DownloadFailed (+15 more)
 
-### Community 189 - "test_automation_ci_validation.py"
-Cohesion: 0.17
-Nodes (18): Task 9: Metadata-only CI с доказанным full baseline, baseline(), pages(), classify(), commit(), test_ci_workflow_retains_full_checks_and_strict_selected_branch_aggregator(), test_invalid_metadata_is_ci_failure_without_green_full_fallback(), test_metadata_last_commit_cannot_hide_code_since_full_baseline() (+10 more)
-
-### Community 190 - "_Context"
+### Community 189 - "TalentTreeCanvas"
 Cohesion: 0.16
-Nodes (7): TooltipGap, _Context, _normalize(), _Output, _PluralState, _rank(), RenderedRank
+Nodes (7): TalentNodeIcons, animateCamera(), CanvasWindowFrame, TalentTreeCanvas(), TalentTreeNode(), TalentTreeNodeLayer(), TalentShowGuide
+
+### Community 190 - "ios_privacy_pages.py"
+Cohesion: 0.11
+Nodes (8): format_date(), has_early_utf8_meta(), http_fetch(), main(), MetaCharsetParser, render(), ToolError, verify_live()
 
 ### Community 192 - ".decodeTalentDataDocument"
 Cohesion: 0.15
 Nodes (3): ContractParsingSmokeTest, AllocationConformanceReplayTest, ConformanceContractTest
 
 ### Community 193 - "TalentTreeGestureRulesTest"
-Cohesion: 0.07
-Nodes (25): talentSectionHeldPosition(), sectionSwipeModel(), talentTreeGestures(), EditorBackStep, CLEAR_SELECTION, CLOSE_BUILD_ACTIONS, COLLAPSE_INSPECTOR, NAVIGATE (+17 more)
+Cohesion: 0.09
+Nodes (17): talentSectionHeldPosition(), centroidOf(), spanOf(), talentTreeGestures(), neighbourSection(), sectionSwipeDirectionOf(), TalentInspectorSwipe, DOWN (+9 more)
 
 ### Community 194 - "TalentClassTextTest"
 Cohesion: 0.19
 Nodes (4): resolveClassTalentText(), TalentClassText, TalentEntryText, TalentClassTextTest
 
-### Community 195 - "RequestState"
-Cohesion: 0.02
-Nodes (132): Task 12: Общая проверка и reviewable delivery change, Task 5: Scoped outcome, точный failure stage и безопасная диагностика, Counter, _empty(), OperationStatus, _Run, StatusDocument, delivery_state() (+124 more)
+### Community 195 - "sha256_ref"
+Cohesion: 0.01
+Nodes (200): Task 10: Workflow routing для event, watchdog и daily renewal, Task 5: Scoped outcome, точный failure stage и безопасная диагностика, Task 8: Read-only probe и ограниченный recovery backoff, Signer, Dependencies, _emit(), _empty(), _git_authentication() (+192 more)
 
-### Community 196 - "hashlib"
+### Community 196 - "visuals/pipeline.py"
 Cohesion: 0.03
-Nodes (96): test_key(), _casc(), _cmd_check(), _cmd_fetch(), _cmd_normalize(), _cmd_report(), _db2(), _print_report() (+88 more)
+Nodes (112): expected_content_hash(), IconAsset, IconsProvenance, _Model, sha256_of(), TalentIconRegistry, TalentVisualsDocument, CascFileSource (+104 more)
 
 ### Community 197 - "notify/state.py"
-Cohesion: 0.07
-Nodes (49): BuildDetected, CandidatePrepared, ProductionUpdated, StageFailed, ProductionObservation, acknowledge_candidates(), _add(), _candidate() (+41 more)
+Cohesion: 0.10
+Nodes (30): BuildDetected, ProductionUpdated, StageFailed, ProductionObservation, _add(), decide_freshness(), decide_production(), _drop() (+22 more)
 
-### Community 198 - "Failure"
-Cohesion: 0.19
-Nodes (5): SpellEffectValues, Ref, Failure, TalentRenderer, context()
+### Community 198 - "app_scenarios"
+Cohesion: 0.16
+Nodes (7): active(), app_scenarios(), AppRun, inet_sockets(), pick_device(), run_command(), Simulator
 
 ### Community 199 - "Final OTA Android policy owner rollout"
 Cohesion: 0.11
@@ -1247,57 +1249,57 @@ Nodes (11): FakeClient, run_setup(), setup(), test_a_bad_selection_is_rejected_w
 Cohesion: 0.15
 Nodes (11): Data coverage, Evidence and findings, M6.UX.3 - Talent requirements clarity, Screenshot evidence, Validation, W1.02 · Аудит первого билда, Дефекты, Маршрут и результаты (+3 more)
 
-### Community 207 - "GameId"
-Cohesion: 0.01
-Nodes (79): AndroidOta, TalentNodeDescriptionsLoad, createClassDraft(), Created, DraftCreation, BundleInventory, InstallProgress, fetchRetrying() (+71 more)
+### Community 206 - "TalentTreeSectionCameras"
+Cohesion: 0.16
+Nodes (3): rememberTalentTreeSectionCameras(), TalentTreeSectionCameras, TalentTreeM5UxScreenshotTest
+
+### Community 207 - "ClassToken"
+Cohesion: 0.02
+Nodes (49): TalentNodeDescriptionsLoad, TalentNodeIconsLoad, InstallProgress, fetchRetrying(), DatasetAcquisition, Downloading, Unavailable, TalentRequirementsPlatformTest (+41 more)
 
 ### Community 210 - "ProductDatasetContractTest"
 Cohesion: 0.20
 Nodes (3): ProductDatasetContractTest, DatasetAssetSource, DatasetAssetSource
 
 ### Community 211 - "buildTalentTreeUiModel"
-Cohesion: 0.13
-Nodes (8): buildTalentTreeUiModel(), TalentTreeUiModelTest, PointBudget, Provenance, TalentLayout, TalentSection, TalentTree, VisualOnlyEdge
+Cohesion: 0.18
+Nodes (3): buildTalentTreeUiModel(), nodeMonogram(), TalentTreeUiModelTest
 
-### Community 212 - ".parseOrNull"
-Cohesion: 0.14
-Nodes (12): Available, DatasetResolution, DatasetUnavailableReason, DownloadFailed, HistoricalDatasetResolver, InsufficientStorage, NeedsNewerApp, NotPublished (+4 more)
+### Community 212 - "confirm_candidate_event"
+Cohesion: 0.15
+Nodes (16): CandidatePrepared, acknowledge_candidates(), _candidate(), confirm_candidate_event(), initial_candidate(), _pending_event(), PendingCandidate, candidate() (+8 more)
 
 ### Community 213 - ".document"
-Cohesion: 0.09
-Nodes (13): BundledTalentIconSource, decodeBundledIcon(), Failed, Loaded, TalentIconFailure, ASSET_MISSING, ASSET_UNREADABLE, UNDECODABLE (+5 more)
+Cohesion: 0.24
+Nodes (3): BundledTalentIconSource, RecordingAssets, TalentIconAssetsTest
 
 ### Community 214 - "contents"
 Cohesion: 0.23
 Nodes (14): probe, permissions, permissions, actions, contents, pull-requests, permissions, if (+6 more)
 
-### Community 217 - "android_section_check.py"
-Cohesion: 0.16
-Nodes (11): adb_path(), build_apk(), dataset_sections(), DeviceError, GestureError, language_of(), main(), pick_serial() (+3 more)
-
-### Community 218 - "tooltip_template_inventory.py"
-Cohesion: 0.22
-Nodes (12): build_inventory(), _classify_ref(), _closing(), _form(), _identity(), load_entries(), main(), render_json() (+4 more)
+### Community 218 - "AppLanguage.kt"
+Cohesion: 0.09
+Nodes (9): appLanguageOf(), platformPrimaryLanguageTag(), resourceAppLanguage(), Names, talentSectionDisplayLabel(), TalentSpecializationNames, talentSectionTabs(), AdaptiveSpecializationTabsUiTest (+1 more)
 
 ### Community 219 - "TooltipTokenCategory"
-Cohesion: 0.09
-Nodes (22): TooltipTokenCategory, ARITHMETIC, COLOR, CONDITIONAL, CROSS_SPELL_DURATION, CROSS_SPELL_EFFECT_VALUE, CROSS_SPELL_PERIOD, CROSS_SPELL_PROC (+14 more)
+Cohesion: 0.07
+Nodes (40): toDisplayRank(), TalentTooltipEntry, TalentTooltipsDocument, TalentTooltipsProvenance, TooltipGap, TooltipGapClassification, CONTEXT_DEPENDENT, MISSING_DATA (+32 more)
 
 ### Community 220 - "android_artifacts.py"
-Cohesion: 0.12
-Nodes (12): elf_with_segments(), proto_attribute(), proto_bundle_config(), proto_element(), proto_field(), proto_manifest(), _varint(), test_bundle_config_alignments() (+4 more)
+Cohesion: 0.16
+Nodes (9): proto_attribute(), proto_bundle_config(), proto_element(), proto_field(), proto_manifest(), _varint(), test_bundle_config_alignments(), test_debuggable_and_test_only_flags() (+1 more)
 
 ### Community 221 - "Verdict"
-Cohesion: 0.12
-Nodes (14): Check, overall(), combine(), junit_results(), Scenario, scenario_verdicts(), Verdict, Check (+6 more)
+Cohesion: 0.14
+Nodes (12): combine(), junit_results(), Scenario, scenario_verdicts(), Verdict, Check, client_scenario_verdicts(), exit_code() (+4 more)
 
 ### Community 222 - "gitstate.py"
 Cohesion: 0.26
 Nodes (8): _commit(), download(), _git(), GitStateError, _ok(), _reapply_on_fetched_tip(), upload(), git_auth()
 
-### Community 223 - "json"
-Cohesion: 0.05
-Nodes (50): read_coverage_report(), check_visuals_document(), read_visuals_document(), bundled_builds(), canonical(), generate(), test_every_bundled_overlay_is_a_vector_and_carries_its_python_hash(), test_the_committed_vectors_are_what_python_computes() (+42 more)
+### Community 223 - "tooltip_template_inventory.py"
+Cohesion: 0.22
+Nodes (12): build_inventory(), _classify_ref(), _closing(), _form(), _identity(), load_entries(), main(), render_json() (+4 more)
 
 ### Community 224 - "mobile/composeApp: application and UI host"
 Cohesion: 0.23
@@ -1311,9 +1313,13 @@ Nodes (19): description, CONFIGURED, TOOLING, inputs, tooling, name, runs, steps
 Cohesion: 0.08
 Nodes (25): default, description, options, required, type, default, description, required (+17 more)
 
+### Community 228 - "test_verification_retry_uses_elapsed_time_for_catalog_expiry"
+Cohesion: 0.13
+Nodes (16): test_verification_retry_uses_elapsed_time_for_catalog_expiry(), handler(), no_real_retry_delays(), respond(), test_nontransient_http_answers_are_not_retried(), handler(), test_partial_response_is_discarded_before_read_retry(), handler() (+8 more)
+
 ### Community 229 - "notify/cli.py"
-Cohesion: 0.10
-Nodes (19): cmd_candidate(), cmd_freshness(), cmd_production(), cmd_production_status(), _deliver(), main(), _now(), _parser() (+11 more)
+Cohesion: 0.07
+Nodes (28): notify_status(), cmd_candidate(), cmd_freshness(), cmd_production(), cmd_production_status(), _deliver(), main(), _now() (+20 more)
 
 ### Community 230 - "test_ota_staging_verify.py"
 Cohesion: 0.08
@@ -1325,15 +1331,15 @@ Nodes (24): AUTOMATIC, CI_ATTEMPT, CI_RUN_ID, EVENT, EXECUTE, EXIT_CODE, FAILED,
 
 ### Community 234 - "TalentSectionPaging.kt"
 Cohesion: 0.07
-Nodes (14): TalentResetNotice, TalentResetSnackbar(), TalentMotionMetrics, talentSectionComposedPages(), talentSectionNextWarmPage(), TalentSectionPager, talentSectionPageX(), talentSectionPositionVelocity() (+6 more)
+Nodes (16): NeutralSheetAction(), TalentBuildActionsSheet(), TalentResetNotice, TalentResetSnackbar(), TalentMotionMetrics, talentSectionComposedPages(), talentSectionNextWarmPage(), TalentSectionPager (+8 more)
 
-### Community 235 - "localization/source.py"
-Cohesion: 0.10
-Nodes (32): _by_id(), LocalizationSourceError, LocalizationSourceErrorKind, _text_columns(), verify_localized_table(), test_an_unsupported_locale_value_silently_returns_english(), at_repo_root(), build() (+24 more)
+### Community 235 - "test_automation_ci_validation.py"
+Cohesion: 0.19
+Nodes (17): Task 9: Metadata-only CI с доказанным full baseline, baseline(), pages(), classify(), commit(), test_invalid_metadata_is_ci_failure_without_green_full_fallback(), test_metadata_last_commit_cannot_hide_code_since_full_baseline(), test_metadata_requires_real_full_validation_ancestor() (+9 more)
 
-### Community 236 - "argparse"
-Cohesion: 0.07
-Nodes (34): main(), positive_seconds(), run(), stop_group(), changes(), main(), report(), fault_bad_signature() (+26 more)
+### Community 236 - "workflow_jobs"
+Cohesion: 0.18
+Nodes (16): test_ci_workflow_retains_full_checks_and_strict_selected_branch_aggregator(), test_production_job_topology_serializes_preflights_and_independent_renewal(), test_production_secrets_artifacts_and_trusted_checkout_boundaries(), workflow_jobs(), test_failed_consumer_rerun_uses_retained_producer_artifact_identity(), test_queue_preserves_daily_pending_when_watchdog_arrives(), test_daily_renewal_survives_candidate_failure_and_empty_watchdog_stays_light(), condition() (+8 more)
 
 ### Community 238 - "with"
 Cohesion: 0.19
@@ -1343,9 +1349,9 @@ Nodes (25): steps, steps, steps, steps, steps, steps, steps, continue-on-error (
 Cohesion: 0.10
 Nodes (20): description, type, description, type, default, description, type, ci_attempt (+12 more)
 
-### Community 240 - "_production"
-Cohesion: 0.18
-Nodes (9): _production(), handler(), test_a_cdn_failure_around_the_replay_is_blocked_with_its_report(), test_a_read_production_catalog_keeps_its_body(), test_an_unreadable_production_catalog_is_recorded_not_raised(), test_g2_passes_only_when_both_reads_agree(), test_the_entrypoint_refuses_an_output_inside_git_or_not_empty(), test_the_offline_phases_end_to_end() (+1 more)
+### Community 240 - "test_ota_historical_replay.py"
+Cohesion: 0.12
+Nodes (13): _production(), handler(), test_a_cdn_failure_around_the_replay_is_blocked_with_its_report(), test_a_read_production_catalog_keeps_its_body(), test_an_unreadable_production_catalog_is_recorded_not_raised(), test_g2_passes_only_when_both_reads_agree(), test_historical_source_can_resume_past_eight_quota_windows(), run() (+5 more)
 
 ### Community 241 - "test_ota_production_keys.py"
 Cohesion: 0.19
@@ -1359,15 +1365,15 @@ Nodes (9): environment, if, name, needs, outputs, runs-on, timeout-minutes, andr
 Cohesion: 0.27
 Nodes (11): device(), listing(), load_harness(), runtime(), test_a_requested_device_no_runtime_supports_is_never_replaced(), test_an_unavailable_runtime_is_never_chosen(), test_both_runtimes_support_the_device_and_the_newest_wins(), test_no_ios_runtime_at_all_is_diagnosed() (+3 more)
 
-### Community 244 - "types"
-Cohesion: 0.14
+### Community 244 - "test_ios_privacy_pages.py"
+Cohesion: 0.15
 Nodes (12): load_tool(), serving(), test_a_page_published_with_another_date_does_not_pass(), test_an_unreachable_site_fails(), test_cli(), test_matching_bytes_still_require_a_real_early_utf8_declaration(), test_matching_bytes_with_a_meta_declaration_must_still_be_valid_utf8(), test_render_requires_exactly_the_one_placeholder() (+4 more)
 
 ### Community 245 - "BuildImportUiTest"
 Cohesion: 0.11
 Nodes (18): About, AllBuilds, AppDestination, decodeDestinations(), Editor, EditorOrigin, CreatedNew, FromAllBuilds (+10 more)
 
-### Community 246 - ".decodeConformanceSuite"
+### Community 246 - "Test"
 Cohesion: 0.26
 Nodes (5): conformanceWithout(), documentWithout(), removePath(), RequiredFieldSemanticsTest, withoutPath()
 
@@ -1391,37 +1397,37 @@ Nodes (17): default, description, required, type, default, description, required
 Cohesion: 0.20
 Nodes (10): inspect_only, default, description, required, type, on, schedule, workflow_dispatch (+2 more)
 
-### Community 255 - "printcert_output"
-Cohesion: 0.23
-Nodes (12): fake_bundle(), fake_tools(), keytool_form(), printcert_output(), run_cli(), test_cli_fails_a_bundle_signed_with_the_app_signing_key(), test_cli_needs_both_fingerprints(), test_cli_pass_writes_a_report_without_secrets() (+4 more)
+### Community 255 - "run_bounded"
+Cohesion: 0.15
+Nodes (8): Task 1: Bounded immutable execution с полным drain, run_bounded(), test_bounded_order_and_overlap(), worker(), test_failure_stops_submission_and_drains_started_worker(), test_input_failure_also_drains_workers(), test_invalid_limit_does_not_consume_input(), test_serial_equivalence()
+
+### Community 256 - "OpenSourceNotices.kt"
+Cohesion: 0.25
+Nodes (15): licenseNames(), asArray(), asObject(), Linked, loadOpenSourceNotices(), NoticeComponent, NoticeGroup, NoticeLicense (+7 more)
 
 ### Community 258 - "GitHub production publication: validation, 2026-11-01"
 Cohesion: 0.15
 Nodes (12): Behavioral RED → GREEN, Behavioral RED → GREEN, Consolidated final-review correction, Definitive follow-up checks, Final review boundary, GitHub production publication: validation, 2026-11-01, Post-PUT journal outage, PR #105 follow-up: journal loss after PUT and request-independent renewal (+4 more)
 
-### Community 260 - "ContentHash"
-Cohesion: 0.12
-Nodes (16): ClassTokenSerializer, ContentHash, ContentHashSerializer, GameIdSerializer, ManifestClassEntry, ManifestValidation, TalentIconAsset, TalentIconImageFormat (+8 more)
-
 ### Community 262 - "android-build"
 Cohesion: 0.12
 Nodes (17): env, environment, if, name, needs, outputs, permissions, runs-on (+9 more)
 
-### Community 265 - "test_real_structures.py"
-Cohesion: 0.18
-Nodes (7): fill_section(), test_druid_required_edge(), test_hunter_cycle_cannot_support_itself(), test_hunter_cycle_is_not_a_deadlock(), test_hunter_cycle_is_the_real_data(), test_misplaced_duplicate_nodes_follow_the_same_rules(), test_rogue_venom_fails_closed_on_unresolved_condition()
+### Community 264 - ".of"
+Cohesion: 0.17
+Nodes (3): BuildStateTest, BuildStateImmutabilityJvmTest, RealForeverAllocationTest
 
-### Community 267 - "LocalBuildRepository"
+### Community 265 - "android_section_check.py"
+Cohesion: 0.20
+Nodes (10): adb_path(), build_apk(), dataset_sections(), DeviceError, GestureError, language_of(), main(), pick_serial() (+2 more)
+
+### Community 267 - "TalentTreeBuildScreen.kt"
 Cohesion: 0.02
-Nodes (77): AndroidBuildLibraryStorage, platformBuildClock(), App(), AppEnvironment, TalentLocalizationLoader, Actions, AllBuildsScreen(), Hidden (+69 more)
+Nodes (43): BuildActionsOverlays(), BuildActionsPresenter, isMissingRecord(), MigrationDialogState, rememberBuildActionsPresenter(), RenameTarget, SharedBuildCode, ShareFailureNotice (+35 more)
 
-### Community 268 - "color"
-Cohesion: 0.03
-Nodes (61): Every gap, Forever 1.60.1.70707 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories, Every gap, Forever 1.60.1.70753 talent tooltip coverage (M5.V2), Rank descriptions (+53 more)
-
-### Community 269 - "loadEditorSession"
-Cohesion: 0.07
-Nodes (27): Dataset, DatasetClassResolver, EditorFailure, EditorLoad, EditorSession, Engine, Failed, Failure (+19 more)
+### Community 268 - "Forever 1.60.1.70707 talent tooltip coverage (M5.V2)"
+Cohesion: 0.33
+Nodes (5): Every gap, Forever 1.60.1.70707 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
 
 ### Community 270 - "TalentInspectorActions.kt"
 Cohesion: 0.51
@@ -1435,13 +1441,13 @@ Nodes (9): Channel-isolated immutable S3 publication safety, Gated OTA publicati
 Cohesion: 0.13
 Nodes (16): TalentNodeState, AVAILABLE, MAXED, NO_POINTS, PARTIAL, PREREQUISITE_LOCKED, TIER_LOCKED, UNAVAILABLE (+8 more)
 
-### Community 274 - "StagedUpdate"
-Cohesion: 0.24
-Nodes (5): Corruption, BLOB, MANIFEST, SIGNATURE, StagedUpdate
+### Community 274 - "._expression"
+Cohesion: 0.16
+Nodes (8): _decimal_string(), exact(), format_bare(), format_fixed(), round_fixed(), test_bare_numbers(), test_exact_keeps_the_source_decimal(), test_precision()
 
 ### Community 276 - "BuildShareCode"
-Cohesion: 0.09
-Nodes (30): InvalidCode, ChecksumMismatch, CodeTooLong, Decoded, DuplicateEntry, DuplicateNode, Empty, Encoded (+22 more)
+Cohesion: 0.05
+Nodes (36): AndroidBuildLinkUiTest, platformBuildClock(), platformBuildClock(), BuildLinkRequest, Code, IncomingBuildLinks, Invalid, parseBuildLink() (+28 more)
 
 ### Community 277 - "with"
 Cohesion: 0.13
@@ -1452,20 +1458,16 @@ Cohesion: 0.13
 Nodes (10): ShareCodeBase32, ShareCodeCrc32, ShareCodeReader, ShareCodeReadException, ShareCodeReadFailure, MALFORMED_NUMBER, TRUNCATED, ShareCodeWriter (+2 more)
 
 ### Community 280 - "ContentView"
-Cohesion: 0.19
-Nodes (5): ComposeApp, ContentView, iOSApp, .body, SwiftUI
+Cohesion: 0.14
+Nodes (7): ComposeApp, ContentView, BuildLinkScene, .body, iOSApp, .body, SwiftUI
 
 ### Community 281 - "steps"
 Cohesion: 0.14
 Nodes (13): runs-on, steps, jobs, integration, name, on, workflow_dispatch, name (+5 more)
 
-### Community 283 - "LocalizationContentHash.kt"
-Cohesion: 0.25
-Nodes (5): appendCanonical(), appendString(), canonicalJson(), localizationContentHash(), LocalizationContentHashTest
-
-### Community 284 - "mechanics.py"
+### Community 283 - "sha256Hex"
 Cohesion: 0.21
-Nodes (7): DataLevelBaseline, load_baseline(), new_unsupported_mechanics(), unsupported_mechanics(), UnsupportedMechanic, test_every_bundled_build_has_only_the_baseline_findings(), test_level_1_baseline_is_exactly_the_known_venom_anomaly()
+Nodes (5): appendCanonical(), appendString(), canonicalJson(), localizationContentHash(), LocalizationContentHashTest
 
 ### Community 287 - "ci_attempt"
 Cohesion: 0.11
@@ -1475,10 +1477,6 @@ Nodes (18): description, required, type, description, required, type, ci_attempt
 Cohesion: 0.15
 Nodes (12): CI после merge, OTA: один MR, его слияние владельцем разрешает production, Границы работ и проверки, Доверие к candidate до merge, Жизненный цикл одного MR, Изменения, отзыв и гонки, Измерение времени и цель, Как merge заменяет ручной G7 (+4 more)
 
-### Community 291 - "OpenSourceNotices.kt"
-Cohesion: 0.31
-Nodes (11): asArray(), asObject(), Linked, loadOpenSourceNotices(), NoticeLicense, OpenSourceNoticesException, Packaged, parseOpenSourceNotices() (+3 more)
-
 ### Community 293 - "W1.10.1 · Baseline привлечения в Google Play"
 Cohesion: 0.17
 Nodes (8): W1.10.1 · Baseline привлечения в Google Play, Недоступные данные, Общая статистика приложения, Отчёт по карточке, Публичный срез до изменения карточки, Сопоставимый замер после согласования, Цели на 28 дней, W1.10.1 · Ключевые запросы EN/RU
@@ -1487,24 +1485,24 @@ Nodes (8): W1.10.1 · Baseline привлечения в Google Play, Недос
 Cohesion: 0.10
 Nodes (21): with, cache, client-id, fetch-depth, github-token, if-no-files-found, key, name (+13 more)
 
-### Community 295 - "OtaUiTest.kt"
-Cohesion: 0.05
-Nodes (21): AboutToggle(), AppVersion, BackupStatement, AndroidBackupDisabled, IosDeviceBackup, LegalLinks, privacyPolicyUrlOf(), PublishedPrivacyPolicy (+13 more)
+### Community 295 - "JvmOtaPorts.kt"
+Cohesion: 0.06
+Nodes (5): pinnedTrustSocketFactory(), PlatformBlobFetcher, PlatformSignatureVerifier, SignatureVerifier, OtaPaths
 
 ### Community 296 - "TalentTreeLandscapeLayoutTest"
 Cohesion: 0.18
 Nodes (7): TalentTreeLandscapeHeaderMetrics, TalentTreeLandscapeTabs, TalentTreeLandscapeTabsPlacement, BELOW_HEADER, IN_HEADER, talentTreeWorkspaceLayoutClass(), TalentTreeLandscapeLayoutTest
 
+### Community 297 - "loadBaselineWarriorTreeState"
+Cohesion: 0.06
+Nodes (10): rankChipFontScale(), AllocationEngine, Dataset, Failed, loadBaselineWarriorTreeState(), loadWarriorTreeState(), TalentTreeUiFailure, UiModel (+2 more)
+
 ### Community 299 - "test_android_store_delivery.py"
 Cohesion: 0.04
 Nodes (64): DeferredRussianStore, HuaweiStore, legacy_recovery_fixture(), manifest(), release_file(), ReleaseAssetServer, RussianStore, test_apk_only_keeps_version_package_hash_and_ota_checks() (+56 more)
 
-### Community 301 - "test_conformance.py"
-Cohesion: 0.20
-Nodes (10): engine_for(), run_scenario(), committed(), test_committed_vectors_are_up_to_date(), test_conformance_path_points_at_the_committed_file(), test_golden_builds_spend_exactly_51_points_and_validate(), test_reference_engine_reproduces_every_vector(), test_required_coverage_and_every_class() (+2 more)
-
 ### Community 302 - "buildTalentTreeSections"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (16): buildTalentTreeSections(), DuplicateSectionIndex, MembershipMismatch, ModelMismatch, NodeWithoutSection, NoSections, sectionBoundsOf(), Sectioned (+8 more)
 
 ### Community 303 - "notify"
@@ -1523,25 +1521,21 @@ Nodes (12): concurrency, cancel-in-progress, group, name, on, pull_request, work
 Cohesion: 0.20
 Nodes (9): 1. Выложить карточку Google Play, 2. Анонсы для Mythweld Discord, 3. Журнал запуска и данные для W1.10.4, EN, RU, W1.10.3 · Organic Launch, Графика en-US, Графика ru-RU (+1 more)
 
-### Community 307 - "Mutation"
-Cohesion: 0.15
-Nodes (11): _add_prerequisite(), _add_unresolved_condition(), DatasetRef, Expectation, expected_issue(), ExpectedIssue, _Model, Mutation (+3 more)
+### Community 307 - "Any"
+Cohesion: 0.18
+Nodes (6): choose_runtime(), _ios_runtimes(), QuietServer, runtime_diagnostics(), RuntimeChoice, _version_key()
 
 ### Community 308 - "propose.py"
 Cohesion: 0.06
-Nodes (41): artifact_name(), kept(), ProductionFact, read_detection(), FindingKind, StepKind, StepOutcome, _author_email() (+33 more)
-
-### Community 309 - "product_build"
-Cohesion: 0.24
-Nodes (5): main(), product_build(), main(), test_the_script_adds_the_product_bundle(), runner()
+Nodes (39): artifact_name(), kept(), FindingKind, StepKind, StepOutcome, _author_email(), Candidate, file_changes() (+31 more)
 
 ### Community 310 - "play_signing_selftest.sh"
 Cohesion: 0.30
 Nodes (10): cleanup(), die(), gradle(), make_key(), nothing_in(), result(), selftest(), play_signing_selftest.sh script (+2 more)
 
-### Community 311 - "status"
-Cohesion: 0.33
-Nodes (12): handler(), needs(), status(), summarize(), test_a_failed_build_holds_the_other_platform_back(), test_a_failed_gate_blocks_every_selected_platform(), test_a_failed_job_wins_over_an_earlier_success_status(), test_an_ios_build_found_in_app_store_connect_is_not_delivered_until_testflight() (+4 more)
+### Community 311 - "gate"
+Cohesion: 0.11
+Nodes (25): handler(), test_combined_delivery_holds_apk_stores_when_production_approval_fails(), test_delivery_preflight_has_its_own_timeout_and_failed_report_step(), test_scheduled_reconcile_cannot_bypass_failed_preflight(), gate(), needs(), public_job_selected(), status() (+17 more)
 
 ### Community 312 - "Planned publication outcome and notification verification"
 Cohesion: 0.31
@@ -1559,21 +1553,21 @@ Nodes (14): description, required, type, default, description, type, default, de
 Cohesion: 0.17
 Nodes (12): with, cache, distribution, fetch-depth, if-no-files-found, java-version, name, path (+4 more)
 
-### Community 316 - "CrashingStore"
-Cohesion: 0.19
-Nodes (3): CrashingStore, OtaCrashRecoveryTest, SimulatedCrash
-
 ### Community 317 - "propose"
 Cohesion: 0.33
 Nodes (6): propose, environment, if, needs, runs-on, timeout-minutes
+
+### Community 318 - "TalentIconFailure"
+Cohesion: 0.15
+Nodes (8): decodeBundledIcon(), Failed, Loaded, TalentIconFailure, ASSET_MISSING, ASSET_UNREADABLE, UNDECODABLE, TalentIconLoad
 
 ### Community 319 - "ruRU talent text coverage: forever 1.60.1.70707"
 Cohesion: 0.33
 Nodes (5): Description status, Descriptions shown in English, Names shown in English, Per class, ruRU talent text coverage: forever 1.60.1.70707
 
-### Community 321 - "TemplateSyntaxError"
-Cohesion: 0.33
-Nodes (9): Binary, parse_expression(), expr(), factor(), peek(), take(), term(), TemplateSyntaxError (+1 more)
+### Community 320 - "TalentNodePresentationTest.kt"
+Cohesion: 0.10
+Nodes (26): syntheticNode(), containsRequiredPrerequisiteCycle(), duplicateCodes(), structuralErrorCodes(), ClassInfo, PointBudget, Provenance, TalentLayout (+18 more)
 
 ### Community 322 - "dataset-freshness.yml"
 Cohesion: 0.20
@@ -1603,9 +1597,9 @@ Nodes (8): concurrency, cancel-in-progress, group, name, permissions, actions, c
 Cohesion: 0.19
 Nodes (3): OverridingAssetSource, TalentLocalizationUiTest, WarriorText
 
-### Community 334 - "allocation/conftest.py"
-Cohesion: 0.17
-Nodes (10): build_suite(), dataset_file(), load_documents(), build_70245_docs(), build_70338_docs(), docs(), old_docs(), previous_product_docs() (+2 more)
+### Community 334 - "EdgeSwipeBack.kt"
+Cohesion: 0.24
+Nodes (4): EdgeSwipeBackHandler(), PlatformEdgeSwipeInput(), Handler, SystemBackHandler()
 
 ### Community 335 - "ios_simulator_smoke.sh"
 Cohesion: 0.41
@@ -1635,17 +1629,17 @@ Nodes (10): with, cache, fetch-depth, if-no-files-found, name, path, persist-cre
 Cohesion: 0.18
 Nodes (11): artifact, device, name, needs, runs-on, strategy, timeout-minutes, ios-simulator-smoke (+3 more)
 
-### Community 342 - "measure"
-Cohesion: 0.09
-Nodes (12): Task 11: TTL и benchmark без production writes, main(), measure(), Measurement, ReadOnlyStore, main(), production_keyring(), test_benchmark_public_mode_cannot_create_writer() (+4 more)
+### Community 342 - "test_automation_workflows.py"
+Cohesion: 0.04
+Nodes (56): Task 11: TTL и benchmark без production writes, Task 7: Closed delivery telemetry и неизменный approval t0, main(), measure(), Measurement, authorize_request(), PublicVerification, ApprovalEpoch (+48 more)
 
 ### Community 343 - "M7.IOS.DUO.1 — iPhone Duo validation"
 Cohesion: 0.25
 Nodes (7): Defects and changes, Environment and source, Functional evidence and remaining checks, Layout result matrix, M7.IOS.DUO.1 — iPhone Duo validation, Screenshot pack and upload decision, Validation
 
 ### Community 344 - "BuildImportFailure"
-Cohesion: 0.24
-Nodes (9): BuildImportFailure, ClassUnavailable, ClientBuildUnavailable, datasetFailure(), DatasetRejected, EngineUnavailable, InvalidAllocation, Rejected (+1 more)
+Cohesion: 0.21
+Nodes (10): BuildImportFailure, ClassUnavailable, ClientBuildUnavailable, datasetFailure(), DatasetRejected, EngineUnavailable, InvalidAllocation, InvalidCode (+2 more)
 
 ### Community 345 - "release_id"
 Cohesion: 0.40
@@ -1659,9 +1653,9 @@ Nodes (10): reconcile, permissions, actions, contents, environment, if, name, pe
 Cohesion: 0.15
 Nodes (12): concurrency, cancel-in-progress, group, name, on, pull_request, push, workflow_dispatch (+4 more)
 
-### Community 348 - "test_invariants.py"
-Cohesion: 0.29
-Nodes (6): brute_force_reachable(), purchasable(), search(), _docs(), test_random_walk_invariants(), test_validate_agrees_with_brute_force_reachability()
+### Community 348 - "licenses"
+Cohesion: 0.37
+Nodes (11): aGroupListsItsLicencesAndOpensEachLicenceText(), aSharedLicenceTextIsShownOnceAndNamesEveryComponentItAppliesTo(), assertNoModuleCoordinates(), englishListShowsOneRowPerGroupWithoutModuleCoordinates(), licenses(), onScreen(), theChevronGoesBackOneLevelAtATime(), theIosListPutsTheRequiredStatementsFirstAndNamesEveryLinkedComponent() (+3 more)
 
 ### Community 349 - "apk-store-check"
 Cohesion: 0.20
@@ -1670,14 +1664,6 @@ Nodes (10): environment, if, name, needs, outputs, permissions, runs-on, timeout
 ### Community 350 - "prepare"
 Cohesion: 0.25
 Nodes (8): prepare, ci_attempt, ci_run_id, has_request, if, outputs, runs-on, timeout-minutes
-
-### Community 351 - "google_play_production.py"
-Cohesion: 0.14
-Nodes (12): AssetJournal, canonical(), digest(), journal_for(), notify(), observe(), preflight_alert_journal(), preflight_failure() (+4 more)
-
-### Community 352 - "test_ota_strict_json_vectors.py"
-Cohesion: 0.31
-Nodes (7): generate(), _mutate(), _random_value(), render(), test_committed_vectors_are_current(), test_vectors_cover_both_verdicts_and_every_edge_case(), _verdict()
 
 ### Community 354 - "env"
 Cohesion: 0.29
@@ -1699,9 +1685,13 @@ Nodes (5): revision, default, description, required, type
 Cohesion: 0.18
 Nodes (11): jobs, verify, id, if, name, run, shell, uses (+3 more)
 
-### Community 360 - "sync_mobile_ota_fixtures.py"
-Cohesion: 0.36
-Nodes (8): check(), _kotlin_long(), _kotlin_string(), main(), mirror_drift(), relative_files(), render_vectors(), sync()
+### Community 360 - "Forever 1.60.1.70753 talent tooltip coverage (M5.V2)"
+Cohesion: 0.33
+Nodes (5): Every gap, Forever 1.60.1.70753 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
+
+### Community 364 - "Forever 1.60.1.70755 talent tooltip coverage (M5.V2)"
+Cohesion: 0.33
+Nodes (5): Every gap, Forever 1.60.1.70755 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
 
 ### Community 365 - "env"
 Cohesion: 0.21
@@ -1715,17 +1705,17 @@ Nodes (8): jobs, mobile-android-library, mobile-macos, name, runs-on, name, runs
 Cohesion: 0.33
 Nodes (6): run, mobile-linux, defaults, name, runs-on, shell
 
-### Community 369 - "document"
-Cohesion: 0.26
-Nodes (19): Action, decide(), read_state(), created_body(), report_of(), test_decide_a_new_product_build_with_a_newer_one_still_out_is_an_update(), test_decide_an_even_newer_build_updates_the_tracked_build_and_keeps_history(), test_decide_current_closes_any_open_tracking_issue() (+11 more)
+### Community 369 - "test_freshness_watch.py"
+Cohesion: 0.28
+Nodes (20): Action, decide(), read_state(), created_body(), document(), report_of(), test_decide_a_new_product_build_with_a_newer_one_still_out_is_an_update(), test_decide_an_even_newer_build_updates_the_tracked_build_and_keeps_history() (+12 more)
 
-### Community 370 - "importlib_util"
-Cohesion: 0.24
-Nodes (5): categories_of(), test_every_construct_of_every_bundled_template_is_classified(), test_static_entries_contain_no_template_markup(), test_tokenizer_on_real_templates(), test_unknown_markup_is_reported_not_ignored()
-
-### Community 371 - "ruRU talent text coverage: forever 1.60.1.71139"
+### Community 370 - "Forever 1.60.1.70790 talent tooltip coverage (M5.V2)"
 Cohesion: 0.33
-Nodes (5): Description status, Descriptions shown in English, Names shown in English, Per class, ruRU talent text coverage: forever 1.60.1.71139
+Nodes (5): Every gap, Forever 1.60.1.70790 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
+
+### Community 371 - "missing"
+Cohesion: 0.33
+Nodes (6): Description status, Descriptions shown in English, Names shown in English, Per class, ruRU talent text coverage: forever 1.60.1.70938, missing()
 
 ### Community 374 - "ios_delivery_signing.sh"
 Cohesion: 0.60
@@ -1740,8 +1730,8 @@ Cohesion: 0.40
 Nodes (5): outputs, runs-on, timeout-minutes, freshness, check_exit_code
 
 ### Community 377 - "TalentTreeScreen"
-Cohesion: 0.07
-Nodes (10): describe(), Ready, StatusPane(), TalentTreeScreen(), rememberTalentTreeSectionCameras(), TalentTreeSectionCameras, M5Rel3b2ScreenshotTest, localizedProductState() (+2 more)
+Cohesion: 0.06
+Nodes (9): describe(), Ready, StatusPane(), TalentTreeScreen(), M5Rel3b2ScreenshotTest, localizedProductState(), TalentRequirementsUiTest, TalentTabletSectionHeadersScreenshotTest (+1 more)
 
 ### Community 378 - "source_revision"
 Cohesion: 0.40
@@ -1755,21 +1745,21 @@ Nodes (5): default, description, required, type, base
 Cohesion: 0.40
 Nodes (5): default, description, required, type, candidate
 
-### Community 381 - "TalentNodeLocalization"
-Cohesion: 0.29
-Nodes (5): Loaded, None, Rejected, TalentNodeDisplayText, TalentNodeLocalization
+### Community 381 - "Forever 1.60.1.70862 talent tooltip coverage (M5.V2)"
+Cohesion: 0.33
+Nodes (5): Every gap, Forever 1.60.1.70862 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
 
 ### Community 382 - "premerge-main-change"
 Cohesion: 0.18
 Nodes (10): concurrency, cancel-in-progress, group, jobs, premerge-main-change, name, environment, if (+2 more)
 
-### Community 384 - "derive_test_key"
-Cohesion: 0.05
-Nodes (35): main(), CiPemSigner, SecretError, temporary_aws_profile(), build_envelope(), inline_sign_envelope(), load_private_key(), sign_pae_der() (+27 more)
+### Community 384 - "Forever 1.60.1.70888 talent tooltip coverage (M5.V2)"
+Cohesion: 0.33
+Nodes (5): Every gap, Forever 1.60.1.70888 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
 
-### Community 386 - "ContractKind"
-Cohesion: 0.20
-Nodes (10): ContractKind, ALLOCATION_BUILD, ALLOCATION_CONFORMANCE, DATASET_MANIFEST, TALENT_DATA, TALENT_ICONS, TALENT_LOCALIZATION, TALENT_TOOLTIPS (+2 more)
+### Community 386 - ".decode"
+Cohesion: 0.19
+Nodes (11): ChecksumMismatch, Empty, InvalidCharacter, InvalidEncoding, MalformedNumber, NotAShareCode, ShareCodeDecodeError, TooLong (+3 more)
 
 ### Community 387 - "automation_key"
 Cohesion: 0.40
@@ -1784,8 +1774,8 @@ Cohesion: 0.40
 Nodes (5): staging_attempt, default, description, required, type
 
 ### Community 391 - "watch/report.py"
-Cohesion: 0.16
-Nodes (10): BuildFact, _check_consistency(), CheckFailure, parse_document(), read_result(), _Strict, version(), handler() (+2 more)
+Cohesion: 0.14
+Nodes (13): read_freshness(), BuildFact, _check_consistency(), CheckFailure, parse_document(), read_result(), _Strict, version() (+5 more)
 
 ### Community 392 - "OtaCatalogFixtureVectors"
 Cohesion: 0.50
@@ -1816,12 +1806,16 @@ Cohesion: 0.09
 Nodes (27): preflight, renewal-writer, action, artifact, artifact_id, automatic, daily, delivery (+19 more)
 
 ### Community 410 - ".run"
-Cohesion: 0.24
-Nodes (8): Check, back(), close_reopen(), create(), panel_and_tabs(), relaunch(), rotate_selected(), spend()
+Cohesion: 0.17
+Nodes (10): Check, back(), close_reopen(), create(), panel_and_tabs(), relaunch(), rotate_selected(), spend() (+2 more)
+
+### Community 411 - "Forever 1.60.1.70938 talent tooltip coverage (M5.V2)"
+Cohesion: 0.33
+Nodes (5): Every gap, Forever 1.60.1.70938 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
 
 ### Community 429 - "test_google_play_production.py"
 Cohesion: 0.05
-Nodes (48): delivery(), Play, test_apk_audit_blocks_pending_version5_without_touching_its_journal(), test_apk_store_audit_detects_occupied_release_code(), test_appgallery_localized_notes_precede_submit_and_lost_receipt_stops(), test_closed_testing_accepts_localized_notes_without_production_access(), test_code_seven_in_a_release_is_never_uploaded_again(), test_early_preflight_telegram_works_without_production_journal_and_deduplicates() (+40 more)
+Nodes (49): delivery(), Play, test_apk_audit_blocks_pending_version5_without_touching_its_journal(), test_apk_store_audit_detects_occupied_release_code(), handle(), test_appgallery_localized_notes_precede_submit_and_lost_receipt_stops(), test_closed_testing_accepts_localized_notes_without_production_access(), test_code_seven_in_a_release_is_never_uploaded_again() (+41 more)
 
 ### Community 440 - "env"
 Cohesion: 0.22
@@ -1847,15 +1841,19 @@ Nodes (9): 70959 after infrastructure merge, Fast data-only patches — M8.OTA.F
 Cohesion: 0.20
 Nodes (10): if, needs, runs-on, outputs, runs-on, jobs, checks, classify (+2 more)
 
+### Community 446 - "Forever 1.60.1.70959 talent tooltip coverage (M5.V2)"
+Cohesion: 0.33
+Nodes (5): Every gap, Forever 1.60.1.70959 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
+
 ### Community 447 - "renewal-preflight"
 Cohesion: 0.24
 Nodes (13): cancel-in-progress, group, queue, renewal-preflight, concurrency, concurrency, concurrency, if (+5 more)
 
-### Community 448 - "_handler"
-Cohesion: 0.43
-Nodes (5): _handler(), do_GET(), do_HEAD(), do_POST(), _status()
+### Community 448 - "Forever 1.60.1.71037 talent tooltip coverage (M5.V2)"
+Cohesion: 0.33
+Nodes (5): Every gap, Forever 1.60.1.71037 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
 
-### Community 450 - "contents"
+### Community 450 - "jobs"
 Cohesion: 0.10
 Nodes (24): permissions, concurrency, cancel-in-progress, group, name, permissions, runs-on, timeout-minutes (+16 more)
 
@@ -1863,17 +1861,25 @@ Nodes (24): permissions, concurrency, cancel-in-progress, group, name, permissio
 Cohesion: 0.09
 Nodes (17): File Map, Global Constraints, One-merge OTA Approval Implementation Plan, Review Focus, Self-review / coverage, Task 10: Full one-MR integration, final review and reviewable PR, Task 2: Prove a generated candidate and exact full PR CI, Task 3: Preparation-only source context in staging/package (+9 more)
 
-### Community 452 - ".document"
-Cohesion: 0.20
-Nodes (3): DatasetAssetSource, parse(), readAsset()
+### Community 452 - "Forever 1.60.1.71091 talent tooltip coverage (M5.V2)"
+Cohesion: 0.33
+Nodes (5): Every gap, Forever 1.60.1.71091 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
 
 ### Community 453 - "steps"
 Cohesion: 0.24
 Nodes (13): steps, steps, steps, merge-validation, if, needs, runs-on, steps (+5 more)
 
+### Community 454 - "Forever 1.60.1.71139 talent tooltip coverage (M5.V2)"
+Cohesion: 0.33
+Nodes (5): Every gap, Forever 1.60.1.71139 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
+
 ### Community 455 - "android-deliver"
 Cohesion: 0.25
 Nodes (8): environment, if, name, needs, permissions, runs-on, timeout-minutes, android-deliver
+
+### Community 456 - "Forever 1.60.1.71309 talent tooltip coverage (M5.V2)"
+Cohesion: 0.33
+Nodes (5): Every gap, Forever 1.60.1.71309 talent tooltip coverage (M5.V2), Rank descriptions, Templates of the talents with gaps, Token categories
 
 ### Community 457 - "play-production-notify"
 Cohesion: 0.25
@@ -1903,6 +1909,10 @@ Nodes (5): Build Library Search & Filters implementation plan, Constraints, Revi
 Cohesion: 0.29
 Nodes (7): notify, environment, if, name, needs, runs-on, timeout-minutes
 
+### Community 464 - "OtaFileStore"
+Cohesion: 0.18
+Nodes (3): Body, OtaFileEntry, OtaFileStore
+
 ### Community 465 - "writer"
 Cohesion: 0.33
 Nodes (6): writer, environment, if, needs, runs-on, timeout-minutes
@@ -1910,6 +1920,10 @@ Nodes (6): writer, environment, if, needs, runs-on, timeout-minutes
 ### Community 466 - "env"
 Cohesion: 0.29
 Nodes (7): CLASSIFY_RESULT, FULL_RESULT, GITHUB_TOKEN, MERGE_RESULT, METADATA_RESULT, MODE, env
+
+### Community 467 - "TemplateSyntaxError"
+Cohesion: 0.33
+Nodes (9): Binary, parse_expression(), expr(), factor(), peek(), take(), term(), TemplateSyntaxError (+1 more)
 
 ### Community 468 - "steps"
 Cohesion: 0.36
@@ -1919,12 +1933,8 @@ Nodes (8): steps, steps, id, if, name, run, timeout-minutes, uses
 Cohesion: 0.40
 Nodes (4): Android store delivery implementation plan, Global constraints, Review focus, Tasks
 
-### Community 471 - "huawei_jwt"
-Cohesion: 0.32
-Nodes (6): huawei_jwt(), b64url(), es256_jwt(), _jwt_parts(), _jwt_segment(), rs256_jwt()
-
 ### Community 474 - "LocalizationTestBundle.kt"
-Cohesion: 0.27
+Cohesion: 0.35
 Nodes (8): entries(), obj(), rehashed(), Warrior, with(), withEntries(), withEntry(), without()
 
 ### Community 475 - "full-validation"
@@ -1947,21 +1957,21 @@ Nodes (5): Description status, Descriptions shown in English, Names shown in Eng
 Cohesion: 0.33
 Nodes (5): Description status, Descriptions shown in English, Names shown in English, Per class, ruRU talent text coverage: forever 1.60.1.70753
 
-### Community 480 - "missing"
-Cohesion: 0.33
-Nodes (6): Description status, Descriptions shown in English, Names shown in English, Per class, ruRU talent text coverage: forever 1.60.1.70938, missing()
+### Community 480 - "product_build"
+Cohesion: 0.20
+Nodes (6): main(), main(), product_build(), main(), test_the_script_adds_the_product_bundle(), runner()
 
-### Community 481 - "ruRU talent text coverage: forever 1.60.1.71309"
-Cohesion: 0.33
-Nodes (5): Description status, Descriptions shown in English, Names shown in English, Per class, ruRU talent text coverage: forever 1.60.1.71309
+### Community 481 - "test_ota_strict_json_vectors.py"
+Cohesion: 0.31
+Nodes (7): generate(), _mutate(), _random_value(), render(), test_committed_vectors_are_current(), test_vectors_cover_both_verdicts_and_every_edge_case(), _verdict()
 
 ### Community 482 - "public-approval"
 Cohesion: 0.29
 Nodes (7): public-approval, environment, if, name, needs, runs-on, timeout-minutes
 
-### Community 483 - "ssl"
-Cohesion: 0.33
-Nodes (3): tls_context(), tls_handshake(), _trust_context()
+### Community 483 - "handler"
+Cohesion: 0.31
+Nodes (7): handler(), apply(), do_GET(), drop(), send(), serve(), Route
 
 ### Community 484 - "candidate_ci_attempt"
 Cohesion: 0.40
@@ -1970,6 +1980,10 @@ Nodes (5): default, description, required, type, candidate_ci_attempt
 ### Community 485 - "candidate_ci_run_id"
 Cohesion: 0.40
 Nodes (5): default, description, required, type, candidate_ci_run_id
+
+### Community 486 - "sync_mobile_ota_fixtures.py"
+Cohesion: 0.36
+Nodes (8): check(), _kotlin_long(), _kotlin_string(), main(), mirror_drift(), relative_files(), render_vectors(), sync()
 
 ### Community 487 - "candidate_pr"
 Cohesion: 0.40
@@ -1983,9 +1997,9 @@ Nodes (5): default, description, required, type, candidate_ci_run_id
 Cohesion: 0.40
 Nodes (5): default, description, required, type, candidate_pr
 
-### Community 490 - "handler"
-Cohesion: 0.31
-Nodes (7): handler(), apply(), do_GET(), drop(), send(), serve(), Route
+### Community 490 - "importlib_util"
+Cohesion: 0.24
+Nodes (5): categories_of(), test_every_construct_of_every_bundled_template_is_classified(), test_static_entries_contain_no_template_markup(), test_tokenizer_on_real_templates(), test_unknown_markup_is_reported_not_ignored()
 
 ### Community 491 - "W1.10.1 · Аудит ASO для Google Play"
 Cohesion: 0.40
@@ -2015,17 +2029,13 @@ Nodes (5): Description status, Descriptions shown in English, Names shown in Eng
 Cohesion: 0.33
 Nodes (6): Duplicated, DuplicateFailed, FavoriteFailed, ManagementNotice, Migrated, None
 
-### Community 498 - "AppLanguage.kt"
-Cohesion: 0.07
-Nodes (13): devicePrimaryLanguageTag(), platformPrimaryLanguageTag(), appLanguageOf(), platformPrimaryLanguageTag(), primaryLanguageTagOf(), resourceAppLanguage(), Names, talentSectionDisplayLabel() (+5 more)
+### Community 498 - "JsonViolation"
+Cohesion: 0.20
+Nodes (10): JsonViolation, BYTE_ORDER_MARK, CONTROL_CHARACTER, DUPLICATE_MEMBER_NAME, INVALID_ESCAPE, INVALID_UTF8, NESTING_TOO_DEEP, NON_STANDARD_LITERAL (+2 more)
 
 ### Community 500 - "release_revision"
 Cohesion: 0.40
 Nodes (5): release_revision, default, description, required, type
-
-### Community 501 - "workflow_jobs"
-Cohesion: 0.20
-Nodes (9): test_combined_delivery_holds_apk_stores_when_production_approval_fails(), test_delivery_preflight_has_its_own_timeout_and_failed_report_step(), test_scheduled_reconcile_cannot_bypass_failed_preflight(), public_job_selected(), test_apk_only_public_delivery_survives_optional_skips_but_requires_its_gate(), test_reconciliation_requires_active_ota_preflight_independent_of_archive_health(), test_reconciliation_workflow_routes_read_only_inspection_without_telegram(), test_the_workflow_is_owner_started_serialised_and_keeps_secrets_in_environments() (+1 more)
 
 ### Community 503 - "referenced_spells"
 Cohesion: 0.67
@@ -2045,11 +2055,11 @@ Nodes (4): staging_run, description, required, type
 
 ### Community 508 - "generate_ota_fixtures.py"
 Cohesion: 0.09
-Nodes (35): accept(), _catalog_cases(), case(), catalog_payload(), signed(), catalog_context(), drifted(), dumps() (+27 more)
+Nodes (34): accept(), _catalog_cases(), case(), catalog_payload(), signed(), catalog_context(), drifted(), dumps() (+26 more)
 
-### Community 509 - "NoticesState"
-Cohesion: 0.50
-Nodes (4): Failed, Loading, NoticesState, NotIncluded
+### Community 509 - "klib_native_content"
+Cohesion: 0.22
+Nodes (4): archive_members(), arm64_slice(), families(), klib_native_content()
 
 ### Community 510 - "M6.LIB.2 — favorites and safe local-library migration"
 Cohesion: 0.33
@@ -2063,13 +2073,25 @@ Nodes (4): Failed, Missing, PendingSaveFailed, RenameProblem
 Cohesion: 0.33
 Nodes (6): platforms, default, description, options, required, type
 
-### Community 513 - "prepare"
-Cohesion: 0.06
-Nodes (37): result(), DetectionDocument, _Strict, assess(), Candidate, candidate_path_allowed(), check_steps(), _collect() (+29 more)
+### Community 513 - "orchestrate.py"
+Cohesion: 0.07
+Nodes (32): assess(), Candidate, candidate_path_allowed(), check_steps(), _collect(), commit_candidate(), committed_builds(), _committed_tree() (+24 more)
 
-### Community 515 - "SwipePhase"
-Cohesion: 0.50
-Nodes (4): SwipePhase, Dragging, Idle, Settling
+### Community 515 - "Expect"
+Cohesion: 0.25
+Nodes (8): Expect, COLON, COMMA_OR_END, DONE, NAME, NAME_OR_END, VALUE, VALUE_OR_END
+
+### Community 516 - "huawei_jwt"
+Cohesion: 0.32
+Nodes (6): huawei_jwt(), b64url(), es256_jwt(), _jwt_parts(), _jwt_segment(), rs256_jwt()
+
+### Community 517 - "ssl"
+Cohesion: 0.29
+Nodes (3): closed_port(), tls_handshake(), _trust_context()
+
+### Community 518 - "HistoricalProduction"
+Cohesion: 0.29
+Nodes (3): historical_production_client(), HistoricalProduction, test_the_historical_production_answers_its_catalog_only()
 
 ### Community 520 - "ruRU talent text coverage: forever 1.60.1.70790"
 Cohesion: 0.33
@@ -2084,16 +2106,28 @@ Cohesion: 0.33
 Nodes (5): Description status, Descriptions shown in English, Names shown in English, Per class, ruRU talent text coverage: forever 1.60.1.71091
 
 ### Community 524 - "RelativeBuildTime.kt"
-Cohesion: 0.11
+Cohesion: 0.21
 Nodes (10): BuildRecency, buildRecencyOf(), Days, Hours, JustNow, LastWeek, Minutes, Weeks (+2 more)
 
 ### Community 526 - "_parser"
 Cohesion: 0.67
 Nodes (3): _parser(), common(), outputs()
 
+### Community 527 - "ruRU talent text coverage: forever 1.60.1.71139"
+Cohesion: 0.33
+Nodes (5): Description status, Descriptions shown in English, Names shown in English, Per class, ruRU talent text coverage: forever 1.60.1.71139
+
+### Community 528 - "ruRU talent text coverage: forever 1.60.1.71309"
+Cohesion: 0.33
+Nodes (5): Description status, Descriptions shown in English, Names shown in English, Per class, ruRU talent text coverage: forever 1.60.1.71309
+
 ### Community 529 - "sha256Hex"
-Cohesion: 0.10
-Nodes (5): FakeBlobServer, TestRelease, Sha256, sha256Hex(), toLowerHex()
+Cohesion: 0.08
+Nodes (9): FakeBlobServer, TestRelease, reject(), ReleaseVerifier, SnapshotChecker, Sha256, sha256Hex(), sha256Ref() (+1 more)
+
+### Community 533 - "NoticesState"
+Cohesion: 0.40
+Nodes (5): Failed, Loading, NoticesState, NotIncluded, Ready
 
 ### Community 534 - "premerge-review"
 Cohesion: 0.33
@@ -2103,33 +2137,41 @@ Nodes (6): premerge-review, environment, if, needs, runs-on, timeout-minutes
 Cohesion: 0.33
 Nodes (6): mode, default, description, options, required, type
 
-### Community 541 - "struct"
-Cohesion: 0.18
-Nodes (7): PngImage, read_png(), chunk(), filtered_row(), png_with_rows(), test_every_row_filter_is_undone(), test_the_reader_rejects_what_the_converter_never_writes()
+### Community 536 - "ShareFeedback"
+Cohesion: 0.40
+Nodes (5): Copied, CopiedNoSheet, Failed, None, ShareFeedback
 
-### Community 551 - "ota_staging_verify.py"
-Cohesion: 0.09
-Nodes (19): checkout_state(), client_not_established(), _git(), _load_stand(), main(), not_executed(), _now(), _phase() (+11 more)
+### Community 537 - "TalentNodeDescriptions"
+Cohesion: 0.50
+Nodes (3): None, TalentNodeDescriptions, Unavailable
+
+### Community 538 - "EditorBackStep"
+Cohesion: 0.40
+Nodes (5): EditorBackStep, CLEAR_SELECTION, CLOSE_BUILD_ACTIONS, COLLAPSE_INSPECTOR, NAVIGATE
+
+### Community 540 - "BuildState.kt"
+Cohesion: 0.60
+Nodes (3): AllocationDecision, AllocationResult, BuildValidation
 
 ## Knowledge Gaps
-- **343 isolated node(s):** `Home`, `NewBuild`, `ImportBuild`, `Help`, `Licenses` (+338 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4650 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **157 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **347 isolated node(s):** `Home`, `NewBuild`, `ImportBuild`, `Help`, `Licenses` (+342 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4670 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **160 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `ClassToken` connect `TalentForgeTheme` to `ContentHash`, `BundledRepositoryTest`, `loadBaselineWarriorTreeState`, `TalentTooltipsContractTest`, `TalentEntry.kt`, `LocalBuildRepository`, `loadEditorSession`, `EdgeSwipeBackAppUiTest`, `LocalBuildRepositoryTest`, `EditorLocalizationUiTest`, `StagedUpdate`, `HomeRedesignUiTest`, `BuildShareCode`, `TalentVisualsRepositoryTest`, `BuildImportBundledDatasetsTest`, `ClassAccentPolicyTest`, `AllBuildsRowLayoutUiTest`, `TalentSpecializationNamesUiTest`, `.start`, `BuildMigrationTest`, `prepareBuildImport`, `BuildShareCodeTest.kt`, `BuildShareUiTest`, `TooltipsLoadError`, `TalentTreeIconUiTest`, `StringResource`, `TalentTooltipsRepositoryTest`, `buildTalentTreePresentation`, `HomeScreen.kt`, `TalentTreeSectionsTest`, `BuildActionsUiTest`, `TalentTabletSectionHeadersTest`, `TalentTooltipRank`, `LocalizationLoadError`, `.node`, `.decodeTalentDataDocument`, `ConformanceSuite.kt`, `OtaScenarioTest`, `BuildFavoriteCoordinationTest`, `.load`, `BuildRenameCoordinationTest`, `ShellLocalizationUiTest`, `BuildImportFlowTest`, `GameId`, `M51AppFlowUiTest`, `buildTalentTreeUiModel`, `BuildFile`, `.document`, `.documents`, `.readyStateOf`, `BuildImportFailure`, `TalentLocalizationDocument.kt`, `DatasetVersionCompatibilityTest`, `BuildShareCodeTest`, `.entry`, `BackNavigationReentrancyUiTest`, `.productionPublicationsInstallActivateAndRollBack`, `IosOtaStagingE2ETest`, `.decodeTalentDataDocument`, `BundledBaselineTest`, `M5Rel2bScreenshotTest`, `AppLanguage.kt`, `BuildManagementUiTest`, `OtaStagingE2ETest`, `TalentVisualsContractTest`, `TalentTreeScreen`, `VisualsLoadError`, `TalentTreeHeaderBar`?**
-  _High betweenness centrality (0.084) - this node is a cross-community bridge._
+- **Why does `ClassToken` connect `ClassToken` to `EdgeSwipeBackAppUiTest`, `BundledRepositoryTest`, `TalentForgeTheme`, `.of`, `TalentTooltipsContractTest`, `BuildOpeningTest`, `LocalBuildRepositoryTest`, `EditorLocalizationUiTest`, `ClassAccentPolicyTest`, `HomeRedesignUiTest`, `BuildShareCode`, `TalentVisualsRepositoryTest`, `BuildImportBundledDatasetsTest`, `AllBuildsRowLayoutUiTest`, `TalentTreeScreen`, `BuildMigrationTest`, `prepareBuildImport`, `M5Rel2bScreenshotTest`, `BuildShareUiTest`, `TooltipsLoadError`, `TalentTreeIconUiTest`, `TalentTooltipsRepositoryTest`, `classArtworkResourceFor`, `buildTalentTreePresentation`, `HomeScreen.kt`, `TalentTreeSectionsTest`, `BuildActionsUiTest`, `TalentTabletSectionHeadersTest`, `LocalizationLoadError`, `TalentNodePresentationTest.kt`, `.decodeTalentDataDocument`, `ConformanceSuite.kt`, `ContentHash`, `OtaScenarioTest`, `OtaKeyring`, `BuildFavoriteCoordinationTest`, `StagedUpdate`, `BuildRenameCoordinationTest`, `ShellLocalizationUiTest`, `BuildImportFlowTest`, `ClassToken`, `.load`, `M51AppFlowUiTest`, `buildTalentTreeUiModel`, `.document`, `BuildManagementScreenshotTest`, `.readyStateOf`, `BuildImportFailure`, `AppLanguage.kt`, `TalentLocalizationDocument.kt`, `TooltipTokenCategory`, `DatasetVersionCompatibilityTest`, `BuildShareCodeTest`, `.entry`, `BackNavigationReentrancyUiTest`, `IosOtaStagingE2ETest`, `.decodeAllocationBuildFile`, `BundledBaselineTest`, `BuildMigrationResult`, `AndroidBuildSortingScreenshotTest.kt`, `TalentLocalizationRepositoryTest`, `BuildManagementUiTest`, `OtaStagingE2ETest`, `TalentVisualsContractTest`, `TalentTreeScreen`, `VisualsLoadError`, `.toolbarKeepsItsControlsAndCounterAtPhoneAndTabletWidths`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **Are the 11 inferred relationships involving `ClassToken` (e.g. with `.parsesAndRoundTripsBuildFile()` and `.parsesMinimalTalentDataDocument()`) actually correct?**
   _`ClassToken` has 11 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `Home`, `NewBuild`, `ImportBuild` to the rest of the system?**
-  _343 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _347 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `TalentDataDocument` be split into smaller, more focused modules?**
-  _Cohesion score 0.015951972555746142 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.015284178187403994 - nodes in this community are weakly interconnected._
+- **Why does `LocalBuildRepository` connect `ClassToken` to `EdgeSwipeBackAppUiTest`, `TalentForgeTheme`, `M5Ui2ScreenshotTest`, `TalentTreeBuildScreen.kt`, `BuildOpeningTest`, `LocalBuildRepositoryTest`, `EditorLocalizationUiTest`, `BuildShareCode`, `HomeRedesignUiTest`, `.withDevice`, `AllBuildsRowLayoutUiTest`, `M5Rel2aScreenshotTest`, `prepareBuildImport`, `M5Rel2bScreenshotTest`, `BuildShareUiTest`, `AndroidBuildLibraryStorage`, `HomeScreen.kt`, `BuildActionsUiTest`, `BuildFavoritesUiTest`, `TalentTreeM51ScreenshotTest`, `SeamlessFavoritesUiTest`, `BuildFavoriteCoordinationTest`, `BuildRenameCoordinationTest`, `ShellLocalizationUiTest`, `BuildImportFlowTest`, `ClassToken`, `M51AppFlowUiTest`, `BuildManagementScreenshotTest`, `DatasetVersionCompatibilityTest`, `BuildImportController`, `MultiClassDraftLoopUiTest`, `BackNavigationReentrancyUiTest`, `AndroidBuildSortingScreenshotTest.kt`, `BuildManagementUiTest`, `BuildImportUiTest`, `NewBuildClassSelectionUiTest`, `IosOtaDevice`?**
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Are the 228 inferred relationships involving `TalentDataDocument` (e.g. with `apply_mutations()` and `engine_for()`) actually correct?**
   _`TalentDataDocument` has 228 INFERRED edges - model-reasoned connections that need verification._
-- **Should `BackSwipeStack.kt` be split into smaller, more focused modules?**
-  _Cohesion score 0.10984848484848485 - nodes in this community are weakly interconnected._
-- **Should `fetch` be split into smaller, more focused modules?**
-  _Cohesion score 0.12834224598930483 - nodes in this community are weakly interconnected._
+- **Should `EdgeSwipeBackAppUiTest` be split into smaller, more focused modules?**
+  _Cohesion score 0.06094627105052125 - nodes in this community are weakly interconnected._

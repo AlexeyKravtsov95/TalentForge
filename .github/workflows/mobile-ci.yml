@@ -153,11 +153,17 @@ jobs:
           arch: x86_64
           disable-animations: true
           working-directory: mobile
-          script: |
-            ./gradlew :composeApp:connectedDebugAndroidTest -Ptalentforge.applicationIdSuffix=.lib2check --console=plain
+          script: >-
+            ./gradlew :composeApp:connectedDebugAndroidTest --console=plain
+            -Ptalentforge.applicationIdSuffix=.lib2check
+            -Pandroid.testInstrumentationRunnerArguments.package=io.github.alexeykravtsov95.talentforge.ui.library
+
             mkdir -p ../artifacts/m6-lib3-android
+
             adb pull /sdcard/Pictures/TalentForge-M6-LIB3/. ../artifacts/m6-lib3-android/
+
             test -s ../artifacts/m6-lib3-android/android-en-393dp-sort-class-grouped.png
+
             test -s ../artifacts/m6-lib3-android/android-ru-393dp-sort-class-grouped.png
       - name: Upload Android M6.LIB.3 EN/RU screenshots
         if: always()
@@ -171,6 +177,42 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: android-library-migration-reports
+          path: |
+            mobile/composeApp/build/reports/androidTests/
+            mobile/composeApp/build/outputs/androidTest-results/
+          if-no-files-found: ignore
+
+  mobile-android-build-links:
+    name: Android — build link import
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test isolated Android build link import
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          disable-animations: true
+          working-directory: mobile
+          script: >-
+            ./gradlew :composeApp:connectedDebugAndroidTest --console=plain
+            -Ptalentforge.applicationIdSuffix=.linkcheck
+            -Pandroid.testInstrumentationRunnerArguments.class=io.github.alexeykravtsov95.talentforge.ui.share.AndroidBuildLinkUiTest
+      - name: Upload build link test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-build-link-reports
           path: |
             mobile/composeApp/build/reports/androidTests/
             mobile/composeApp/build/outputs/androidTest-results/

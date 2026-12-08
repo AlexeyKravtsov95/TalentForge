@@ -12,6 +12,7 @@ import io.github.alexeykravtsov95.talentforge.data.DatasetOutcome
 import io.github.alexeykravtsov95.talentforge.data.GameId
 import io.github.alexeykravtsov95.talentforge.data.TalentDatasetRepository
 import io.github.alexeykravtsov95.talentforge.data.allocation.BuildFile
+import io.github.alexeykravtsov95.talentforge.data.allocation.NodeAllocation
 
 /** Outcome of [prepareBuildImport]: a verified preview, or a typed reason it cannot be imported. */
 sealed interface BuildImportPreparation {
@@ -32,12 +33,16 @@ data class BuildImportPreview(
     val className: String,
     val spentPoints: Int,
     val pointBudget: Int,
+    val talents: List<BuildImportTalent>,
 ) {
     val game: GameId get() = build.game
     val clientBuild: String get() = build.clientBuild
     val classToken: ClassToken get() = build.classToken
     val treeId: Int get() = build.treeId
 }
+
+/** The selected entry and its rank limit in the verified tree. */
+data class BuildImportTalent(val allocation: NodeAllocation, val name: String?, val maxRank: Int)
 
 /** Typed reasons a share code cannot become a build. Program logic branches on the type only. */
 sealed interface BuildImportFailure {
@@ -97,14 +102,13 @@ suspend fun prepareBuildImport(code: String, datasets: TalentDatasetRepository):
         is DatasetOutcome.Loaded -> outcome.value
         is DatasetOutcome.Failed -> return rejected(datasetFailure(build, outcome.error))
     }
-    if (document.trees.none { it.id == build.treeId }) {
-        return rejected(
+    val tree = document.trees.firstOrNull { it.id == build.treeId }
+        ?: return rejected(
             BuildImportFailure.TreeMismatch(
                 buildTreeId = build.treeId,
                 availableTreeIds = document.trees.map { it.id },
             ),
         )
-    }
     val engine = try {
         TalentAllocationEngine(document, treeId = build.treeId)
     } catch (exception: AllocationEngineException) {
@@ -114,12 +118,18 @@ suspend fun prepareBuildImport(code: String, datasets: TalentDatasetRepository):
     if (!validation.valid) {
         return rejected(BuildImportFailure.InvalidAllocation(validation.issues))
     }
+    val nodes = tree.nodes.associateBy { it.id }
+    val talents = build.allocations.map { allocation ->
+        val entry = nodes.getValue(allocation.nodeId).entries.first { it.id == allocation.entryId }
+        BuildImportTalent(allocation, entry.name, entry.maxRank)
+    }
     return BuildImportPreparation.Ready(
         BuildImportPreview(
             build = build,
             className = document.classInfo.name,
             spentPoints = validation.spentPoints,
             pointBudget = validation.pointBudget,
+            talents = talents,
         ),
     )
 }

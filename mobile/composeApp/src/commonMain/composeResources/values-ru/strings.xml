@@ -292,6 +292,9 @@
     <!-- подтверждение импорта -->
     <string name="import_preview_title">Импортировать этот билд?</string>
     <string name="import_preview_points">Очки: %1$d / %2$d</string>
+    <string name="import_preview_empty">Очки не вложены</string>
+    <string name="import_preview_entry">Талант %1$d</string>
+    <string name="import_preview_talents">Выбранные таланты</string>
     <string name="import_preview_body">Импорт добавит на устройство новый независимый билд. Остальные билды не изменятся.</string>
     <string name="import_confirm">Импортировать</string>
     <string name="import_saving">Импортируем…</string>
@@ -302,6 +305,8 @@
     <string name="import_error_not_a_code">Это не код билда TalentForge</string>
     <string name="import_error_unsupported_version">Этот код создан в более новой версии TalentForge. Обновите приложение, чтобы импортировать его.</string>
     <string name="import_error_damaged">Код повреждён или неполон. Скопируйте его ещё раз из исходного сообщения.</string>
+    <string name="import_error_invalid_link">Ссылка на билд недействительна или повреждена.</string>
+    <string name="import_error_unsupported_link">Формат ссылки на билд не поддерживается.</string>
     <string name="import_error_client_build">Билд создан для данных талантов %1$s, которых нет в этой версии TalentForge.</string>
     <string name="import_error_class">Билд создан для класса, которого нет в этих данных талантов.</string>
     <string name="import_error_allocation">Таланты в этом коде не образуют допустимый билд для его данных талантов.</string>

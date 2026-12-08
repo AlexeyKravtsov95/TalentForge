@@ -5,7 +5,7 @@ import ComposeApp
 struct iOSApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            BuildLinkScene()
                 // The Compose view covers the whole window so the TalentForge
                 // dark background paints through the system safe regions
                 // (the common screen insets the content itself via
@@ -15,5 +15,16 @@ struct iOSApp: App {
                 .ignoresSafeArea()
                 .preferredColorScheme(.dark)
         }
+    }
+}
+
+private struct BuildLinkScene: View {
+    @State private var incomingBuildLinks = IncomingBuildLinks()
+
+    var body: some View {
+        ContentView(incomingBuildLinks: incomingBuildLinks)
+            .onOpenURL { url in
+                incomingBuildLinks.open(url: url.absoluteString)
+            }
     }
 }

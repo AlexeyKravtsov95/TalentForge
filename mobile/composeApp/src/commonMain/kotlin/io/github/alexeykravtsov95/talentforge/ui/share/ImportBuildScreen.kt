@@ -27,6 +27,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -66,6 +67,9 @@ import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.imp
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_paste
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_paste_action
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_preview_body
+import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_preview_empty
+import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_preview_entry
+import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_preview_talents
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_preview_points
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_preview_title
 import io.github.alexeykravtsov95.talentforge.composeapp.generated.resources.import_saving
@@ -75,6 +79,8 @@ import io.github.alexeykravtsov95.talentforge.data.TalentDatasetRepository
 import io.github.alexeykravtsov95.talentforge.data.builds.LocalBuildRepository
 import io.github.alexeykravtsov95.talentforge.share.BuildImportPreview
 import io.github.alexeykravtsov95.talentforge.ui.builds.DialogScrim
+import io.github.alexeykravtsov95.talentforge.ui.lang.AppLanguage
+import io.github.alexeykravtsov95.talentforge.ui.lang.appLanguage
 import io.github.alexeykravtsov95.talentforge.ui.library.ClassArtworkMark
 import io.github.alexeykravtsov95.talentforge.ui.library.ClassArtworkSlot
 import io.github.alexeykravtsov95.talentforge.ui.library.PrimaryActionButton
@@ -120,6 +126,7 @@ fun ImportBuildScreen(
     sharing: BuildCodeSharing,
     onBack: () -> Unit,
     onImported: (String) -> Unit,
+    incomingBuildLinks: IncomingBuildLinks? = null,
     /** M5.OTA.3: on-demand datasets of a code's client build (see [BuildImportController]); `null` without OTA. */
     resolveDataset: (suspend (io.github.alexeykravtsov95.talentforge.data.DatasetBundleId) -> TalentDatasetRepository?)? = null,
 ) {
@@ -136,6 +143,14 @@ fun ImportBuildScreen(
     fun hideKeyboard() {
         keyboard?.hide()
         focusManager.clearFocus()
+    }
+
+    val pendingLink = incomingBuildLinks?.pending
+    LaunchedEffect(pendingLink, saving, controller) {
+        if (pendingLink != null && controller.openLink(pendingLink)) {
+            incomingBuildLinks.consume(pendingLink)
+            hideKeyboard()
+        }
     }
 
     // Back closes the confirmation surface first (never a write); while the
@@ -398,10 +413,40 @@ private fun ImportPreviewDialog(
                     text = stringResource(Res.string.import_preview_body),
                     style = TalentForgeTypography.bodySmall.copy(color = colors.textSecondary),
                 )
-                when {
-                    saving -> StatusLine(stringResource(Res.string.import_saving), colors.textSecondary)
-                    saveFailed -> StatusLine(stringResource(Res.string.import_error_storage), colors.danger)
+                if (preview.talents.isEmpty()) {
+                    BasicText(
+                        text = stringResource(Res.string.import_preview_empty),
+                        style = TalentForgeTypography.bodySmall.copy(color = colors.textSecondary),
+                    )
+                } else {
+                    BasicText(
+                        text = stringResource(Res.string.import_preview_talents),
+                        style = TalentForgeTypography.meta.copy(color = colors.textSecondary),
+                    )
+                    val showEnglishLabel = appLanguage() == AppLanguage.RUSSIAN
+                    for (talent in preview.talents) {
+                        val name = talent.name?.let { if (showEnglishLabel) "$it · EN" else it }
+                            ?: stringResource(Res.string.import_preview_entry, talent.allocation.entryId)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(TalentForgeSpacing.inline),
+                        ) {
+                            BasicText(
+                                text = name,
+                                style = TalentForgeTypography.bodySmall.copy(color = colors.textPrimary),
+                                modifier = Modifier.weight(1f),
+                            )
+                            BasicText(
+                                text = "${talent.allocation.rank}/${talent.maxRank}",
+                                style = TalentForgeTypography.meta.copy(color = colors.textSecondary),
+                            )
+                        }
+                    }
                 }
+            }
+            when {
+                saving -> StatusLine(stringResource(Res.string.import_saving), colors.textSecondary)
+                saveFailed -> StatusLine(stringResource(Res.string.import_error_storage), colors.danger)
             }
             val confirm = stringResource(Res.string.import_confirm)
             val cancel = stringResource(Res.string.common_cancel)
