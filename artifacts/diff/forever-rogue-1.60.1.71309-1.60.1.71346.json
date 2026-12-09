@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 4,
+    "token": "ROGUE",
+    "name": "Rogue"
+  },
+  "fromBuild": "1.60.1.71309",
+  "toBuild": "1.60.1.71346",
+  "fromContentHash": "sha256:e618a36b2588ace30aeaa6ab253cad6bd7d85ca2af4e8fc66233904bcfcca558",
+  "toContentHash": "sha256:66e31b30cffb7e1f5fbaf1757d8c05ece769dac42ed2a2d5162631c5b4c6eb71",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 5,
+    "changesByKind": {
+      "descriptionChanged": 1,
+      "effectAdded": 1,
+      "effectBasePointsChanged": 4,
+      "effectRankValueChanged": 5
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 105709,
+      "treeId": 1111,
+      "name": "Mutilate",
+      "changes": [
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 130438,
+          "effectIndex": 3,
+          "rank": null,
+          "old": 20,
+          "new": 50
+        }
+      ]
+    },
+    {
+      "nodeId": 105730,
+      "treeId": 1111,
+      "name": "Aggression",
+      "changes": [
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130459,
+          "effectIndex": 0,
+          "rank": 1,
+          "old": 5,
+          "new": 10
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130459,
+          "effectIndex": 0,
+          "rank": 2,
+          "old": 10,
+          "new": 20
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130459,
+          "effectIndex": 0,
+          "rank": 3,
+          "old": 15,
+          "new": 30
+        }
+      ]
+    },
+    {
+      "nodeId": 105748,
+      "treeId": 1111,
+      "name": "Hemorrhage",
+      "changes": [
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 130477,
+          "effectIndex": 2,
+          "rank": null,
+          "old": 15,
+          "new": 40
+        },
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 130477,
+          "effectIndex": 3,
+          "rank": null,
+          "old": 100,
+          "new": 145
+        },
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 130477,
+          "effectIndex": 4,
+          "rank": null,
+          "old": 145,
+          "new": 210
+        }
+      ]
+    },
+    {
+      "nodeId": 105750,
+      "treeId": 1111,
+      "name": "Boot Knife",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 130479,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Grants your Shank ability a $s1% chance to add $s2 Combo Points to the target.",
+          "new": "Grants your Shank ability a $s1% chance to add $s2 Combo Points to the target and cause your next Finishing Move to cost $s3 less Energy."
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 130479,
+          "effectIndex": 2,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 2,
+            "perRank": null,
+            "perRankStatus": "none",
+            "basePoints": -10,
+            "unresolvedReason": null
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": 113635,
+      "treeId": 1111,
+      "name": "Dual Wield Specialization",
+      "changes": [
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141297,
+          "effectIndex": 0,
+          "rank": 1,
+          "old": 25,
+          "new": 50
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141297,
+          "effectIndex": 0,
+          "rank": 2,
+          "old": 50,
+          "new": 100
+        }
+      ]
+    }
+  ]
+}
