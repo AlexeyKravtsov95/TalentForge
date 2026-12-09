@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 1,
+    "token": "WARRIOR",
+    "name": "Warrior"
+  },
+  "fromBuild": "1.60.1.71309",
+  "toBuild": "1.60.1.71346",
+  "fromContentHash": "sha256:5587b85f7017a7a937ca83f14e98fd6b92f4da428f5692951c4ece90720e1574",
+  "toContentHash": "sha256:52c0536d631269a4cfe95610db1f68250cf47edc12749ad3a314f28100dfbd32",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "changesByKind": {}
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": []
+}

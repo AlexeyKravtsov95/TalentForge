@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 7,
+    "token": "SHAMAN",
+    "name": "Shaman"
+  },
+  "fromBuild": "1.60.1.71309",
+  "toBuild": "1.60.1.71346",
+  "fromContentHash": "sha256:cb018b81692d1407b477079409f7d4440aac48e8eb7f6f8f2e45a611c0ecccac",
+  "toContentHash": "sha256:650587e7f630f7729d3f6f1d103fa497095ffec15b201cd7c3ae67676f6262dd",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 2,
+    "changesByKind": {
+      "descriptionChanged": 2,
+      "effectAdded": 3,
+      "effectRankValueChanged": 5,
+      "effectStatusChanged": 1
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 104741,
+      "treeId": 1082,
+      "name": "Maelstrom Weapon",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 129401,
+          "effectIndex": null,
+          "rank": null,
+          "old": "When you deal damage with a melee attack, you have a ${($mws*$s2/60)*100}% chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by $m1%. Stacks up to $s3 times. Lasts $408505d.",
+          "new": "Increases your chance to hit with spells by $m4% and when you deal damage with a melee attack, you have a ${($mws*$s2/60)*100}% chance (based on weapon speed) to reduce the cast time and Mana cost of your next Lightning Bolt spell by $m1% and to increase its damage by $s5%. Stacks up to $s3 times. Lasts $408505d."
+        },
+        {
+          "kind": "effectStatusChanged",
+          "entryId": 129401,
+          "effectIndex": 2,
+          "rank": null,
+          "old": "none",
+          "new": "resolved"
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129401,
+          "effectIndex": 2,
+          "rank": 1,
+          "old": null,
+          "new": 5
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129401,
+          "effectIndex": 2,
+          "rank": 2,
+          "old": null,
+          "new": 5
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129401,
+          "effectIndex": 2,
+          "rank": 3,
+          "old": null,
+          "new": 5
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129401,
+          "effectIndex": 2,
+          "rank": 4,
+          "old": null,
+          "new": 5
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129401,
+          "effectIndex": 2,
+          "rank": 5,
+          "old": null,
+          "new": 5
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 129401,
+          "effectIndex": 3,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 3,
+            "perRank": [
+              {
+                "rank": 1,
+                "value": 1
+              },
+              {
+                "rank": 2,
+                "value": 3
+              },
+              {
+                "rank": 3,
+                "value": 5
+              },
+              {
+                "rank": 4,
+                "value": 7
+              },
+              {
+                "rank": 5,
+                "value": 9
+              }
+            ],
+            "perRankStatus": "resolved",
+            "basePoints": 9,
+            "unresolvedReason": null
+          }
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 129401,
+          "effectIndex": 4,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 4,
+            "perRank": [
+              {
+                "rank": 1,
+                "value": 3
+              },
+              {
+                "rank": 2,
+                "value": 6
+              },
+              {
+                "rank": 3,
+                "value": 9
+              },
+              {
+                "rank": 4,
+                "value": 12
+              },
+              {
+                "rank": 5,
+                "value": 15
+              }
+            ],
+            "perRankStatus": "resolved",
+            "basePoints": 15,
+            "unresolvedReason": null
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": 104760,
+      "treeId": 1082,
+      "name": "Call of Thunder",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 129420,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by $s1%.",
+          "new": "Increases the critical strike chance of your Lightning Bolt and Chain Lightning spells by $s1% and reduces their Mana cost by $s2%."
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 129420,
+          "effectIndex": 1,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 1,
+            "perRank": null,
+            "perRankStatus": "none",
+            "basePoints": -50,
+            "unresolvedReason": null
+          }
+        }
+      ]
+    }
+  ]
+}

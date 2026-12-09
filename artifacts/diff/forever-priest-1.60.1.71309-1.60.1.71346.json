@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 5,
+    "token": "PRIEST",
+    "name": "Priest"
+  },
+  "fromBuild": "1.60.1.71309",
+  "toBuild": "1.60.1.71346",
+  "fromContentHash": "sha256:7f272c9fad4b61b2e06a72703b0048713bb7a91ae43a0f13dcf20929d618bb23",
+  "toContentHash": "sha256:3b883c0e6b66ffd2ba278e66bd296d16395f6d9f7222df750020788e64652ddc",
+  "summary": {
+    "added": 0,
+    "removed": 1,
+    "changed": 1,
+    "changesByKind": {
+      "effectRankValueChanged": 2
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [
+    {
+      "nodeId": 105865,
+      "treeId": 1114,
+      "name": "Holy Specialization",
+      "spellId": 14889,
+      "sectionIndex": 1,
+      "position": {
+        "x": 9280,
+        "y": 21300,
+        "row": 32,
+        "column": 7
+      },
+      "maxRank": 5,
+      "relatedNodeId": null
+    }
+  ],
+  "changed": [
+    {
+      "nodeId": 105825,
+      "treeId": 1114,
+      "name": "Improved Mind Flay",
+      "changes": [
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130554,
+          "effectIndex": 0,
+          "rank": 1,
+          "old": 10,
+          "new": 18
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130554,
+          "effectIndex": 0,
+          "rank": 2,
+          "old": 20,
+          "new": 35
+        }
+      ]
+    }
+  ]
+}
