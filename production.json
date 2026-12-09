@@ -1,12 +1,9 @@
 {
   "stateVersion": 1,
   "kind": "notify-production-state",
-  "notifiedRelease": "1.60.1.71309-r1",
+  "notifiedRelease": "1.60.1.71346-r1",
   "failuresNotified": [
-    "ota-production/reconcile/PUBLISH",
-    "ota-production/publish/PLANNING/BASE_NOT_CURRENT",
-    "ota-production/publish/PLANNING/REQUEST_AUTHORIZATION_FAILED",
-    "ota-production/publish/UPLOAD/UPLOAD_FAILED"
+    "ota-production/reconcile/PUBLISH"
   ],
-  "updatedAt": "2026-12-09T13:40:23+00:00"
+  "updatedAt": "2026-12-09T14:00:52+00:00"
 }
