@@ -5,7 +5,8 @@
   "failuresNotified": [
     "ota-production/reconcile/PUBLISH",
     "ota-production/publish/PLANNING/BASE_NOT_CURRENT",
-    "ota-production/publish/PLANNING/REQUEST_AUTHORIZATION_FAILED"
+    "ota-production/publish/PLANNING/REQUEST_AUTHORIZATION_FAILED",
+    "ota-production/publish/UPLOAD/UPLOAD_FAILED"
   ],
-  "updatedAt": "2026-12-09T05:55:20Z"
+  "updatedAt": "2026-12-09T13:40:23+00:00"
 }
