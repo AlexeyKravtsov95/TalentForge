@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 2,
+    "token": "PALADIN",
+    "name": "Paladin"
+  },
+  "fromBuild": "1.60.1.71309",
+  "toBuild": "1.60.1.71346",
+  "fromContentHash": "sha256:9021ceceb3f6ed8c879b3eb4775f86bf5e62f76a8c69cc2eea50ff44faa27a67",
+  "toContentHash": "sha256:2f0646ed42b61e56417e8a5e5d0ca2296449b67aacb7a1877dac62464fb3b825",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 2,
+    "changesByKind": {
+      "effectBasePointsChanged": 1,
+      "effectRankValueChanged": 3
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 105628,
+      "treeId": 1100,
+      "name": "Holy Shield",
+      "changes": [
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 130352,
+          "effectIndex": 1,
+          "rank": null,
+          "old": 75,
+          "new": 62
+        }
+      ]
+    },
+    {
+      "nodeId": 105634,
+      "treeId": 1100,
+      "name": "Improved Righteous Fury",
+      "changes": [
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130358,
+          "effectIndex": 0,
+          "rank": 1,
+          "old": -3,
+          "new": -4
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130358,
+          "effectIndex": 0,
+          "rank": 2,
+          "old": -6,
+          "new": -8
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130358,
+          "effectIndex": 0,
+          "rank": 3,
+          "old": -9,
+          "new": -12
+        }
+      ]
+    }
+  ]
+}

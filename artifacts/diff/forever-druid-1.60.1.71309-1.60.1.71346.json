@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 11,
+    "token": "DRUID",
+    "name": "Druid"
+  },
+  "fromBuild": "1.60.1.71309",
+  "toBuild": "1.60.1.71346",
+  "fromContentHash": "sha256:6f6abbc98eaf56b658118ef2265359058133337317737481637388b77e649c07",
+  "toContentHash": "sha256:2262b20ac418535d1b35892f513d2eb9a343b702c0ad0ccec50ca1249465f010",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 3,
+    "changesByKind": {
+      "effectBasePointsChanged": 1,
+      "effectRankValueChanged": 8
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 104942,
+      "treeId": 1089,
+      "name": "Thick Hide",
+      "changes": [
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129602,
+          "effectIndex": 0,
+          "rank": 1,
+          "old": 67,
+          "new": 100
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129602,
+          "effectIndex": 0,
+          "rank": 2,
+          "old": 133,
+          "new": 200
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129602,
+          "effectIndex": 0,
+          "rank": 3,
+          "old": 200,
+          "new": 300
+        }
+      ]
+    },
+    {
+      "nodeId": 104949,
+      "treeId": 1089,
+      "name": "Lacerate",
+      "changes": [
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 129609,
+          "effectIndex": 1,
+          "rank": null,
+          "old": 10,
+          "new": 20
+        }
+      ]
+    },
+    {
+      "nodeId": 104954,
+      "treeId": 1089,
+      "name": "Natural Reaction",
+      "changes": [
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129614,
+          "effectIndex": 0,
+          "rank": 1,
+          "old": 1,
+          "new": 2
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129614,
+          "effectIndex": 0,
+          "rank": 2,
+          "old": 2,
+          "new": 4
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129614,
+          "effectIndex": 0,
+          "rank": 3,
+          "old": 3,
+          "new": 6
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129614,
+          "effectIndex": 0,
+          "rank": 4,
+          "old": 4,
+          "new": 8
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129614,
+          "effectIndex": 0,
+          "rank": 5,
+          "old": 5,
+          "new": 10
+        }
+      ]
+    }
+  ]
+}
