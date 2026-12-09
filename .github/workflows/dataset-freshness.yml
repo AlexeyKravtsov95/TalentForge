@@ -79,6 +79,24 @@ jobs:
           --report freshness/freshness.json
           --check-exit-code "$CHECK_EXIT_CODE"
 
+  # GITHUB_TOKEN dispatches do not produce a downstream workflow_run.
+  prepare-after-backup:
+    needs: freshness
+    if: >-
+      !cancelled() && needs.freshness.result != 'skipped' &&
+      github.repository == 'AlexeyKravtsov95/TalentForge' && github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' && github.actor == 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch OTA data preparation for the backup check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/workflows/ota-prepare.yml/dispatches" -f ref=main
+
   # M5.NOTIFY: the owner's personal Telegram copy of this answer. Runs after the tracking
   # issue exists (its URL goes into the message). Read-only about the pipeline: its own
   # status (SENT / SKIPPED / FAILED) lives in the job summary, and continue-on-error keeps

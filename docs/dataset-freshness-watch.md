@@ -32,7 +32,11 @@ update.
   check prevents another dispatch. If both schedules are delayed, recovery waits for the next run.
 * Only the build index (`GET https://wago.tools/api/builds`) is read; no DB2 table is
   downloaded.
-* Permissions: `contents: read`, `issues: write`; the built-in `GITHUB_TOKEN`, no PAT.
+* The backup dispatches `Dataset freshness` with `GITHUB_TOKEN`, which suppresses the
+  usual `workflow_run` handoff. After the backup check, an isolated job with `actions: write`
+  explicitly dispatches **OTA data preparation** on `main`, including when the freshness
+  check reports `OUTDATED`. Scheduled and human-dispatched checks use `workflow_run`.
+* The check uses `contents: read` and `issues: write` with the built-in `GITHUB_TOKEN`.
 * `concurrency: dataset-freshness` (queued, not cancelled): two runs never race to open
   an issue.
 * The check's non-zero codes do not stop the job early: the report is uploaded and the
