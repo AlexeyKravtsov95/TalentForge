@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 4,
+    "token": "ROGUE",
+    "name": "Rogue"
+  },
+  "fromBuild": "1.60.1.71346",
+  "toBuild": "1.60.1.71427",
+  "fromContentHash": "sha256:66e31b30cffb7e1f5fbaf1757d8c05ece769dac42ed2a2d5162631c5b4c6eb71",
+  "toContentHash": "sha256:abb05fb7d017a1f41389cf4ea6fe32517ca2d8c4a180008f8f8ce3a597ed462a",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "changesByKind": {}
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": []
+}
