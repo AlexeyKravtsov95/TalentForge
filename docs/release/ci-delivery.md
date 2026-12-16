@@ -153,6 +153,12 @@ Xcode-managed (облачный) сертификат распространен
 
 ## 5. Запуск 🔑
 
+Для внутреннего тестирования Google Play выберите `play_target=internal`,
+`platforms=android`, `mode=deliver` и `apk_stores=none`. Workflow использует
+трек `internal` с состоянием `completed`; существующий `PLAY_TRACK` по-прежнему
+задаёт закрытый трек для `play_target=closed`. Для пробной проверки можно
+выбрать `mode=verify`. Требования к `main`, подписи и проверкам CI действуют для обоих режимов.
+
 Предусловия:
 
 - Номера версий подняты **отдельным PR** и влиты в `main`; workflow версии не меняет. Израсходованы: Android `versionCode` `2`, `3`, `4` (`2` и `3` — ручные загрузки в Play; `3` стоит на треке `alpha`, его нашла проверка Play в запуске [40502271588](https://github.com/AlexeyKravtsov95/TalentForge/actions/runs/40502271588) и остановила Android-ветку с `CONFLICT`; `4` доставлен запуском [40540792139](https://github.com/AlexeyKravtsov95/TalentForge/actions/runs/40540792139), [журнал](android-versioning.md#3-planned-sequence-and-ledger)); iOS `1.0.0 (1)`, `1.0.0 (3)` (загружена и отправлена на App Review) и `1.0.0 (4)` (доставлена тем же запуском во внутренний TestFlight). **Следующая доставка: Android `versionCode 5`, iOS `CURRENT_PROJECT_VERSION 5`.** В `main` пока оба номера `4`: перед следующей доставкой их поднимают отдельными PR. Запуск нового SHA с `versionCode` ≤ `4` или `CURRENT_PROJECT_VERSION` ≤ `4` получит `CONFLICT` ([readiness §2](apple-appstore/readiness.md#2-конфигурация-release-сборки)). Доставка во внутренний TestFlight не затрагивает версию на App Review: workflow не отправляет на ревью и не меняет выбранную там сборку.
