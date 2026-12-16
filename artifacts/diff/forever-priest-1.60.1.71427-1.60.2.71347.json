@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 5,
+    "token": "PRIEST",
+    "name": "Priest"
+  },
+  "fromBuild": "1.60.1.71427",
+  "toBuild": "1.60.2.71347",
+  "fromContentHash": "sha256:460876858aab4f4df3c1962d868d45b67a5ac988eea12926a1fb1f1e7401d185",
+  "toContentHash": "sha256:65f5109342f73ad09d3080ccf156bc0e9554333b683298322978d13fb0115f02",
+  "summary": {
+    "added": 1,
+    "removed": 0,
+    "changed": 0,
+    "changesByKind": {}
+  },
+  "treeChanges": [],
+  "added": [
+    {
+      "nodeId": 105865,
+      "treeId": 1114,
+      "name": "Holy Specialization",
+      "spellId": 14889,
+      "sectionIndex": 1,
+      "position": {
+        "x": 9280,
+        "y": 21300,
+        "row": 32,
+        "column": 7
+      },
+      "maxRank": 5,
+      "relatedNodeId": null
+    }
+  ],
+  "removed": [],
+  "changed": []
+}
