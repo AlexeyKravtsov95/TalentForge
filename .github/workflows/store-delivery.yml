@@ -1,13 +1,14 @@
 name: Store delivery
 
 # Issue #90: the owner delivers one revision of main to the test channels.
-#   Android: signed AAB (upload key) -> the existing Google Play closed test; signed universal
+#   Android: signed AAB (upload key) -> the selected Google Play test track; signed universal
 #            APK (app signing key) -> a verified artifact of this run (RuStore/AppGallery upload
 #            can also be approved once for RuStore/AppGallery production delivery).
 #   iOS:     signed archive -> App Store export (.ipa) -> App Store Connect -> the existing
 #            internal TestFlight group.
 # Production OTA is on in every build; nothing falls back to unsigned, debug or OTA off.
-# play_target=closed keeps the original test-channel path. Production Play is isolated in
+# play_target=closed keeps the original test-channel path. Internal testing selects `internal`.
+# Production Play is isolated in
 # google-play-production; APK stores retain their exact-APK protected approval.
 # mode=verify (the default)
 # builds, signs and checks everything and uploads nothing.
@@ -37,10 +38,10 @@ on:
         options: [verify, deliver]
         default: verify
       play_target:
-        description: "Google Play target (production requires a separate owner approval)"
+        description: "Google Play track (internal is Android-only; production requires separate approval)"
         required: true
         type: choice
-        options: [closed, production]
+        options: [closed, internal, production]
         default: closed
       apk_stores:
         description: "Independent Android public stores (selecting these limits this run to Android)"
@@ -92,20 +93,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           INPUT_REVISION: ${{ inputs.revision }}
-          INPUT_PLATFORMS: ${{ (inputs.play_target == 'production' || inputs.apk_stores != 'none') && 'android' || inputs.platforms }}
+          INPUT_PLATFORMS: ${{ (inputs.play_target != 'closed' || inputs.apk_stores != 'none') && 'android' || inputs.platforms }}
           INPUT_MODE: ${{ inputs.mode }}
         run: >-
           "$PY" tooling/scripts/store_delivery.py gate --repo tooling
           --revision "$INPUT_REVISION" --platforms "$INPUT_PLATFORMS" --mode "$INPUT_MODE"
           --out delivery/gate.json
-      - name: Validate release-scoped notes before any store access
+      - name: Validate delivery options and release notes before any store access
         env:
           PLAY_TARGET: ${{ inputs.play_target }}
           APK_STORES: ${{ inputs.apk_stores }}
         run: |
           set -euo pipefail
+          if [ "$PLAY_TARGET" = internal ] && [ "$APK_STORES" != none ]; then
+            echo "::error::Google Play internal testing cannot be combined with APK store delivery."
+            exit 1
+          fi
           options=()
-          if [ "$PLAY_TARGET" = closed ] && [ "$APK_STORES" = none ]; then
+          if [ "$PLAY_TARGET" != production ] && [ "$APK_STORES" = none ]; then
             options+=(--legacy-closed)
           fi
           "$PY" tooling/scripts/google_play_production.py notes --repo tooling \
@@ -150,7 +155,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          PLAY_TRACK: ${{ vars.PLAY_TRACK }}
+          PLAY_TRACK: ${{ inputs.play_target == 'internal' && 'internal' || vars.PLAY_TRACK }}
         run: >-
           "$PY" tooling/scripts/store_delivery.py play-check --gate delivery/gate.json
           --status delivery/status/android.json
@@ -437,7 +442,7 @@ jobs:
         run: rm -rf "$RUNNER_TEMP/tf-android-signing" src/mobile/composeApp/build/outputs
 
   android-deliver:
-    name: Android - upload to the Google Play closed test
+    name: Android - upload to the selected Google Play test track
     needs: [gate, android-store-check, android-build, ios-store-check, ios-build]
     # every selected platform built and verified first: one failure stops every upload
     if: >-
@@ -475,11 +480,11 @@ jobs:
           aab="$(find delivery/android -maxdepth 1 -name 'TalentForge-*.aab')"
           test "$(printf '%s\n' "$aab" | wc -l)" -eq 1
           echo "aab=$aab" >> "$GITHUB_OUTPUT"
-      - name: Upload to Google Play and release on the closed track
+      - name: Upload to Google Play and release on the selected test track
         env:
           PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          PLAY_TRACK: ${{ vars.PLAY_TRACK }}
-          PLAY_RELEASE_STATUS: ${{ vars.PLAY_RELEASE_STATUS }}
+          PLAY_TRACK: ${{ inputs.play_target == 'internal' && 'internal' || vars.PLAY_TRACK }}
+          PLAY_RELEASE_STATUS: ${{ inputs.play_target == 'internal' && 'completed' || vars.PLAY_RELEASE_STATUS }}
           PLAY_CHANGES_NOT_SENT_FOR_REVIEW: ${{ vars.PLAY_CHANGES_NOT_SENT_FOR_REVIEW }}
           AAB: ${{ steps.files.outputs.aab }}
         run: |

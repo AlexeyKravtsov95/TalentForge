@@ -9,6 +9,8 @@ import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
+import androidx.test.runner.lifecycle.Stage
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildClock
 import io.github.alexeykravtsov95.talentforge.data.builds.BuildLibraryOutcome
 import io.github.alexeykravtsov95.talentforge.data.builds.LocalBuildIdGenerator
@@ -24,12 +26,30 @@ import org.junit.runner.RunWith
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertNull
+import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
 @RunWith(AndroidJUnit4::class)
 class AndroidBuildLinkUiTest {
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context get() = instrumentation.targetContext
     private val automation get() = instrumentation.uiAutomation
+
+    @Test
+    fun appLinkFilterMatchesOnlyTheExactHttpsRoute() {
+        assertEquals(
+            MainActivity::class.java.name,
+            linkIntent(WARRIOR_CODE).resolveActivity(context.packageManager)?.className,
+        )
+        val otherUrls = listOf(
+            "http://open.mythweld.com/build#$WARRIOR_CODE",
+            "https://mythweld.com/build#$WARRIOR_CODE",
+            "https://open.mythweld.com/build/#$WARRIOR_CODE",
+            "https://open.mythweld.com/build/extra#$WARRIOR_CODE",
+            "https://open.mythweld.com/builds#$WARRIOR_CODE",
+        )
+        otherUrls.forEach { url -> assertNull(browsableIntent(url).resolveActivity(context.packageManager), url) }
+    }
 
     @Test
     fun coldAndWarmUrlsOpenTheImportFlow() {
@@ -53,8 +73,8 @@ class AndroidBuildLinkUiTest {
             try {
                 instrumentation.runOnMainSync { activity.setShowWhenLocked(true) }
 
-                fun deliver(fragment: String) = instrumentation.runOnMainSync {
-                    instrumentation.callActivityOnNewIntent(activity, linkIntent(fragment))
+                fun deliver(fragment: String) {
+                    context.startActivity(linkIntent(fragment).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 }
 
                 awaitText("Import this build?")
@@ -74,8 +94,16 @@ class AndroidBuildLinkUiTest {
                 awaitText(missing)
                 assertNull(storage.read())
 
+                instrumentation.runOnMainSync { assertTrue(activity.moveTaskToBack(true)) }
                 deliver(WARRIOR_CODE)
                 awaitText("Import this build?")
+                awaitText("Game build 1.60.1.70374")
+                awaitText("Points: 13 / 51")
+                awaitText("Booming Voice")
+                instrumentation.runOnMainSync {
+                    val resumed = ActivityLifecycleMonitorRegistry.getInstance().getActivitiesInStage(Stage.RESUMED)
+                    assertSame(activity, resumed.single())
+                }
                 click("Import")
                 awaitText("Warrior build")
                 val draft = assertIs<BuildLibraryOutcome.Loaded<List<LocalBuildRecord>>>(repository.load()).value.single()
@@ -92,8 +120,11 @@ class AndroidBuildLinkUiTest {
         }
     }
 
-    private fun linkIntent(fragment: String) = Intent(Intent.ACTION_VIEW, Uri.parse("https://open.mythweld.com/build#$fragment"))
-        .setClass(context, MainActivity::class.java)
+    private fun linkIntent(fragment: String) = browsableIntent("https://open.mythweld.com/build#$fragment")
+
+    private fun browsableIntent(url: String) = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        .addCategory(Intent.CATEGORY_BROWSABLE)
+        .setPackage(context.packageName)
 
     private fun click(text: String) {
         var node: AccessibilityNodeInfo? = awaitText(text)
