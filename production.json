@@ -1,11 +1,9 @@
 {
   "stateVersion": 1,
   "kind": "notify-production-state",
-  "notifiedRelease": "1.60.1.71427-r1",
+  "notifiedRelease": "1.60.1.71542-r1",
   "failuresNotified": [
-    "ota-production/reconcile/PUBLISH",
-    "ota-production/publish/PLANNING/BASE_NOT_CURRENT",
-    "ota-production/publish/PLANNING/CI_PENDING"
+    "ota-production/reconcile/PUBLISH"
   ],
-  "updatedAt": "2026-12-18T06:45:13Z"
+  "updatedAt": "2026-12-18T10:10:42+00:00"
 }
