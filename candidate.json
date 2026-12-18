@@ -18,7 +18,9 @@
     "1.60.2.71347-r1",
     "1.60.1.71542-r1"
   ],
-  "failuresNotified": [],
+  "failuresNotified": [
+    "ota-prepare/propose"
+  ],
   "pending": [],
-  "updatedAt": "2026-12-18T07:12:01Z"
+  "updatedAt": "2026-12-18T09:44:12Z"
 }
