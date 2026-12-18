@@ -1,7 +1,7 @@
 {
   "stateVersion": 1,
   "kind": "notify-freshness-state",
-  "notifiedBuild": "1.60.2.71347",
+  "notifiedBuild": "1.60.1.71542",
   "failuresNotified": [],
-  "updatedAt": "2026-12-18T00:48:30Z"
+  "updatedAt": "2026-12-18T06:45:50Z"
 }
