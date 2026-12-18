@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 9,
+    "token": "WARLOCK",
+    "name": "Warlock"
+  },
+  "fromBuild": "1.60.1.71427",
+  "toBuild": "1.60.1.71542",
+  "fromContentHash": "sha256:66f3d133b2fb27040016cefa5e931fe03b439dbb49657d700f0a038882b4de14",
+  "toContentHash": "sha256:c02d990c617943bfde34713765fc8a0a88ca884d1563243b789f3ae822676e28",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "changesByKind": {}
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": []
+}

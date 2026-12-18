@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 8,
+    "token": "MAGE",
+    "name": "Mage"
+  },
+  "fromBuild": "1.60.1.71427",
+  "toBuild": "1.60.1.71542",
+  "fromContentHash": "sha256:a5c8a48d260f6a70622148e2ffb5572a406c05b5b96b2061e922f74e8458818a",
+  "toContentHash": "sha256:716db0b5957c7642b4f2c0df679ee06ae5e82598d9601f134c0e1a1340fa3a9e",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 2,
+    "changesByKind": {
+      "descriptionChanged": 1,
+      "effectBasePointsChanged": 1
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 105762,
+      "treeId": 1112,
+      "name": "Ice Barrier",
+      "changes": [
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 130491,
+          "effectIndex": 0,
+          "rank": null,
+          "old": 431,
+          "new": 517
+        }
+      ]
+    },
+    {
+      "nodeId": 105763,
+      "treeId": 1112,
+      "name": "Winter's Chill",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 130492,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a $m2% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by $12579s1% and it gains an additional $s3% of your spell damage, stacking up to $s1 times.",
+          "new": "Gives your Frostbolt and Fingers of Frost empowered Ice Lance spells a $m2% chance to apply Winter's Chill, increasing the target's damage taken from your next Cone of Cold by $12579s1% and it gains an additional $s3% of your spell damage, stacking up to $s1 times. Frostbolt's chance is reduced for ranks with shorter base cast times."
+        }
+      ]
+    }
+  ]
+}

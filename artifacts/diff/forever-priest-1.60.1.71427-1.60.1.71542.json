@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 5,
+    "token": "PRIEST",
+    "name": "Priest"
+  },
+  "fromBuild": "1.60.1.71427",
+  "toBuild": "1.60.1.71542",
+  "fromContentHash": "sha256:460876858aab4f4df3c1962d868d45b67a5ac988eea12926a1fb1f1e7401d185",
+  "toContentHash": "sha256:cdea6e2e36392b0364ed1666ca942ec7a98115b33b8a74d18183051a4912098c",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 2,
+    "changesByKind": {
+      "descriptionChanged": 1,
+      "effectAdded": 2,
+      "effectBasePointsChanged": 1
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 105836,
+      "treeId": 1114,
+      "name": "Power Infusion",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 130565,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Infuses the target with power, increasing their spell damage and healing done by $s2% for $d.",
+          "new": "Infuses the Priest and their target with power, increasing their spell damage and healing done by $s2% for $d."
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 130565,
+          "effectIndex": 2,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 2,
+            "perRank": null,
+            "perRankStatus": "none",
+            "basePoints": 20,
+            "unresolvedReason": null
+          }
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 130565,
+          "effectIndex": 3,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 3,
+            "perRank": null,
+            "perRankStatus": "none",
+            "basePoints": 20,
+            "unresolvedReason": null
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": 105839,
+      "treeId": 1114,
+      "name": "Soul Warding",
+      "changes": [
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 130568,
+          "effectIndex": 1,
+          "rank": null,
+          "old": -15,
+          "new": -60
+        }
+      ]
+    }
+  ]
+}

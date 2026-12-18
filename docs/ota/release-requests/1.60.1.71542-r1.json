@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "repository": "AlexeyKravtsov95/TalentForge",
+  "game": "forever",
+  "build": "1.60.1.71542",
+  "revision": 1,
+  "releaseId": "1.60.1.71542-r1",
+  "sourceCommit": "7438d55e13a8555748d77e5a4f0442a92954d670",
+  "createdAt": "2026-12-18T07:11:27Z",
+  "manifestSha256": "sha256:23ed374f7079a11e4936b9fd01badb3cc95c8ad82dbc5734e0872dc266d37192",
+  "baseReleaseId": "1.60.1.71427-r1",
+  "baseManifestSha256": "sha256:1d2bd986973dadceeef174619546486fc72310fbab66ded0d4ee71fdb84a8990",
+  "stagingRun": {
+    "workflowPath": ".github/workflows/ota-staging-verify.yml",
+    "runId": 50249609655,
+    "attempt": 1,
+    "headSha": "7d5a886acaf9577d8629cc2a8ce56aa4ff2a19b2"
+  },
+  "packageRun": {
+    "workflowPath": ".github/workflows/ota-release-package.yml",
+    "runId": 50250366013,
+    "attempt": 1,
+    "headSha": "7d5a886acaf9577d8629cc2a8ce56aa4ff2a19b2"
+  },
+  "artifact": {
+    "artifactId": 17206511740,
+    "name": "ota-release-package-50250366013-1",
+    "archiveSha256": "sha256:826352b4c78ef665b1ba0160edbe78afb3c845774aca8beeef2322ce6eeaeb5a"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 1,
+    "token": "WARRIOR",
+    "name": "Warrior"
+  },
+  "fromBuild": "1.60.1.71427",
+  "toBuild": "1.60.1.71542",
+  "fromContentHash": "sha256:a076e3f73b677d9cbfc919f94b900c78e5c63aa7e6632387c3e69ead456fe2f2",
+  "toContentHash": "sha256:7e56760f1b7db922699a399fd83f80d80e834acb732e15653dbe73fe691f36a9",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 4,
+    "changesByKind": {
+      "descriptionChanged": 3,
+      "effectAdded": 4,
+      "effectRankValueChanged": 5,
+      "maxRankChanged": 1
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 105931,
+      "treeId": 1117,
+      "name": "Enrage",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 130661,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Gives you a $h% chance to deal $m1% increased Physical damage for $12880d after being the victim of any damaging attack.",
+          "new": "Gives you a $m2% chance to deal $m1% increased Physical damage after being the victim of any damaging attack, and a $h% chance to deal $m3% increased Physical damage after being the victim of a Critical Strike. Lasts $12880d."
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 130661,
+          "effectIndex": 1,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 1,
+            "perRank": [
+              {
+                "rank": 1,
+                "value": 30
+              },
+              {
+                "rank": 2,
+                "value": 30
+              },
+              {
+                "rank": 3,
+                "value": 30
+              },
+              {
+                "rank": 4,
+                "value": 30
+              },
+              {
+                "rank": 5,
+                "value": 30
+              }
+            ],
+            "perRankStatus": "resolved",
+            "basePoints": 30,
+            "unresolvedReason": null
+          }
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 130661,
+          "effectIndex": 2,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 2,
+            "perRank": [
+              {
+                "rank": 1,
+                "value": 5
+              },
+              {
+                "rank": 2,
+                "value": 10
+              },
+              {
+                "rank": 3,
+                "value": 15
+              },
+              {
+                "rank": 4,
+                "value": 20
+              },
+              {
+                "rank": 5,
+                "value": 25
+              }
+            ],
+            "perRankStatus": "resolved",
+            "basePoints": 0,
+            "unresolvedReason": null
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": 105941,
+      "treeId": 1117,
+      "name": "Mortal Strike",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 130671,
+          "effectIndex": null,
+          "rank": null,
+          "old": "A vicious strike that deals weapon damage plus $s2 and wounds the target, reducing the effectiveness of any healing by $s1% for $d.",
+          "new": "A vicious strike that deals $s3% weapon damage plus $s2 and wounds the target, reducing the effectiveness of any healing by $s1% for $d."
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 130671,
+          "effectIndex": 2,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 2,
+            "perRank": null,
+            "perRankStatus": "none",
+            "basePoints": 150,
+            "unresolvedReason": null
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": 105949,
+      "treeId": 1117,
+      "name": "Spearing Strike",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 130679,
+          "effectIndex": null,
+          "rank": null,
+          "old": "A brutal attack that deals $s2% weapon damage. Deals an additional ${$s2*$s3}% weapon damage against Giants, Dragonkin, and mounted targets. Mounted targets are dismounted.",
+          "new": "A brutal attack that generates ${$s4/10} Rage and deals $s2% weapon damage. Deals an additional ${$s2*$s3}% weapon damage against Giants, Dragonkin, mounted targets, and targets with an active Physical damage Absorb effect. Mounted targets are dismounted."
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 130679,
+          "effectIndex": 3,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 3,
+            "perRank": null,
+            "perRankStatus": "none",
+            "basePoints": 150,
+            "unresolvedReason": null
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": 113570,
+      "treeId": 1117,
+      "name": "Iron Will",
+      "changes": [
+        {
+          "kind": "maxRankChanged",
+          "entryId": null,
+          "effectIndex": null,
+          "rank": null,
+          "old": 5,
+          "new": 3
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141192,
+          "effectIndex": 0,
+          "rank": 1,
+          "old": 3,
+          "new": 5
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141192,
+          "effectIndex": 0,
+          "rank": 2,
+          "old": 6,
+          "new": 10
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141192,
+          "effectIndex": 0,
+          "rank": 3,
+          "old": 9,
+          "new": 15
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141192,
+          "effectIndex": 0,
+          "rank": 4,
+          "old": 12,
+          "new": null
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141192,
+          "effectIndex": 0,
+          "rank": 5,
+          "old": 15,
+          "new": null
+        }
+      ]
+    }
+  ]
+}
