@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 2,
+    "token": "PALADIN",
+    "name": "Paladin"
+  },
+  "fromBuild": "1.60.1.71427",
+  "toBuild": "1.60.1.71542",
+  "fromContentHash": "sha256:aefa6be3c97d0f0b5768619ad60c2aa9d9c76afdebf09df450fec2e03feb8d12",
+  "toContentHash": "sha256:9ab93f689ba266d2c59333c327a2734984ae7aef8afc6da3cc0ec7678ba91505",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 2,
+    "changesByKind": {
+      "descriptionChanged": 1,
+      "effectRankValueChanged": 10,
+      "effectStatusChanged": 1
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 105329,
+      "treeId": 1100,
+      "name": "Illumination",
+      "changes": [
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130023,
+          "effectIndex": 1,
+          "rank": 1,
+          "old": 10,
+          "new": 70
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130023,
+          "effectIndex": 1,
+          "rank": 2,
+          "old": 20,
+          "new": 70
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130023,
+          "effectIndex": 1,
+          "rank": 3,
+          "old": 30,
+          "new": 70
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130023,
+          "effectIndex": 1,
+          "rank": 4,
+          "old": 40,
+          "new": 70
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130023,
+          "effectIndex": 1,
+          "rank": 5,
+          "old": 50,
+          "new": 70
+        },
+        {
+          "kind": "effectStatusChanged",
+          "entryId": 130023,
+          "effectIndex": 2,
+          "rank": null,
+          "old": "none",
+          "new": "resolved"
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130023,
+          "effectIndex": 2,
+          "rank": 1,
+          "old": null,
+          "new": 70
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130023,
+          "effectIndex": 2,
+          "rank": 2,
+          "old": null,
+          "new": 70
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130023,
+          "effectIndex": 2,
+          "rank": 3,
+          "old": null,
+          "new": 70
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130023,
+          "effectIndex": 2,
+          "rank": 4,
+          "old": null,
+          "new": 70
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 130023,
+          "effectIndex": 2,
+          "rank": 5,
+          "old": null,
+          "new": 70
+        }
+      ]
+    },
+    {
+      "nodeId": 110873,
+      "treeId": 1100,
+      "name": "Infusion of Light",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 137871,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Your Holy Shock and Flash of Light critical hits reduce the cast time of your next Holy Light cast within $437063d by ${$m1/-1000}.1 sec.",
+          "new": "Your Holy Shock and Flash of Light critical hits reduce the cast time of your Holy Light by ${$m1/-1000}.1 sec for $437063d."
+        }
+      ]
+    }
+  ]
+}

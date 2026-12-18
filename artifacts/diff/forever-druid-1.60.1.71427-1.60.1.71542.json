@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 11,
+    "token": "DRUID",
+    "name": "Druid"
+  },
+  "fromBuild": "1.60.1.71427",
+  "toBuild": "1.60.1.71542",
+  "fromContentHash": "sha256:fd667776bed279194c23b83eb2c4a847f698f4b9ec9757bca424c8119fb7fcdd",
+  "toContentHash": "sha256:99964a08bca1155130b3faa96b9ff6d6a3aeeb5c2f671da25fe857ae90c3f179",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "changesByKind": {}
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": []
+}

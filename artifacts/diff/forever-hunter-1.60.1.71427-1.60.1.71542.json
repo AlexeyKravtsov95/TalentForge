@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 3,
+    "token": "HUNTER",
+    "name": "Hunter"
+  },
+  "fromBuild": "1.60.1.71427",
+  "toBuild": "1.60.1.71542",
+  "fromContentHash": "sha256:87d2f922b5e52b345fbd09e34dfa4427b23c08b5ba40eb5d2d95a3f36475a548",
+  "toContentHash": "sha256:be050b4e97d6646580cb1d7fa19e22b29871bfe2d18643450f4d19d9f8dc5709",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "changesByKind": {}
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": []
+}

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 7,
+    "token": "SHAMAN",
+    "name": "Shaman"
+  },
+  "fromBuild": "1.60.1.71427",
+  "toBuild": "1.60.1.71542",
+  "fromContentHash": "sha256:17ad7f60687c13e51ab82a8287f2324da4f30e0a4ab49294609c8d6ec8ce7b3f",
+  "toContentHash": "sha256:d265ac9f0fd4586af4bbbc42a4f0ca972b23fc13d4190c85a435fc7a316c86fc",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 3,
+    "changesByKind": {
+      "descriptionChanged": 1,
+      "effectAdded": 1,
+      "effectBasePointsChanged": 1,
+      "effectRankValueChanged": 5
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 104724,
+      "treeId": 1082,
+      "name": "Riptide",
+      "changes": [
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 129384,
+          "effectIndex": 2,
+          "rank": null,
+          "old": 25,
+          "new": 50
+        }
+      ]
+    },
+    {
+      "nodeId": 104725,
+      "treeId": 1082,
+      "name": "Purification",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 129385,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Increases the effectiveness of your healing spells by $m1%.",
+          "new": "Increases the effectiveness of your healing spells by $m1% and reduces the cast time of Healing Wave and Chain Heal by ${$m3/-1000}.1 sec."
+        },
+        {
+          "kind": "effectAdded",
+          "entryId": 129385,
+          "effectIndex": 2,
+          "rank": null,
+          "old": null,
+          "new": {
+            "index": 2,
+            "perRank": [
+              {
+                "rank": 1,
+                "value": -100
+              },
+              {
+                "rank": 2,
+                "value": -200
+              },
+              {
+                "rank": 3,
+                "value": -300
+              },
+              {
+                "rank": 4,
+                "value": -400
+              },
+              {
+                "rank": 5,
+                "value": -500
+              }
+            ],
+            "perRankStatus": "resolved",
+            "basePoints": -500,
+            "unresolvedReason": null
+          }
+        }
+      ]
+    },
+    {
+      "nodeId": 104729,
+      "treeId": 1082,
+      "name": "Tidal Focus",
+      "changes": [
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129389,
+          "effectIndex": 0,
+          "rank": 1,
+          "old": -1,
+          "new": -2
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129389,
+          "effectIndex": 0,
+          "rank": 2,
+          "old": -2,
+          "new": -4
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129389,
+          "effectIndex": 0,
+          "rank": 3,
+          "old": -3,
+          "new": -6
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129389,
+          "effectIndex": 0,
+          "rank": 4,
+          "old": -4,
+          "new": -8
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 129389,
+          "effectIndex": 0,
+          "rank": 5,
+          "old": -5,
+          "new": -10
+        }
+      ]
+    }
+  ]
+}
