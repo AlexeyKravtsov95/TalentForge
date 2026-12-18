@@ -129,6 +129,113 @@ percent-encoding и дополнительных полей. Сайт и при�
 очка. После подтверждения его редактор открывает новый черновик с указанными
 восемью вложениями. Экспорт черновика до правок даёт тот же TF1.
 
+## Публикация привязки `open.mythweld.com`
+
+MythweldWeb публикует `/build` и оба файла из `public/.well-known/`.
+Все три URL на поддомене должны отвечать напрямую по HTTPS с `200` без
+редиректов. Для `/build` ожидается `text/html`, для файлов привязки —
+`application/json`. Флаг `buildLinkSubdomainReady` включается после
+проверок на устройствах. [Деплой MythweldWeb](https://github.com/AlexeyKravtsov95/MythweldWeb/pull/43)
+
+### Android · `assetlinks.json`
+
+Пакет и SHA-256 подтверждены в Play Console, **Защищено Google Play →
+Защита Google Play → Управление функцией подписания приложений → Ключ
+подписи приложения**. Этот отпечаток указан и в JSON, который генерирует
+консоль, и совпадает с подписью APK TalentForge `1.2.0 (7)`. Для новой
+сборки перед проверкой на устройстве сравните его с выводом
+`apksigner verify --print-certs /path/to/play-signed.apk` для APK, подписанного
+Google Play. [Проверка App Links](https://developer.android.com/training/app-links/verify-applinks)
+
+```json
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.alexeykravtsov95.talentforge",
+      "sha256_cert_fingerprints": [
+        "03:BD:4A:D1:A3:A5:2A:AE:F1:12:CC:B9:43:23:B5:08:C6:EB:03:C1:62:03:3C:20:02:D4:9D:B9:A7:40:1C:1E"
+      ]
+    }
+  }
+]
+```
+
+Границы маршрута задаёт `android:path="/build"` в манифесте приложения.
+
+### iOS · `apple-app-site-association`
+
+`application-identifier` подтверждён через `codesign` на подписанном
+архиве TalentForge `1.0.0 (5)`. Сверьте его повторно на подписанном архиве
+перед публикацией файла. [Настройка Associated Domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains)
+
+```json
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["WB7L969VN9.io.github.alexeykravtsov95.talentforge"],
+        "components": [{"/": "/build"}]
+      }
+    ]
+  }
+}
+```
+
+Установленные профили разработки и App Store для этого App ID не содержат
+`com.apple.developer.associated-domains`. Включите **Associated Domains**
+для точного App ID в Apple Developer, перевыпустите используемые профили
+и загрузите профиль App Store, выпущенный для ручной подписи, в
+`IOS_APPSTORE_PROFILE_BASE64` для workflow `store-delivery`.
+Затем проверьте профиль и подпись новой сборки. [Проверка профилей подписи](https://developer.apple.com/documentation/technotes/tn3125-inside-code-signing-provisioning-profiles)
+
+```sh
+APP=/path/to/TalentForge.xcarchive/Products/Applications/iosApp.app
+security cms -D -i "$APP/embedded.mobileprovision" | plutil -extract Entitlements xml1 -o - - | plutil -p -
+codesign --verify --strict "$APP"
+codesign -d --entitlements - --xml "$APP" | plutil -p -
+```
+
+В профиле должен быть разрешён entitlement Associated Domains. В подписи
+ожидаются точный `application-identifier` из AASA и
+`com.apple.developer.associated-domains` со значением `applinks:open.mythweld.com`.
+
+## Проверка на устройствах
+
+Установите сборку из внутреннего трека Google Play и сборку из TestFlight,
+собранные с этой привязкой. На Android 12+ запустите проверку, дождитесь
+её результата и проверьте `open.mythweld.com: verified`.
+
+```sh
+PACKAGE=io.github.alexeykravtsov95.talentforge
+adb shell pm verify-app-links --re-verify "$PACKAGE"
+adb shell pm get-app-links "$PACKAGE"
+```
+
+На iOS после публикации AASA и обновления кэша Apple установите сборку
+на тестовое устройство. Для диагностики перехода воспользуйтесь
+контекстным меню ссылки в «Заметках». [Диагностика Universal Links](https://developer.apple.com/documentation/technotes/tn3155-debugging-universal-links)
+
+На каждой платформе откройте [тестовую ссылку на билд Воина](https://open.mythweld.com/build#TF1043PCVVJCNV6AWGC64Q3CC1E64Q3EC1K6WT0ENT1A994JKTJVM40HMNV0TH96601088G40820411008206N3QGF90ABEE1AA)
+нажатием в другом приложении, затем повторите переход кнопкой с
+`mythweld.com/build` после её включения. Проведите сценарий с завершённым
+приложением и с уже запущенным приложением в фоне.
+
+1. Проверьте предпросмотр Воина в Forever, `1.60.1.70374`, 13 из 51
+   очка и все восемь вложений с рангами из таблицы выше. До подтверждения
+   число билдов в библиотеке должно оставаться прежним.
+2. Отмените импорт и проверьте, что число записей и содержимое библиотеки
+   совпадают с исходными.
+3. Снова откройте ссылку и подтвердите импорт. Ожидается редактор и ровно
+   один новый черновик. Экспорт его кода до правок должен посимвольно
+   совпадать с TF1 из ссылки.
+4. Нажмите ссылку с `/build/` или `/build/extra` и убедитесь, что она
+   остаётся в браузере.
+5. На устройстве без приложения откройте тот же URL поддомена. Браузер
+   должен показать тот же предпросмотр и скопировать TF1 дословно. Проверьте,
+   что страница остаётся открытой без автоматического перехода в магазин.
+
 ## Критерии приёмки
 
 - [ ] Ссылка из примера даёт ожидаемый результат на сайте в EN и RU.

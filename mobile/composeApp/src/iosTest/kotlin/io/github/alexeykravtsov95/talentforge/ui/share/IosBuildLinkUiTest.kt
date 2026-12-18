@@ -38,6 +38,12 @@ class IosBuildLinkUiTest {
         fun awaitText(text: String) = waitUntil(conditionDescription = text, timeoutMillis = 15_000) {
             onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         }
+        fun assertWarriorPreview() {
+            awaitText("Import this build?")
+            onNodeWithText("Game build 1.60.1.70374").assertExists()
+            onNodeWithText("Points: 13 / 51").assertExists()
+            onNodeWithText("Booming Voice").assertExists()
+        }
 
         val storage = MemoryStorage()
         val clock = BuildClock { 0L }
@@ -52,10 +58,7 @@ class IosBuildLinkUiTest {
             }
         }
 
-        awaitText("Import this build?")
-        onNodeWithText("Game build 1.60.1.70374").assertExists()
-        onNodeWithText("Points: 13 / 51").assertExists()
-        onNodeWithText("Booming Voice").assertExists()
+        assertWarriorPreview()
         onNodeWithText("Cancel").performClick()
         onNodeWithText("Import this build?").assertDoesNotExist()
         assertNull(storage.payload)
@@ -75,7 +78,7 @@ class IosBuildLinkUiTest {
         assertNull(storage.payload)
 
         runOnIdle { deliver(WARRIOR_CODE) }
-        awaitText("Import this build?")
+        assertWarriorPreview()
         onNodeWithText("Import").performClick()
         awaitText("Warrior build")
         val draft = assertIs<BuildLibraryOutcome.Loaded<List<LocalBuildRecord>>>(repository.load()).value.single()
