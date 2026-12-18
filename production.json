@@ -4,7 +4,8 @@
   "notifiedRelease": "1.60.1.71542-r1",
   "failuresNotified": [
     "ota-production/reconcile/PUBLISH",
-    "ota-production/publish/PLANNING/RUN_PENDING"
+    "ota-production/publish/PLANNING/RUN_PENDING",
+    "ota-production/publish/PLANNING/BASE_NOT_CURRENT"
   ],
-  "updatedAt": "2026-12-18T14:00:51Z"
+  "updatedAt": "2026-12-18T14:16:44+00:00"
 }
