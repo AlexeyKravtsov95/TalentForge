@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 7,
+    "token": "SHAMAN",
+    "name": "Shaman"
+  },
+  "fromBuild": "1.60.1.71542",
+  "toBuild": "1.60.1.71619",
+  "fromContentHash": "sha256:d265ac9f0fd4586af4bbbc42a4f0ca972b23fc13d4190c85a435fc7a316c86fc",
+  "toContentHash": "sha256:d9e9b13e71a6b4426ef686ed722d02adaca57af87b2cfff5de91656cf611b7fe",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "changesByKind": {}
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": []
+}

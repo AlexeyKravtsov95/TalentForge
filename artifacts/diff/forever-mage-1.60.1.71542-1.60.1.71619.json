@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 8,
+    "token": "MAGE",
+    "name": "Mage"
+  },
+  "fromBuild": "1.60.1.71542",
+  "toBuild": "1.60.1.71619",
+  "fromContentHash": "sha256:716db0b5957c7642b4f2c0df679ee06ae5e82598d9601f134c0e1a1340fa3a9e",
+  "toContentHash": "sha256:9bb1b78995e20198c827d35e7a538a1d2f3d7d1afc4472710983569321572092",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 3,
+    "changesByKind": {
+      "effectBasePointsChanged": 3
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 105790,
+      "treeId": 1112,
+      "name": "Pyroblast",
+      "changes": [
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 130519,
+          "effectIndex": 0,
+          "rank": null,
+          "old": 110,
+          "new": 122
+        }
+      ]
+    },
+    {
+      "nodeId": 105806,
+      "treeId": 1112,
+      "name": "Arcane Blast",
+      "changes": [
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 130535,
+          "effectIndex": 0,
+          "rank": null,
+          "old": 32,
+          "new": 36
+        }
+      ]
+    },
+    {
+      "nodeId": 113627,
+      "treeId": 1112,
+      "name": "Arcane Wrath",
+      "changes": [
+        {
+          "kind": "effectBasePointsChanged",
+          "entryId": 141289,
+          "effectIndex": 0,
+          "rank": null,
+          "old": 120,
+          "new": 143
+        }
+      ]
+    }
+  ]
+}
