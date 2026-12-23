@@ -3,7 +3,8 @@
   "kind": "notify-production-state",
   "notifiedRelease": "1.60.1.71619-r1",
   "failuresNotified": [
-    "ota-production/reconcile/PUBLISH"
+    "ota-production/reconcile/PUBLISH",
+    "ota-production/publish/PLANNING/BASE_NOT_CURRENT"
   ],
-  "updatedAt": "2026-12-23T10:25:25Z"
+  "updatedAt": "2026-12-23T10:31:51+00:00"
 }
