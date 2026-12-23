@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 1,
+    "token": "WARRIOR",
+    "name": "Warrior"
+  },
+  "fromBuild": "1.60.1.71542",
+  "toBuild": "1.60.1.71619",
+  "fromContentHash": "sha256:7e56760f1b7db922699a399fd83f80d80e834acb732e15653dbe73fe691f36a9",
+  "toContentHash": "sha256:3bdb8a701803ed09a75d2e3ab64966974c1484b3d1201b58c3c6ab641a690f20",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 2,
+    "changesByKind": {
+      "descriptionChanged": 1,
+      "effectRankValueChanged": 6,
+      "effectStatusChanged": 1
+    }
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": [
+    {
+      "nodeId": 105962,
+      "treeId": 1117,
+      "name": "Bastion",
+      "changes": [
+        {
+          "kind": "descriptionChanged",
+          "entryId": 130692,
+          "effectIndex": null,
+          "rank": null,
+          "old": "Increases all damage you deal by $s1% while a shield is equipped.",
+          "new": "Increases all Physical damage you deal by $s1% while a shield is equipped."
+        }
+      ]
+    },
+    {
+      "nodeId": 113570,
+      "treeId": 1117,
+      "name": "Iron Will",
+      "changes": [
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141192,
+          "effectIndex": 0,
+          "rank": 1,
+          "old": 5,
+          "new": -5
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141192,
+          "effectIndex": 0,
+          "rank": 2,
+          "old": 10,
+          "new": -10
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141192,
+          "effectIndex": 0,
+          "rank": 3,
+          "old": 15,
+          "new": -15
+        },
+        {
+          "kind": "effectStatusChanged",
+          "entryId": 141192,
+          "effectIndex": 1,
+          "rank": null,
+          "old": "none",
+          "new": "resolved"
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141192,
+          "effectIndex": 1,
+          "rank": 1,
+          "old": null,
+          "new": -5
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141192,
+          "effectIndex": 1,
+          "rank": 2,
+          "old": null,
+          "new": -10
+        },
+        {
+          "kind": "effectRankValueChanged",
+          "entryId": 141192,
+          "effectIndex": 1,
+          "rank": 3,
+          "old": null,
+          "new": -15
+        }
+      ]
+    }
+  ]
+}

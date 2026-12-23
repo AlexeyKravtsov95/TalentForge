@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 2,
+    "token": "PALADIN",
+    "name": "Paladin"
+  },
+  "fromBuild": "1.60.1.71542",
+  "toBuild": "1.60.1.71619",
+  "fromContentHash": "sha256:9ab93f689ba266d2c59333c327a2734984ae7aef8afc6da3cc0ec7678ba91505",
+  "toContentHash": "sha256:7dadbe6579f68d96998a6c013ca7a2ff1d4757c2a7398ad31fdb31e5889c3f42",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "changesByKind": {}
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": []
+}
