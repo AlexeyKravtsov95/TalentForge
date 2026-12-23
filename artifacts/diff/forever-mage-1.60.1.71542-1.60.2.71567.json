@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "game": "forever",
+  "class": {
+    "id": 8,
+    "token": "MAGE",
+    "name": "Mage"
+  },
+  "fromBuild": "1.60.1.71542",
+  "toBuild": "1.60.2.71567",
+  "fromContentHash": "sha256:716db0b5957c7642b4f2c0df679ee06ae5e82598d9601f134c0e1a1340fa3a9e",
+  "toContentHash": "sha256:97db6fb17b3ccac8b7ddd1693784166c2056e927f0942f426230f75f37ffcafe",
+  "summary": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "changesByKind": {}
+  },
+  "treeChanges": [],
+  "added": [],
+  "removed": [],
+  "changed": []
+}
